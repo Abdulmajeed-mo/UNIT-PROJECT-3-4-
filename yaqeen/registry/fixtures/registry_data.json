@@ -1,0 +1,119 @@
+[
+  {
+    "model": "registry.citizen",
+    "pk": 1,
+    "fields": {
+      "national_id": "1000000001",
+      "full_name": "أحمد التجريبي",
+      "date_of_birth": "1998-05-15",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-12-31"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 2,
+    "fields": {
+      "national_id": "1000000002",
+      "full_name": "خالد التجريبي",
+      "date_of_birth": "1995-08-20",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2025-01-01"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 3,
+    "fields": {
+      "national_id": "2000000001",
+      "full_name": "عمر التجريبي",
+      "date_of_birth": "1997-03-10",
+      "nationality": "مصري",
+      "identity_expiry_date": "2030-06-30"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 1,
+    "fields": {
+      "sequence_number": "100000001",
+      "plate_number": "1234",
+      "plate_letters": "ابد",
+      "make": "Toyota",
+      "model": "Crown",
+      "model_year": 2026,
+      "color": "أسود",
+      "owner": 1,
+      "registration_expiry_date": "2030-12-31",
+      "inspection_expiry_date": "2030-06-30"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 2,
+    "fields": {
+      "sequence_number": "100000002",
+      "plate_number": "5678",
+      "plate_letters": "سلم",
+      "make": "Haval",
+      "model": "V7",
+      "model_year": 2026,
+      "color": "أسود",
+      "owner": 3,
+      "registration_expiry_date": "2030-12-31",
+      "inspection_expiry_date": "2030-06-30"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 3,
+    "fields": {
+      "sequence_number": "100000003",
+      "plate_number": "9012",
+      "plate_letters": "نمر",
+      "make": "Honda",
+      "model": "Accord",
+      "model_year": 2022,
+      "color": "أبيض",
+      "owner": 1,
+      "registration_expiry_date": "2025-01-01",
+      "inspection_expiry_date": "2025-01-01"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 1,
+    "fields": {
+      "document_number": "DOC-0001",
+      "document_type": "driving_license",
+      "holder": 1,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2025-01-01",
+      "expiry_date": "2030-01-01"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 2,
+    "fields": {
+      "document_number": "DOC-0002",
+      "document_type": "driving_license",
+      "holder": 3,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-01-01",
+      "expiry_date": "2025-01-01"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 3,
+    "fields": {
+      "document_number": "DOC-0003",
+      "document_type": "driving_license",
+      "holder": 1,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-01-01",
+      "expiry_date": "2026-12-30"
+    }
+  }
+]
