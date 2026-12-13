@@ -1,0 +1,190 @@
+:root,
+[data-bs-theme="light"] {
+    --bs-body-font-family: "IBM Plex Sans", system-ui, sans-serif;
+    --bs-body-bg: #f4f6f5;
+    --bs-body-color: #1c2623;
+    --bs-secondary-color: #5a6763;
+    --bs-border-color: #dbe2df;
+    --bs-primary: #047857;
+    --bs-primary-rgb: 4, 120, 87;
+    --bs-link-color: #047857;
+    --bs-link-color-rgb: 4, 120, 87;
+    --bs-link-hover-color: #065f46;
+    --bs-link-hover-color-rgb: 6, 95, 70;
+    --surface: #ffffff;
+    --accent-soft: #e2f3eb;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0f1412;
+    --bs-body-color: #e3eae7;
+    --bs-secondary-color: #98a6a1;
+    --bs-border-color: #27302d;
+    --bs-primary: #34d399;
+    --bs-primary-rgb: 52, 211, 153;
+    --bs-link-color: #34d399;
+    --bs-link-color-rgb: 52, 211, 153;
+    --bs-link-hover-color: #6ee7b7;
+    --bs-link-hover-color-rgb: 110, 231, 183;
+    --surface: #161d1a;
+    --accent-soft: #12372b;
+}
+
+.app-navbar,
+.app-footer {
+    background-color: var(--surface);
+}
+
+.navbar-brand {
+    color: var(--bs-primary);
+    letter-spacing: 0.06em;
+}
+
+.card {
+    --bs-card-bg: var(--surface);
+    --bs-card-border-color: var(--bs-border-color);
+}
+
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #047857;
+    --bs-btn-border-color: #047857;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #065f46;
+    --bs-btn-hover-border-color: #065f46;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #064e3b;
+    --bs-btn-active-border-color: #064e3b;
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: #047857;
+    --bs-btn-disabled-border-color: #047857;
+    --bs-btn-focus-shadow-rgb: 4, 120, 87;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #047857;
+    --bs-btn-hover-border-color: #047857;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #064e3b;
+    --bs-btn-active-border-color: #064e3b;
+    --bs-btn-focus-shadow-rgb: 4, 120, 87;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(var(--bs-primary-rgb), 0.6);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-draft {
+    color: #4b5563;
+    background-color: #eceff1;
+}
+
+.status-verified {
+    color: #047857;
+    background-color: #e2f3eb;
+}
+
+.status-review {
+    color: #92400e;
+    background-color: #fdf1d6;
+}
+
+.status-failed {
+    color: #b42318;
+    background-color: #fde7e4;
+}
+
+.status-unavailable {
+    color: #475467;
+    background-color: #e6eaef;
+}
+
+[data-bs-theme="dark"] .status-draft {
+    color: #cbd2d9;
+    background-color: #252e35;
+}
+
+[data-bs-theme="dark"] .status-verified {
+    color: #6ee7b7;
+    background-color: #12372b;
+}
+
+[data-bs-theme="dark"] .status-review {
+    color: #fcd34d;
+    background-color: #3a2e0e;
+}
+
+[data-bs-theme="dark"] .status-failed {
+    color: #fca5a5;
+    background-color: #3d1916;
+}
+
+[data-bs-theme="dark"] .status-unavailable {
+    color: #b8c2cc;
+    background-color: #242b31;
+}
+
+.hero {
+    padding: 3rem 0;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.report-preview {
+    border-left: 4px solid var(--bs-primary);
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.report-row:last-child {
+    border-bottom: 0;
+}
+
+.service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    font-size: 1.4rem;
+    color: var(--bs-primary);
+    background-color: var(--accent-soft);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #047857;
+}
