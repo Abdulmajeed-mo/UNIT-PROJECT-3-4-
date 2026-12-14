@@ -7,6 +7,18 @@ from django.views.decorators.http import require_POST
 from django.views.decorators.http import require_GET
 from .decorators import require_api_key
 
+
+
+
+
+# إخفاء جزء من اسم صاحب الهوية لحماية الخصوصية
+def mask_full_name(full_name):
+    return ' '.join(
+        word[0] + '*' * (len(word) - 1)
+        for word in full_name.split()
+    )
+
+
 # دالة التحقق من الهويه
 @csrf_exempt
 @require_POST
@@ -51,7 +63,7 @@ def verify_identity_view(request):
         'found': True,
         'match': True,
         'data': {
-            'full_name': citizen.full_name,
+            'full_name': mask_full_name(citizen.full_name),
             'nationality': citizen.nationality,
             'identity_expiry_date': citizen.identity_expiry_date
         }

@@ -15,6 +15,8 @@ DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
 YAQEEN_API_KEY = os.environ['YAQEEN_API_KEY']
 
+YAQEEN_URL = os.getenv('YAQEEN_URL', 'http://127.0.0.1:8001')
+
 ALLOWED_HOSTS = []
 
 
