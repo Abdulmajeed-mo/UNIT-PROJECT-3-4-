@@ -1,0 +1,155 @@
+# BAYYINAH | بيّنة
+
+**Trust before every transaction.**
+
+BAYYINAH is a SaaS platform that helps car dealers, rental companies and insurers verify a customer's identity, vehicle ownership and documents before closing a deal. Each organization works in its own private space, and every verification is saved as a report the team can find later.
+
+The project is made of two independent Django projects that talk over HTTP only:
+
+| Project | Port | Role |
+|---|---|---|
+| `bayyinah/` | 8000 | The platform: accounts, organizations, verifications, dashboard |
+| `yaqeen/` | 8001 | A read-only mock registry that answers verification requests in JSON |
+
+> This is a training project. All personal and government data in YAQEEN is synthetic.
+
+## Team
+
+| Name | Role | Contribution |
+|---|---|---|
+| Abdulmajeed Mohammed | Project leader | YAQEEN mock API, integration service with BAYYINAH, verification flow (new inquiry, report, drafts, retry, re-verify) |
+| Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, shared layout, design system and light/dark theme |
+
+## The problem
+
+Organizations often verify customers by looking at photos of their documents. Records get lost, nobody knows who checked what, and an expired document or a vehicle the customer doesn't own can slip through.
+
+BAYYINAH lets an employee enter the customer's data, checks it against the reference registry, and saves a clear report in the organization's history.
+
+## Features
+
+- Organization sign up: the organization and its manager account are created together in one transaction.
+- Employee management: managers add employees with a temporary password, and can deactivate or reactivate them.
+- Identity, vehicle and document verification against the YAQEEN registry.
+- Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
+- Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
+- Re-verification creates a new inquiry linked to the previous one, so the history is kept.
+- Dashboard with counts, "Needs your attention", latest inquiries and team activity for managers.
+- Inquiry history with search by reference number, filters, sorting and pagination.
+- Activity log of everything the team did.
+- Organization data isolation: users only see their own organization's records, even when opening a URL directly.
+- Light and dark mode that stays the same across pages.
+- Responsive layout for phones, tablets and desktops.
+
+## Project documents
+
+- [User Stories](docs/user-stories.md)
+- [UML](docs/uml.md)
+- [Wireframes](docs/wireframes.md)
+
+## Tech stack
+
+Python, Django 6.1, Bootstrap 5.3, Bootstrap Icons, SQLite, requests, python-dotenv.
+
+## Setup
+
+**1. Clone and create a virtual environment**
+
+```bash
+git clone <repository-url>
+cd UNIT-PROJECT-3-4-
+python -m venv venv
+source venv/Scripts/activate
+pip install -r requirements.txt
+```
+
+On macOS or Linux, activate with `source venv/bin/activate`.
+
+**2. Create the environment files**
+
+```bash
+cp bayyinah/.env.example bayyinah/.env
+cp yaqeen/.env.example yaqeen/.env
+```
+
+Set the same `YAQEEN_API_KEY` in both files, and a new `SECRET_KEY` in each one.
+
+**3. Set up YAQEEN**
+
+```bash
+cd yaqeen
+python manage.py migrate
+python manage.py loaddata registry_data
+cd ..
+```
+
+**4. Set up BAYYINAH**
+
+```bash
+cd bayyinah
+python manage.py migrate
+python manage.py setup_roles
+python manage.py createsuperuser
+cd ..
+```
+
+`setup_roles` creates the Managers and Employees groups with their permissions. Run it again after any new migration that adds models.
+
+**5. Run both servers** (two terminals)
+
+```bash
+cd yaqeen
+python manage.py runserver 8001
+```
+
+```bash
+cd bayyinah
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/
+
+## Demo accounts
+
+1. Open **Register organization** and create an organization. This account becomes the organization's **manager**.
+2. Sign in as the manager, open **Employees** and add an employee with a temporary password.
+3. Sign in as the employee to try the employee view.
+4. Repeat step 1 with a second organization to test that organizations can't see each other's records.
+5. Use the superuser from `createsuperuser` to open **Django Admin** at `/admin/`.
+
+Test data for verifications is shown on the **New verification** page under **Demo Data**.
+
+## Roles and permissions
+
+| Role | How they get it | What they can do |
+|---|---|---|
+| Platform admin | `createsuperuser` | Manage organizations, memberships and inquiries in Django Admin, and deactivate an organization |
+| Manager | Registers the organization | Everything an employee can do, plus manage employees, edit organization settings, see all the organization's inquiries and the activity log |
+| Employee | Added by a manager | Run verifications, save and edit their own drafts, and see their own inquiries |
+
+| Group | Permissions |
+|---|---|
+| Managers | `view/change_organization`, `view/add/change_membership`, `view_auditlog`, `view/add/change/delete_inquiry` |
+| Employees | `view/add/change/delete_inquiry` |
+
+Every view also checks the user's organization, so a record from another organization returns a 404 page.
+
+## YAQEEN API
+
+The `POST` endpoints need the `X-API-KEY` header. The health check is open.
+
+| Method | Endpoint | Body |
+|---|---|---|
+| POST | `/api/v1/identity/verify/` | `national_id`, `date_of_birth` |
+| POST | `/api/v1/vehicles/lookup/` | `national_id`, `date_of_birth`, and `sequence_number` or `plate_number` with `plate_letters` |
+| POST | `/api/v1/documents/lookup/` | `document_number`, `document_type`, `holder_national_id` |
+| GET | `/api/v1/health/` | |
+
+Responses: `200` with the result, `400` for missing data, `401` for a wrong API key, and `404` when the record isn't found. A mismatch or an expired record is a result with `200`, not an error.
+
+## Known limitations
+
+- YAQEEN holds a small set of synthetic records and is read-only.
+- Document verification checks the registry record only. It doesn't read or check document images.
+- Employees get a temporary password from their manager. There is no password reset by email yet.
+- The project runs on SQLite and the Django development server only.
