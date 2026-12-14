@@ -1,0 +1,57 @@
+{% extends "main/base.html" %}
+
+{% block title %}Employees | BAYYINAH{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 mb-1">Employees</h1>
+            <p class="text-body-secondary mb-0">{{ organization.name }}</p>
+        </div>
+        {% if perms.organizations.add_membership %}
+            <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i> Add employee</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <ul class="list-group list-group-flush">
+            {% for membership in memberships %}
+                <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 py-3">
+                    <div>
+                        <div class="fw-semibold">{{ membership.user.get_full_name|default:membership.user.username }}</div>
+                        <div class="small text-body-secondary">@{{ membership.user.username }} - {{ membership.user.email }}</div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        {% if membership.is_manager %}
+                            <span class="status status-verified"><i class="bi bi-person-gear"></i> Manager</span>
+                        {% else %}
+                            <span class="status status-draft"><i class="bi bi-person"></i> Employee</span>
+                        {% endif %}
+
+                        {% if membership.user.is_active %}
+                            <span class="status status-verified"><i class="bi bi-check-circle"></i> Active</span>
+                        {% else %}
+                            <span class="status status-failed"><i class="bi bi-slash-circle"></i> Inactive</span>
+                        {% endif %}
+
+                        {% if perms.organizations.change_membership and not membership.is_manager %}
+                            <form action="{% url 'organizations:toggle_employee_view' membership.id %}" method="post">
+                                {% csrf_token %}
+                                {% if membership.user.is_active %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Deactivate</button>
+                                {% else %}
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">Activate</button>
+                                {% endif %}
+                            </form>
+                        {% endif %}
+                    </div>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-center py-5">
+                    <p class="text-body-secondary mb-3">No employees yet.</p>
+                    <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary">Add your first employee</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

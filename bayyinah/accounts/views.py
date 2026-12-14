@@ -3,12 +3,12 @@ from django.http import HttpRequest
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib.auth.models import User, Group
 from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import IntegrityError, transaction
 from organizations.models import Organization, Membership, AuditLog
-from organizations.utils import log_action
-from .forms import OrganizationSignUpForm, SignInForm
-
+from organizations.utils import get_user_organization, log_action
+from .forms import OrganizationSignUpForm, SignInForm, ProfileForm
 
 def get_next_url(request: HttpRequest):
     next_url = request.POST.get("next") or request.GET.get("next", "")
@@ -78,3 +78,25 @@ def log_out_view(request: HttpRequest):
         logout(request)
         messages.success(request, "You signed out.")
     return redirect("main:home_view")
+
+
+
+@login_required
+def profile_view(request: HttpRequest):
+    organization = get_user_organization(request.user)
+    is_manager = organization is not None and request.user.membership.is_manager()
+    return render(request, "accounts/profile.html", {"organization": organization, "is_manager": is_manager})
+
+
+@login_required
+def update_profile_view(request: HttpRequest):
+    if request.method == "POST":
+        form = ProfileForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Your profile was updated.")
+            return redirect("accounts:profile_view")
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, "accounts/update_profile.html", {"form": form})

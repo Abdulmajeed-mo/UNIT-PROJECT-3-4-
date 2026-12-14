@@ -24,10 +24,20 @@
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'home_view' %}active{% endif %}" href="{% url 'main:home_view' %}">Home</a>
                     </li>
+                                        {% if perms.organizations.view_membership %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.app_name == 'organizations' and request.resolver_match.url_name != 'settings_view' %}active{% endif %}" href="{% url 'organizations:employees_view' %}">Employees</a>
+                        </li>
+                    {% endif %}
+                    {% if perms.organizations.change_organization %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'settings_view' %}active{% endif %}" href="{% url 'organizations:settings_view' %}">Settings</a>
+                        </li>
+                    {% endif %}                    
                 </ul>
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 py-2 py-lg-0">
                     {% if request.user.is_authenticated %}
-                        <span class="text-body-secondary small"><i class="bi bi-person-circle"></i> {{ request.user.first_name|default:request.user.username }}</span>
+                       <a class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}" href="{% url 'accounts:profile_view' %}"><i class="bi bi-person-circle"></i> {{ request.user.first_name|default:request.user.username }}</a>
                         <form action="{% url 'accounts:log_out_view' %}" method="post">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-link nav-link px-0">Log out</button>

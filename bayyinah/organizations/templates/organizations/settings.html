@@ -1,0 +1,24 @@
+{% extends "main/base.html" %}
+
+{% block title %}Organization settings | BAYYINAH{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 mb-4">Organization settings</h1>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% include "main/form_field.html" with field=form.name %}
+                        {% include "main/form_field.html" with field=form.organization_type %}
+                        {% include "main/form_field.html" with field=form.email %}
+
+                        <button type="submit" class="btn btn-primary mt-2">Save changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
