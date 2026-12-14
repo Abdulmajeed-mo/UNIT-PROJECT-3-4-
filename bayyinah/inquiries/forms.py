@@ -1,0 +1,89 @@
+from django import forms
+from django.utils import timezone
+
+from accounts.forms import BootstrapFormMixin
+from .models import Inquiry
+
+
+# ذا الفورم يتحقق من :
+# Identity	رقم الهوية وتاريخ الميلاد
+# Vehicle	الهوية وتاريخ الميلاد والرقم التسلسلي أو بيانات اللوحة
+# Document	الهوية وتاريخ الميلاد ورقم الوثيقة ونوعها
+
+
+
+class InquiryForm(BootstrapFormMixin, forms.ModelForm):
+
+    class Meta:
+        model = Inquiry
+
+        fields = [
+            'inquiry_type',
+            'national_id',
+            'date_of_birth',
+            'sequence_number',
+            'plate_number',
+            'plate_letters',
+            'document_number',
+            'document_type',
+        ]
+
+        widgets = {
+            'date_of_birth': forms.DateInput(
+                attrs={'type': 'date'},
+                format='%Y-%m-%d'
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.add_bootstrap_classes()
+
+    def clean_national_id(self):
+        national_id = self.cleaned_data['national_id']
+
+        if (
+            len(national_id) != 10
+            or not national_id.isascii()
+            or not national_id.isdigit()
+            or national_id[0] not in ('1', '2')
+        ):
+            raise forms.ValidationError('Enter a valid national ID.')
+
+        return national_id
+
+    def clean_date_of_birth(self):
+        date_of_birth = self.cleaned_data['date_of_birth']
+
+        if date_of_birth > timezone.localdate():
+            raise forms.ValidationError('Date of birth cannot be in the future.')
+
+        return date_of_birth
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        inquiry_type = cleaned_data.get('inquiry_type')
+        sequence_number = cleaned_data.get('sequence_number')
+        plate_number = cleaned_data.get('plate_number')
+        plate_letters = cleaned_data.get('plate_letters')
+
+        if inquiry_type == Inquiry.InquiryType.VEHICLE:
+            if sequence_number:
+                if plate_number or plate_letters:
+                    raise forms.ValidationError(
+                        'Use either the sequence number or plate details.'
+                    )
+            elif not (plate_number and plate_letters):
+                raise forms.ValidationError(
+                    'Enter the sequence number or complete plate details.'
+                )
+
+        if inquiry_type == Inquiry.InquiryType.DOCUMENT:
+            if not cleaned_data.get('document_number'):
+                self.add_error('document_number', 'This field is required.')
+
+            if not cleaned_data.get('document_type'):
+                self.add_error('document_type', 'This field is required.')
+
+        return cleaned_data
