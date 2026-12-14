@@ -14,12 +14,12 @@ def get_next_url(request: HttpRequest):
     next_url = request.POST.get("next") or request.GET.get("next", "")
     if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
         return next_url
-    return "main:home_view"
+    return "dashboard:dashboard_view"
 
 
 def sign_up_view(request: HttpRequest):
     if request.user.is_authenticated:
-        return redirect("main:home_view")
+        return redirect("dashboard:dashboard_view")
 
     if request.method == "POST":
         form = OrganizationSignUpForm(request.POST)
@@ -58,7 +58,7 @@ def sign_up_view(request: HttpRequest):
 
 def sign_in_view(request: HttpRequest):
     if request.user.is_authenticated:
-        return redirect("main:home_view")
+        return redirect("dashboard:dashboard_view")
 
     if request.method == "POST":
         form = SignInForm(request, data=request.POST)

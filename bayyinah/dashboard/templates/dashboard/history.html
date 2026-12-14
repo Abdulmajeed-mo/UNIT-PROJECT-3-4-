@@ -1,0 +1,79 @@
+{% extends "main/base.html" %}
+
+{% block title %}Inquiry history | BAYYINAH{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Inquiry history</h1>
+
+    <form method="get" class="card mb-4">
+        <div class="card-body row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="search" class="form-label">Reference number</label>
+                <input type="text" name="search" id="search" value="{{ search }}" class="form-control" placeholder="BYN-000123">
+            </div>
+            <div class="col-6 col-md-4">
+                <label for="type" class="form-label">Type</label>
+                <select name="type" id="type" class="form-select">
+                    <option value="">All types</option>
+                    {% for value, label in types %}
+                        <option value="{{ value }}" {% if value == selected_type %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-4">
+                <label for="status" class="form-label">Status</label>
+                <select name="status" id="status" class="form-select">
+                    <option value="">All statuses</option>
+                    {% for value, label in statuses %}
+                        <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="from" class="form-label">From</label>
+                <input type="date" name="from" id="from" value="{{ date_from }}" class="form-control">
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="to" class="form-label">To</label>
+                <input type="date" name="to" id="to" value="{{ date_to }}" class="form-control">
+            </div>
+            {% if is_manager %}
+                <div class="col-6 col-md-3">
+                    <label for="employee" class="form-label">Employee</label>
+                    <select name="employee" id="employee" class="form-select">
+                        <option value="">Everyone</option>
+                        {% for employee in employees %}
+                            <option value="{{ employee.id }}" {% if employee.id|stringformat:"d" == selected_employee %}selected{% endif %}>{{ employee.get_full_name|default:employee.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            <div class="col-6 col-md-3">
+                <label for="sort" class="form-label">Sort</label>
+                <select name="sort" id="sort" class="form-select">
+                    <option value="newest" {% if sort != "oldest" %}selected{% endif %}>Newest first</option>
+                    <option value="oldest" {% if sort == "oldest" %}selected{% endif %}>Oldest first</option>
+                </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Apply</button>
+                <a href="{% url 'dashboard:history_view' %}" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="card">
+        <ul class="list-group list-group-flush">
+            {% for inquiry in page_obj %}
+                {% include "dashboard/inquiry_row.html" %}
+            {% empty %}
+                <li class="list-group-item text-center py-5">
+                    <p class="text-body-secondary mb-2">No inquiries match these filters.</p>
+                    <a href="{% url 'dashboard:history_view' %}" class="btn btn-outline-secondary btn-sm">Clear filters</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% include "main/pagination.html" %}
+{% endblock %}

@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.core.paginator import Paginator
 from django.http import HttpRequest
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User, Group
@@ -100,3 +101,26 @@ def settings_view(request: HttpRequest):
         form = OrganizationForm(instance=organization)
 
     return render(request, "organizations/settings.html", {"form": form})
+
+
+
+@login_required
+def activity_view(request: HttpRequest):
+    organization = get_user_organization(request.user)
+    if organization is None or not request.user.has_perm("organizations.view_auditlog"):
+        return render(request, "403.html", status=403)
+
+    logs = organization.audit_logs.select_related("user")
+
+    selected_action = request.GET.get("action", "")
+    if selected_action in AuditLog.Action.values:
+        logs = logs.filter(action=selected_action)
+
+    paginator = Paginator(logs, 15)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    return render(request, "organizations/activity.html", {
+        "page_obj": page_obj,
+        "actions": AuditLog.Action.choices,
+        "selected_action": selected_action,
+    })

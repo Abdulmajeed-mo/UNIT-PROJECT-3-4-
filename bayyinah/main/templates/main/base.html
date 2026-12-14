@@ -24,11 +24,24 @@
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'home_view' %}active{% endif %}" href="{% url 'main:home_view' %}">Home</a>
                     </li>
-                                        {% if perms.organizations.view_membership %}
+                                        {% if request.user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.app_name == 'organizations' and request.resolver_match.url_name != 'settings_view' %}active{% endif %}" href="{% url 'organizations:employees_view' %}">Employees</a>
+                            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard_view' %}active{% endif %}" href="{% url 'dashboard:dashboard_view' %}">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'history_view' %}active{% endif %}" href="{% url 'dashboard:history_view' %}">History</a>
                         </li>
                     {% endif %}
+                                        {% if perms.organizations.view_membership %}
+                        <li class="nav-item">
+                                               <a class="nav-link {% if request.resolver_match.url_name == 'employees_view' or request.resolver_match.url_name == 'add_employee_view' %}active{% endif %}" href="{% url 'organizations:employees_view' %}">Employees</a>
+                        </li>
+                    {% endif %}
+                                    {% if perms.organizations.view_auditlog %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'activity_view' %}active{% endif %}" href="{% url 'organizations:activity_view' %}">Activity</a>
+                        </li>
+                    {% endif %}    
                     {% if perms.organizations.change_organization %}
                         <li class="nav-item">
                             <a class="nav-link {% if request.resolver_match.url_name == 'settings_view' %}active{% endif %}" href="{% url 'organizations:settings_view' %}">Settings</a>
