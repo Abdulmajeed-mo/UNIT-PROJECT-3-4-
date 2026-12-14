@@ -10,6 +10,7 @@ from organizations.models import Organization, Membership, AuditLog
 from organizations.utils import get_user_organization, log_action
 from .forms import OrganizationSignUpForm, SignInForm, ProfileForm
 
+
 def get_next_url(request: HttpRequest):
     next_url = request.POST.get("next") or request.GET.get("next", "")
     if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
@@ -78,7 +79,6 @@ def log_out_view(request: HttpRequest):
         logout(request)
         messages.success(request, "You signed out.")
     return redirect("main:home_view")
-
 
 
 @login_required

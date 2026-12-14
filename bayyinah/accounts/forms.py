@@ -74,7 +74,6 @@ class SignInForm(BootstrapFormMixin, AuthenticationForm):
         self.add_bootstrap_classes()
 
 
-
 class ProfileForm(BootstrapFormMixin, forms.ModelForm):
 
     class Meta:
@@ -91,4 +90,4 @@ class ProfileForm(BootstrapFormMixin, forms.ModelForm):
         email = self.cleaned_data["email"].strip()
         if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
             raise ValidationError("This email is already registered. Try another one.")
-        return email        
+        return email

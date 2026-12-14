@@ -103,7 +103,6 @@ def settings_view(request: HttpRequest):
     return render(request, "organizations/settings.html", {"form": form})
 
 
-
 @login_required
 def activity_view(request: HttpRequest):
     organization = get_user_organization(request.user)
