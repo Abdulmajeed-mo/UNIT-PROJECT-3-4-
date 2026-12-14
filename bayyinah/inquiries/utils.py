@@ -41,3 +41,11 @@ def evaluate_verification(response):
         return Inquiry.Status.REVIEW, 'One or more records expire within 30 days.'
 
     return Inquiry.Status.VERIFIED, 'Verification completed successfully.'
+
+
+# تحويل أسماء الحقول إلى عناوين واضحة
+def format_details(details):
+    return {
+        key.replace('_', ' ').title(): value
+        for key, value in details.items()
+    }

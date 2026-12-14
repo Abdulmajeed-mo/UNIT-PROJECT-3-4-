@@ -13,15 +13,22 @@ from .forms import InquiryForm
 from .services import verify_identity, verify_vehicle, verify_document
 
 from .models import Inquiry, VerificationResult
-from .utils import evaluate_verification
 
+from .utils import evaluate_verification, format_details
 from django.views.decorators.http import require_POST
 
+from django.contrib import messages
+
 # نربط صفحة التحقق بالفورم وخدمة يقين
+
 
 # توليد رقم مرجعي فريد لكل استعلام
 def generate_reference_number():
     return f'BYN-{uuid4().hex[:12].upper()}'
+
+
+
+
 
 ## إرسال طلب التحقق إلى يقين حسب نوع الاستعلام
 def perform_verification(inquiry):
@@ -89,7 +96,7 @@ def new_inquiry_view(request):
                         AuditLog.Action.INQUIRY_DRAFTED,
                         inquiry.reference_number
                     )
-
+                messages.success(request, 'Draft saved successfully.')
                 return redirect(
                     'inquiries:inquiry_detail_view',
                     inquiry_id=inquiry.pk
@@ -111,7 +118,7 @@ def new_inquiry_view(request):
                     AuditLog.Action.INQUIRY_VERIFIED,
                     inquiry.reference_number
                 )
-
+            messages.info(request, 'Verification request processed.')
             return redirect(
                 'inquiries:inquiry_detail_view',
                 inquiry_id=inquiry.pk
@@ -152,9 +159,13 @@ def inquiry_detail_view(request, inquiry_id):
     except Inquiry.DoesNotExist:
         return render(request, '404.html', status=404)
 
+        result = getattr(inquiry, 'result', None)
+
     return render(request, 'inquiries/inquiry_detail.html', {
-        'inquiry': inquiry
+        'inquiry': inquiry,
+        'formatted_details': format_details(result.details) if result else {}
     })
+    
 
 
 
@@ -233,7 +244,7 @@ def update_inquiry_view(request, inquiry_id):
                     AuditLog.Action.INQUIRY_UPDATED,
                     inquiry.reference_number
                 )
-
+            messages.success(request, 'Inquiry updated successfully.')
             return redirect(
                 'inquiries:inquiry_detail_view',
                 inquiry_id=inquiry.pk
@@ -287,7 +298,7 @@ def delete_inquiry_view(request, inquiry_id):
             AuditLog.Action.INQUIRY_DELETED,
             reference_number
         )
-
+    messages.success(request, 'Inquiry deleted successfully.')
     return redirect('inquiries:new_inquiry_view')
 
 
@@ -333,7 +344,7 @@ def retry_inquiry_view(request, inquiry_id):
             AuditLog.Action.INQUIRY_VERIFIED,
             inquiry.reference_number
         )
-
+    messages.info(request, 'Verification request processed again.')
     return redirect(
         'inquiries:inquiry_detail_view',
         inquiry_id=inquiry.pk
@@ -399,7 +410,7 @@ def reverify_inquiry_view(request, inquiry_id):
             AuditLog.Action.INQUIRY_VERIFIED,
             inquiry.reference_number
         )
-
+    messages.info(request, 'Verification request processed again.')
     return redirect(
         'inquiries:inquiry_detail_view',
         inquiry_id=inquiry.pk
