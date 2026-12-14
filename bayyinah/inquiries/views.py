@@ -159,7 +159,7 @@ def inquiry_detail_view(request, inquiry_id):
     except Inquiry.DoesNotExist:
         return render(request, '404.html', status=404)
 
-        result = getattr(inquiry, 'result', None)
+    result = getattr(inquiry, 'result', None)
 
     return render(request, 'inquiries/inquiry_detail.html', {
         'inquiry': inquiry,
