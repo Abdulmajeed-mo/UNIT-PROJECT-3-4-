@@ -29,6 +29,9 @@ class Membership(models.Model):
     def __str__(self):
         return f"{self.user.username} - {self.organization.name}"
 
+    def is_manager(self):
+        return self.user.groups.filter(name="Managers").exists()
+
 
 class AuditLog(models.Model):
 
