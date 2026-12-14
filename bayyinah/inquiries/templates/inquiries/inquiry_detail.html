@@ -1,0 +1,224 @@
+{% comment %} صفحة تقرير التحقق {% endcomment %}
+
+{% extends "main/base.html" %}
+
+{% block title %}Verification Report | BAYYINAH{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold">Verification Report</h1>
+            <p class="text-body-secondary mb-0">
+                {{ inquiry.reference_number }}
+            </p>
+        </div>
+
+        <span class="status status-{{ inquiry.status }}">
+            {{ inquiry.get_status_display }}
+        </span>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-info-circle me-2"></i>
+                Inquiry Information
+            </h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">Reference Number</small>
+                    <p class="fw-semibold">{{ inquiry.reference_number }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">Verification Type</small>
+                    <p>{{ inquiry.get_inquiry_type_display }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">National ID</small>
+                    <p>{{ inquiry.masked_national_id }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">Organization</small>
+                    <p>{{ inquiry.organization.name }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">Created By</small>
+                    <p>{{ inquiry.created_by.username }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-body-secondary">Created At</small>
+                    <p>{{ inquiry.created_at|date:"d M Y - H:i" }}</p>
+                </div>
+
+                {% if inquiry.previous_inquiry %}
+                    <div class="col-12">
+                        <small class="text-body-secondary">Previous Inquiry</small>
+                        <p>
+                            <a href="{% url 'inquiries:inquiry_detail_view' inquiry.previous_inquiry.pk %}">
+                                {{ inquiry.previous_inquiry.reference_number }}
+                            </a>
+                        </p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-shield-check me-2"></i>
+                Verification Result
+            </h5>
+
+            {% if inquiry.result %}
+
+                <p>{{ inquiry.result.message }}</p>
+
+                {% if inquiry.result.details %}
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+
+                            <tbody>
+                                {% for key, value in inquiry.result.details.items %}
+                                    <tr>
+                                        <th scope="row">{{ key|cut:"_"|title }}</th>
+                                        <td>{{ value }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+                {% endif %}
+
+                <small class="text-body-secondary">
+                    Verified at:
+                    {{ inquiry.result.verified_at|date:"d M Y - H:i" }}
+                </small>
+
+            {% else %}
+
+                <p class="text-body-secondary mb-0">
+                    This inquiry has not been verified yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+   <div class="d-flex flex-wrap gap-2">
+
+    <a href="{% url 'inquiries:new_inquiry_view' %}"
+       class="btn btn-primary">
+        <i class="bi bi-plus-lg me-2"></i>New Verification
+    </a>
+
+    {% if inquiry.created_by == request.user %}
+
+        {% if inquiry.status == 'draft' or inquiry.status == 'unavailable' %}
+
+            {% if perms.inquiries.change_inquiry %}
+                <a href="{% url 'inquiries:update_inquiry_view' inquiry.pk %}"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-pencil me-2"></i>Edit
+                </a>
+            {% endif %}
+
+            {% if perms.inquiries.delete_inquiry %}
+                <button type="button" class="btn btn-outline-danger"
+        data-bs-toggle="modal" data-bs-target="#deleteModal">
+    <i class="bi bi-trash me-2"></i>Delete
+</button>
+
+<div class="modal fade" id="deleteModal" tabindex="-1"
+     aria-labelledby="deleteModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Delete Inquiry</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete inquiry
+                {{ inquiry.reference_number }}?
+                This action cannot be undone.
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <form method="post"
+                      action="{% url 'inquiries:delete_inquiry_view' inquiry.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        Confirm Delete
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+            {% endif %}
+
+        {% endif %}
+
+{% if inquiry.status == 'unavailable' or inquiry.status == 'draft' %}
+    {% if perms.inquiries.change_inquiry %}
+        <form method="post"
+              action="{% url 'inquiries:retry_inquiry_view' inquiry.pk %}">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-outline-primary">
+                {% if inquiry.status == 'draft' %}
+                    <i class="bi bi-shield-check me-2"></i>Verify Now
+                {% else %}
+                    <i class="bi bi-arrow-clockwise me-2"></i>Retry
+                {% endif %}
+            </button>
+        </form>
+    {% endif %}
+{% endif %}
+
+    {% endif %}
+
+    {% if perms.inquiries.add_inquiry %}
+
+        {% if inquiry.status == 'verified' or inquiry.status == 'review' or inquiry.status == 'failed' %}
+            <form method="post"
+                  action="{% url 'inquiries:reverify_inquiry_view' inquiry.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-repeat me-2"></i>Reverify
+                </button>
+            </form>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</div>
+{% endblock %}

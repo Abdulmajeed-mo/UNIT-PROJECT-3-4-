@@ -15,6 +15,7 @@ from .services import verify_identity, verify_vehicle, verify_document
 from .models import Inquiry, VerificationResult
 from .utils import evaluate_verification
 
+from django.views.decorators.http import require_POST
 
 # نربط صفحة التحقق بالفورم وخدمة يقين
 
@@ -126,10 +127,34 @@ def new_inquiry_view(request):
 
 
 
-# عرض تفاصيل الاستعلام ونتيجة التحقق (لم تكتمل بعد)
+# عرض تفاصيل الاستعلام ونتيجته حسب صلاحيات المستخدم
 @login_required
 def inquiry_detail_view(request, inquiry_id):
-    return HttpResponse('Not implemented yet', status=501)
+    organization = get_user_organization(request.user)
+
+    if (
+        organization is None
+        or not organization.is_active
+        or not request.user.has_perm('inquiries.view_inquiry')
+    ):
+        return render(request, '403.html', status=403)
+
+    inquiries = Inquiry.objects.filter(
+        organization=organization
+    ).select_related('created_by', 'result')
+
+    if not request.user.membership.is_manager():
+        inquiries = inquiries.filter(created_by=request.user)
+
+    try:
+        inquiry = inquiries.get(pk=inquiry_id)
+
+    except Inquiry.DoesNotExist:
+        return render(request, '404.html', status=404)
+
+    return render(request, 'inquiries/inquiry_detail.html', {
+        'inquiry': inquiry
+    })
 
 
 
@@ -158,4 +183,224 @@ def save_verification_result(inquiry, response):
             'details': details,
             'message': message
         }
+    )
+
+
+
+# تعديل الاستعلامات المسموح بتعديلها حسب حالة الاستعلام وصلاحية المستخدم
+@login_required
+def update_inquiry_view(request, inquiry_id):
+    organization = get_user_organization(request.user)
+
+    if (
+        organization is None
+        or not organization.is_active
+        or not request.user.has_perm('inquiries.change_inquiry')
+    ):
+        return render(request, '403.html', status=403)
+
+    try:
+        inquiry = Inquiry.objects.get(
+            pk=inquiry_id,
+            organization=organization,
+            created_by=request.user
+        )
+
+    except Inquiry.DoesNotExist:
+        return render(request, '404.html', status=404)
+
+    if inquiry.status not in (
+        Inquiry.Status.DRAFT,
+        Inquiry.Status.UNAVAILABLE
+    ):
+        return render(request, '403.html', status=403)
+
+    if request.method == 'POST':
+        form = InquiryForm(request.POST, instance=inquiry)
+
+        if form.is_valid():
+            with transaction.atomic():
+                inquiry = form.save(commit=False)
+                inquiry.status = Inquiry.Status.DRAFT
+                inquiry.save()
+
+                VerificationResult.objects.filter(
+                    inquiry=inquiry
+                ).delete()
+
+                log_action(
+                    request.user,
+                    AuditLog.Action.INQUIRY_UPDATED,
+                    inquiry.reference_number
+                )
+
+            return redirect(
+                'inquiries:inquiry_detail_view',
+                inquiry_id=inquiry.pk
+            )
+
+    else:
+        form = InquiryForm(instance=inquiry)
+
+    return render(request, 'inquiries/update_inquiry.html', {
+        'form': form,
+        'inquiry': inquiry
+    })
+
+
+
+# حذف الاستعلامات غير المكتملة وتسجيل عملية الحذف
+@login_required
+@require_POST
+def delete_inquiry_view(request, inquiry_id):
+    organization = get_user_organization(request.user)
+
+    if (
+        organization is None
+        or not organization.is_active
+        or not request.user.has_perm('inquiries.delete_inquiry')
+    ):
+        return render(request, '403.html', status=403)
+
+    try:
+        inquiry = Inquiry.objects.get(
+            pk=inquiry_id,
+            organization=organization,
+            created_by=request.user
+        )
+
+    except Inquiry.DoesNotExist:
+        return render(request, '404.html', status=404)
+
+    if inquiry.status not in (
+        Inquiry.Status.DRAFT,
+        Inquiry.Status.UNAVAILABLE
+    ):
+        return render(request, '403.html', status=403)
+
+    with transaction.atomic():
+        reference_number = inquiry.reference_number
+        inquiry.delete()
+
+        log_action(
+            request.user,
+            AuditLog.Action.INQUIRY_DELETED,
+            reference_number
+        )
+
+    return redirect('inquiries:new_inquiry_view')
+
+
+
+
+
+# إعادة محاولة التحقق من الاستعلام عند تعذر الاتصال بيقين
+@login_required
+@require_POST
+def retry_inquiry_view(request, inquiry_id):
+    organization = get_user_organization(request.user)
+
+    if (
+        organization is None
+        or not organization.is_active
+        or not request.user.has_perm('inquiries.change_inquiry')
+    ):
+        return render(request, '403.html', status=403)
+
+    try:
+        inquiry = Inquiry.objects.get(
+            pk=inquiry_id,
+            organization=organization,
+            created_by=request.user
+        )
+
+    except Inquiry.DoesNotExist:
+        return render(request, '404.html', status=404)
+
+    if inquiry.status not in (
+        Inquiry.Status.DRAFT,
+        Inquiry.Status.UNAVAILABLE
+    ):
+        return render(request, '403.html', status=403)
+
+    response = perform_verification(inquiry)
+
+    with transaction.atomic():
+        save_verification_result(inquiry, response)
+
+        log_action(
+            request.user,
+            AuditLog.Action.INQUIRY_VERIFIED,
+            inquiry.reference_number
+        )
+
+    return redirect(
+        'inquiries:inquiry_detail_view',
+        inquiry_id=inquiry.pk
+    )
+
+
+
+# إعادة التحقق بإنشاء استعلام جديد مرتبط بالاستعلام السابق
+@login_required
+@require_POST
+def reverify_inquiry_view(request, inquiry_id):
+    organization = get_user_organization(request.user)
+
+    if (
+        organization is None
+        or not organization.is_active
+        or not request.user.has_perm('inquiries.view_inquiry')
+        or not request.user.has_perm('inquiries.add_inquiry')
+    ):
+        return render(request, '403.html', status=403)
+
+    inquiries = Inquiry.objects.filter(organization=organization)
+
+    if not request.user.membership.is_manager():
+        inquiries = inquiries.filter(created_by=request.user)
+
+    try:
+        previous = inquiries.get(pk=inquiry_id)
+
+    except Inquiry.DoesNotExist:
+        return render(request, '404.html', status=404)
+
+    if previous.status not in (
+        Inquiry.Status.VERIFIED,
+        Inquiry.Status.REVIEW,
+        Inquiry.Status.FAILED
+    ):
+        return render(request, '403.html', status=403)
+
+    inquiry = Inquiry(
+        reference_number=generate_reference_number(),
+        organization=organization,
+        created_by=request.user,
+        inquiry_type=previous.inquiry_type,
+        national_id=previous.national_id,
+        date_of_birth=previous.date_of_birth,
+        sequence_number=previous.sequence_number,
+        plate_number=previous.plate_number,
+        plate_letters=previous.plate_letters,
+        document_number=previous.document_number,
+        document_type=previous.document_type,
+        previous_inquiry=previous
+    )
+
+    response = perform_verification(inquiry)
+
+    with transaction.atomic():
+        inquiry.save()
+        save_verification_result(inquiry, response)
+
+        log_action(
+            request.user,
+            AuditLog.Action.INQUIRY_VERIFIED,
+            inquiry.reference_number
+        )
+
+    return redirect(
+        'inquiries:inquiry_detail_view',
+        inquiry_id=inquiry.pk
     )
