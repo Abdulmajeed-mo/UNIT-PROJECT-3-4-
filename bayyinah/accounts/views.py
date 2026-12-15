@@ -6,9 +6,10 @@ from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import IntegrityError, transaction
-from organizations.models import Organization, Membership, AuditLog
+from organizations.models import Organization, Membership, AuditLog, OrganizationChangeRequest
 from organizations.utils import get_user_organization, log_action
 from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, ChangePasswordForm
+from main.texts import text
 
 
 def get_next_url(request: HttpRequest):
@@ -45,12 +46,12 @@ def sign_up_view(request: HttpRequest):
                     user.groups.add(managers)
                     log_action(user, AuditLog.Action.ORGANIZATION_REGISTERED)
 
-                messages.success(request, "Your organization was created. Sign in to start.")
+                messages.success(request, text("organization_was_created_sign"))
                 return redirect("accounts:sign_in_view")
             except IntegrityError:
-                messages.error(request, "This username is already taken. Try another one.")
+                messages.error(request, text("username_already_taken_try"))
             except Exception:
-                messages.error(request, "Your organization was not created. Try again.")
+                messages.error(request, text("organization_was_not_created"))
     else:
         form = OrganizationSignUpForm()
 
@@ -66,7 +67,11 @@ def sign_in_view(request: HttpRequest):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            messages.success(request, f"Welcome back, {user.first_name or user.username}.")
+            messages.success(request, text("welcome_back").format(name=user.first_name or user.username))
+            if user.is_superuser:
+                pending = OrganizationChangeRequest.objects.filter(status=OrganizationChangeRequest.Status.PENDING).count()
+                if pending:
+                    messages.info(request, text("pending_requests_alert").format(count=pending))
             return redirect(get_next_url(request))
     else:
         form = SignInForm(request)
@@ -77,7 +82,7 @@ def sign_in_view(request: HttpRequest):
 def log_out_view(request: HttpRequest):
     if request.method == "POST":
         logout(request)
-        messages.success(request, "You signed out.")
+        messages.success(request, text("signed_out"))
     return redirect("main:home_view")
 
 
@@ -94,7 +99,7 @@ def update_profile_view(request: HttpRequest):
         form = ProfileForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
-            messages.success(request, "Your profile was updated.")
+            messages.success(request, text("profile_was_updated"))
             return redirect("accounts:profile_view")
     else:
         form = ProfileForm(instance=request.user)
@@ -109,7 +114,7 @@ def change_password_view(request: HttpRequest):
         if form.is_valid():
             user = form.save()
             update_session_auth_hash(request, user)
-            messages.success(request, "Your password was changed.")
+            messages.success(request, text("password_was_changed"))
             return redirect("accounts:profile_view")
     else:
         form = ChangePasswordForm(request.user)

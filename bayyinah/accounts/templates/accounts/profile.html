@@ -1,6 +1,6 @@
 {% extends "main/base.html" %}
 
-{% block title %}Profile | BAYYINAH{% endblock %}
+{% block title %}{{ t.profile }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
@@ -16,35 +16,35 @@
                     </div>
 
                     <div class="report-row">
-                        <span>Email</span>
-                        <span class="fw-semibold">{{ request.user.email|default:"Not set" }}</span>
+                        <span>{{ t.email }}</span>
+                        <span class="fw-semibold">{{ request.user.email|default:t.not_set }}</span>
                     </div>
                     <div class="report-row">
-                        <span>Organization</span>
-                        <span class="fw-semibold">{{ organization.name|default:"No organization" }}</span>
+                        <span>{{ t.organization }}</span>
+                        <span class="fw-semibold">{{ organization.name|default:t.no_organization }}</span>
                     </div>
                     <div class="report-row">
-                        <span>Role</span>
+                        <span>{{ t.role }}</span>
                         <span class="fw-semibold">
                             {% if is_manager %}
-                                Manager
+                                {{ t.manager }}
                             {% elif organization %}
-                                Employee
+                                {{ t.employee }}
                             {% elif request.user.is_superuser %}
-                                Platform admin
+                                {{ t.platform_admin }}
                             {% else %}
-                                No role
+                                {{ t.no_role }}
                             {% endif %}
                         </span>
                     </div>
                     <div class="report-row">
-                        <span>Member since</span>
+                        <span>{{ t.member_since }}</span>
                         <span class="fw-semibold">{{ request.user.date_joined|date:"j M Y" }}</span>
                     </div>
 
                     <div class="d-flex flex-wrap gap-2 mt-4">
-                        <a href="{% url 'accounts:update_profile_view' %}" class="btn btn-primary"><i class="bi bi-pencil"></i> Edit profile</a>
-                        <a href="{% url 'accounts:change_password_view' %}" class="btn btn-outline-secondary"><i class="bi bi-key"></i> Change password</a>
+                        <a href="{% url 'accounts:update_profile_view' %}" class="btn btn-primary"><i class="bi bi-pencil"></i> {{ t.edit_profile }}</a>
+                        <a href="{% url 'accounts:change_password_view' %}" class="btn btn-outline-secondary"><i class="bi bi-key"></i> {{ t.change_password }}</a>
                     </div>
                 </div>
             </div>

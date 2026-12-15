@@ -1,22 +1,22 @@
 {% extends "main/base.html" %}
 
-{% block title %}Activity log | BAYYINAH{% endblock %}
+{% block title %}{{ t.activity_log }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-            <h1 class="h3 mb-1">Activity log</h1>
-            <p class="text-body-secondary mb-0">Everything your team did, newest first.</p>
+            <h1 class="h3 mb-1">{{ t.activity_log }}</h1>
+            <p class="text-body-secondary mb-0">{{ t.everything_team_did_newest }}</p>
         </div>
         <form method="get" class="d-flex gap-2">
-            <label for="action" class="visually-hidden">Action</label>
+            <label for="action" class="visually-hidden">{{ t.action }}</label>
             <select name="action" id="action" class="form-select form-select-sm">
-                <option value="">All actions</option>
+                <option value="">{{ t.all_actions }}</option>
                 {% for value, label in actions %}
                     <option value="{{ value }}" {% if value == selected_action %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}
             </select>
-            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <button type="submit" class="btn btn-primary btn-sm">{{ t.filter }}</button>
         </form>
     </div>
 
@@ -25,7 +25,7 @@
             {% for log in page_obj %}
                 <li class="list-group-item d-flex flex-column flex-md-row justify-content-between gap-1 py-3">
                     <div>
-                        <span class="fw-semibold">{{ log.user.get_full_name|default:log.user.username|default:"Deleted user" }}</span>
+                        <span class="fw-semibold">{{ log.user.get_full_name|default:log.user.username|default:t.deleted_user }}</span>
                         <span class="text-body-secondary">{{ log.get_action_display|lower }}</span>
                         {% if log.reference %}
                             <span class="badge text-bg-secondary">{{ log.reference }}</span>
@@ -34,7 +34,7 @@
                     <span class="small text-body-secondary">{{ log.created_at|date:"j M Y, H:i" }}</span>
                 </li>
             {% empty %}
-                <li class="list-group-item text-center text-body-secondary py-5">No activity matches this filter.</li>
+                <li class="list-group-item text-center text-body-secondary py-5">{{ t.no_activity_matches_filter }}</li>
             {% endfor %}
         </ul>
     </div>

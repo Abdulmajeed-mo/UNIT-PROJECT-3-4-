@@ -1,30 +1,30 @@
 {% extends "main/base.html" %}
 
-{% block title %}New Verification | BAYYINAH{% endblock %}
+{% block title %}{{ t.new_verification_title }} | BAYYINAH{% endblock %}
 
 {% block content %}
 <div class="py-4">
 
-    <h1 class="fw-bold">New Verification</h1>
+    <h1 class="fw-bold">{{ t.new_verification_title }}</h1>
     <p class="text-body-secondary">
-        Select the verification type to get started.
+        {{ t.select_verification_type_get }}
     </p>
 
     <div class="nav nav-pills gap-2 my-4">
 
         <a href="{% url 'inquiries:new_inquiry_view' %}?type=identity"
            class="nav-link {% if inquiry_type == 'identity' %}active{% endif %}">
-            <i class="bi bi-person-vcard me-2"></i>Identity
+            <i class="bi bi-person-vcard me-2"></i>{{ t.identity }}
         </a>
 
         <a href="{% url 'inquiries:new_inquiry_view' %}?type=vehicle"
            class="nav-link {% if inquiry_type == 'vehicle' %}active{% endif %}">
-            <i class="bi bi-car-front me-2"></i>Vehicle
+            <i class="bi bi-car-front me-2"></i>{{ t.vehicle }}
         </a>
 
         <a href="{% url 'inquiries:new_inquiry_view' %}?type=document"
            class="nav-link {% if inquiry_type == 'document' %}active{% endif %}">
-            <i class="bi bi-file-earmark-check me-2"></i>Document
+            <i class="bi bi-file-earmark-check me-2"></i>{{ t.document }}
         </a>
 
     </div>
@@ -39,7 +39,7 @@
 
                 {% if form.errors %}
                     <div class="alert alert-danger">
-                        Please check the entered information.
+                        {{ t.please_check_entered_information }}
                         {{ form.non_field_errors }}
                         {{ form.inquiry_type.errors }}
                     </div>
@@ -62,7 +62,7 @@
                         </div>
 
                         <p class="text-body-secondary">
-                            Or enter the plate details:
+                            {{ t.enter_plate_details }}
                         </p>
 
                         <div class="col-md-6">
@@ -91,12 +91,12 @@
 
                     <button type="submit" name="action"
                             value="verify" class="btn btn-primary">
-                        <i class="bi bi-shield-check me-2"></i>Verify Now
+                        <i class="bi bi-shield-check me-2"></i>{{ t.verify_now }}
                     </button>
 
                     <button type="submit" name="action"
                             value="draft" class="btn btn-outline-secondary">
-                        <i class="bi bi-save me-2"></i>Save Draft
+                        <i class="bi bi-save me-2"></i>{{ t.save_draft }}
                     </button>
 
                 </div>
@@ -106,29 +106,29 @@
     </div>
 
     <details class="card p-3 mt-4">
-        <summary class="fw-semibold">Demo Data</summary>
+        <summary class="fw-semibold">{{ t.demo_data }}</summary>
 
         <div class="table-responsive mt-3">
             <table class="table table-sm">
                 <tbody>
                     <tr>
-                        <th>National ID</th>
+                        <th>{{ t.national_id }}</th>
                         <td>1000000001</td>
                     </tr>
                     <tr>
-                        <th>Date of Birth</th>
+                        <th>{{ t.date_birth_title }}</th>
                         <td>1998-05-15</td>
                     </tr>
                     <tr>
-                        <th>Sequence Number</th>
+                        <th>{{ t.sequence_number_title }}</th>
                         <td>100000001</td>
                     </tr>
                     <tr>
-                        <th>Document Number</th>
+                        <th>{{ t.document_number_title }}</th>
                         <td>DOC-0001</td>
                     </tr>
                     <tr>
-                        <th>Document Type</th>
+                        <th>{{ t.document_type_title }}</th>
                         <td>driving_license</td>
                     </tr>
                 </tbody>
