@@ -1,13 +1,27 @@
 {% extends "main/base.html" %}
 
-{% block title %}Organization settings | BAYYINAH{% endblock %}
+{% block title %}{{ t.organization_settings }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
-                    <h1 class="h3 mb-4">Organization settings</h1>
+                    <h1 class="h3 mb-1">{{ t.organization_settings }}</h1>
+                    <p class="text-body-secondary mb-4">{{ t.settings_hint }}</p>
+
+                    {% if latest_request.status == "pending" %}
+                        <div class="alert alert-warning">
+                            <div class="fw-semibold mb-2"><i class="bi bi-hourglass-split"></i> {{ t.change_waiting }}</div>
+                            <div class="small">{{ latest_request.name }} - {{ latest_request.get_organization_type_display }} - {{ latest_request.email }}</div>
+                            <div class="small text-body-secondary">{{ latest_request.created_at|date:"j M Y, H:i" }}</div>
+                        </div>
+                    {% elif latest_request.status == "rejected" %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-x-octagon"></i> {{ t.change_rejected }}
+                            <div class="small">{{ latest_request.reviewed_at|date:"j M Y, H:i" }}</div>
+                        </div>
+                    {% endif %}
 
                     <form method="post" novalidate>
                         {% csrf_token %}
@@ -15,7 +29,7 @@
                         {% include "main/form_field.html" with field=form.organization_type %}
                         {% include "main/form_field.html" with field=form.email %}
 
-                        <button type="submit" class="btn btn-primary mt-2">Save changes</button>
+                        <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-send"></i> {{ t.send_for_approval }}</button>
                     </form>
                 </div>
             </div>

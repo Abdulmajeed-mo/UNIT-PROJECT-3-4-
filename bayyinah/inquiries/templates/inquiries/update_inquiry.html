@@ -1,11 +1,11 @@
 {% extends "main/base.html" %}
 
-{% block title %}Edit Inquiry | BAYYINAH{% endblock %}
+{% block title %}{{ t.edit_inquiry }} | BAYYINAH{% endblock %}
 
 {% block content %}
 <div class="py-4">
 
-    <h1 class="fw-bold">Edit Inquiry</h1>
+    <h1 class="fw-bold">{{ t.edit_inquiry }}</h1>
     <p class="text-body-secondary">{{ inquiry.reference_number }}</p>
 
     <div class="card shadow-sm">
@@ -27,12 +27,12 @@
                 <div class="d-flex flex-wrap gap-2 mt-4">
 
                     <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-2"></i>Save Changes
+                        <i class="bi bi-save me-2"></i>{{ t.save_changes_title }}
                     </button>
 
                     <a href="{% url 'inquiries:inquiry_detail_view' inquiry.pk %}"
                        class="btn btn-outline-secondary">
-                        Cancel
+                        {{ t.cancel }}
                     </a>
 
                 </div>

@@ -1,13 +1,13 @@
 {% extends "main/base.html" %}
 
-{% block title %}Edit profile | BAYYINAH{% endblock %}
+{% block title %}{{ t.edit_profile }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
-                    <h1 class="h3 mb-4">Edit profile</h1>
+                    <h1 class="h3 mb-4">{{ t.edit_profile }}</h1>
 
                     <form method="post" novalidate>
                         {% csrf_token %}
@@ -22,8 +22,8 @@
                         {% include "main/form_field.html" with field=form.email %}
 
                         <div class="d-flex gap-2 mt-2">
-                            <button type="submit" class="btn btn-primary">Save changes</button>
-                            <a href="{% url 'accounts:profile_view' %}" class="btn btn-outline-secondary">Back to profile</a>
+                            <button type="submit" class="btn btn-primary">{{ t.save_changes }}</button>
+                            <a href="{% url 'accounts:profile_view' %}" class="btn btn-outline-secondary">{{ t.back_profile }}</a>
                         </div>
                     </form>
                 </div>

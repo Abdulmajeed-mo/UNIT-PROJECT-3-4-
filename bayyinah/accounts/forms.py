@@ -1,10 +1,11 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
 from organizations.models import Organization
+from main.translate import text, text_lazy
 
 
 class BootstrapFormMixin:
@@ -18,15 +19,15 @@ class BootstrapFormMixin:
 
 
 class OrganizationSignUpForm(BootstrapFormMixin, forms.Form):
-    organization_name = forms.CharField(max_length=150)
-    organization_type = forms.ChoiceField(choices=Organization.OrganizationType.choices)
-    organization_email = forms.EmailField()
-    first_name = forms.CharField(max_length=150)
-    last_name = forms.CharField(max_length=150)
-    username = forms.CharField(max_length=150, validators=[UnicodeUsernameValidator()])
-    email = forms.EmailField()
-    password = forms.CharField(widget=forms.PasswordInput)
-    confirm_password = forms.CharField(widget=forms.PasswordInput)
+    organization_name = forms.CharField(label=text_lazy("organization_name"), max_length=150)
+    organization_type = forms.ChoiceField(label=text_lazy("organization_type"), choices=Organization.OrganizationType.choices)
+    organization_email = forms.EmailField(label=text_lazy("organization_email"))
+    first_name = forms.CharField(label=text_lazy("first_name"), max_length=150)
+    last_name = forms.CharField(label=text_lazy("last_name"), max_length=150)
+    username = forms.CharField(label=text_lazy("username"), max_length=150, validators=[UnicodeUsernameValidator()])
+    email = forms.EmailField(label=text_lazy("email"))
+    password = forms.CharField(label=text_lazy("password"), widget=forms.PasswordInput)
+    confirm_password = forms.CharField(label=text_lazy("confirm_password"), widget=forms.PasswordInput)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -35,13 +36,13 @@ class OrganizationSignUpForm(BootstrapFormMixin, forms.Form):
     def clean_username(self):
         username = self.cleaned_data["username"].strip()
         if User.objects.filter(username__iexact=username).exists():
-            raise ValidationError("This username is already taken. Try another one.")
+            raise ValidationError(text("username_already_taken_try"))
         return username
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
         if User.objects.filter(email__iexact=email).exists():
-            raise ValidationError("This email is already registered. Try another one.")
+            raise ValidationError(text("email_already_registered_try"))
         return email
 
     def clean(self):
@@ -50,7 +51,7 @@ class OrganizationSignUpForm(BootstrapFormMixin, forms.Form):
         confirm_password = cleaned_data.get("confirm_password")
 
         if password and confirm_password and password != confirm_password:
-            self.add_error("confirm_password", "The passwords don't match.")
+            self.add_error("confirm_password", text("passwords_dont_match"))
 
         if password:
             user = User(
@@ -89,5 +90,14 @@ class ProfileForm(BootstrapFormMixin, forms.ModelForm):
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
         if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
-            raise ValidationError("This email is already registered. Try another one.")
+            raise ValidationError(text("email_already_registered_try"))
         return email
+
+
+class ChangePasswordForm(BootstrapFormMixin, PasswordChangeForm):
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["old_password"].label = text("current_password")
+        self.fields["new_password2"].label = text("confirm_new_password")
+        self.add_bootstrap_classes()

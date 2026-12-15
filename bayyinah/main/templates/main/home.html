@@ -1,18 +1,18 @@
 {% extends "main/base.html" %}
 
-{% block title %}Home | BAYYINAH{% endblock %}
+{% block title %}{{ t.home }} | BAYYINAH{% endblock %}
 
 {% block content %}
-    <section class="hero row align-items-center g-5">
+    <section class="hero row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
-            <h1 class="hero-title mb-3">Trust before every transaction</h1>
-            <p class="lead text-body-secondary mb-4">BAYYINAH helps car dealers, rental companies and insurers verify a customer's identity, vehicle ownership and documents before closing a deal, and keeps every result on record.</p>
+            <h1 class="hero-title mb-3">{{ t.trust_before_every_transaction }}</h1>
+            <p class="lead text-body-secondary mb-4">{{ t.bayyinah_helps_car_dealers }}</p>
             {% if request.user.is_authenticated %}
-                <a href="{% url 'dashboard:dashboard_view' %}" class="btn btn-primary btn-lg">Go to your dashboard</a>
+                <a href="{% url 'dashboard:dashboard_view' %}" class="btn btn-primary btn-lg">{{ t.go_dashboard }}</a>
             {% else %}
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{% url 'accounts:sign_up_view' %}" class="btn btn-primary btn-lg">Register your organization</a>
-                    <a href="{% url 'accounts:sign_in_view' %}" class="btn btn-outline-primary btn-lg">Sign in</a>
+                    <a href="{% url 'accounts:sign_up_view' %}" class="btn btn-primary btn-lg">{{ t.register_organization }}</a>
+                    <a href="{% url 'accounts:sign_in_view' %}" class="btn btn-outline-primary btn-lg">{{ t.sign }}</a>
                 </div>
             {% endif %}
         </div>
@@ -22,25 +22,25 @@
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>
                             <div class="small text-body-secondary">BYN-000123</div>
-                            <div class="fw-semibold">Vehicle verification</div>
+                            <div class="fw-semibold">{{ t.vehicle_verification }}</div>
                         </div>
-                        <span class="status status-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
+                        <span class="status status-verified"><i class="bi bi-patch-check-fill"></i> {{ t.verified }}</span>
                     </div>
                     <div class="report-row">
-                        <span>Identity match</span>
-                        <span class="fw-semibold">Yes</span>
+                        <span>{{ t.identity_match }}</span>
+                        <span class="fw-semibold">{{ t.yes }}</span>
                     </div>
                     <div class="report-row">
-                        <span>Ownership match</span>
-                        <span class="fw-semibold">Yes</span>
+                        <span>{{ t.ownership_match }}</span>
+                        <span class="fw-semibold">{{ t.yes }}</span>
                     </div>
                     <div class="report-row">
-                        <span>Registration expiry</span>
+                        <span>{{ t.registration_expiry }}</span>
                         <span class="fw-semibold">2027-03-01</span>
                     </div>
                     <div class="report-row">
-                        <span>National ID</span>
-                        <span class="fw-semibold">1******234</span>
+                        <span>{{ t.national_id }}</span>
+                        <span class="fw-semibold"><bdi dir="ltr">1******234</bdi></span>
                     </div>
                 </div>
             </div>
@@ -48,32 +48,32 @@
     </section>
 
     <section class="py-5">
-        <h2 class="h3 mb-4">What you can verify</h2>
+        <h2 class="h3 mb-4">{{ t.what_verify }}</h2>
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="card h-100">
+                <div class="card service-card h-100">
                     <div class="card-body p-4">
                         <span class="service-icon mb-3"><i class="bi bi-person-vcard"></i></span>
-                        <h3 class="h5">Identity</h3>
-                        <p class="text-body-secondary mb-0">Match a national ID with a date of birth and check that the ID has not expired.</p>
+                        <h3 class="h5">{{ t.identity }}</h3>
+                        <p class="text-body-secondary mb-0">{{ t.match_national_id_date }}</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100">
+                <div class="card service-card h-100">
                     <div class="card-body p-4">
                         <span class="service-icon mb-3"><i class="bi bi-car-front"></i></span>
-                        <h3 class="h5">Vehicle</h3>
-                        <p class="text-body-secondary mb-0">Look up a vehicle by sequence or plate number and confirm the customer is its registered owner.</p>
+                        <h3 class="h5">{{ t.vehicle }}</h3>
+                        <p class="text-body-secondary mb-0">{{ t.look_up_vehicle_by }}</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100">
+                <div class="card service-card h-100">
                     <div class="card-body p-4">
                         <span class="service-icon mb-3"><i class="bi bi-file-earmark-check"></i></span>
-                        <h3 class="h5">Document</h3>
-                        <p class="text-body-secondary mb-0">Confirm a document belongs to the customer and see whether it is still valid.</p>
+                        <h3 class="h5">{{ t.document }}</h3>
+                        <p class="text-body-secondary mb-0">{{ t.confirm_document_belongs_customer }}</p>
                     </div>
                 </div>
             </div>
@@ -81,27 +81,27 @@
     </section>
 
     <section class="py-5">
-        <h2 class="h3 mb-4">How it works</h2>
+        <h2 class="h3 mb-4">{{ t.how_works }}</h2>
         <div class="row g-4">
             <div class="col-md-4 d-flex gap-3">
                 <span class="step-number flex-shrink-0">1</span>
                 <div>
-                    <h3 class="h6 mb-1">Enter the customer's data</h3>
-                    <p class="text-body-secondary mb-0">Choose a service and fill in a short form.</p>
+                    <h3 class="h6 mb-1">{{ t.enter_customers_data }}</h3>
+                    <p class="text-body-secondary mb-0">{{ t.choose_service_fill_short }}</p>
                 </div>
             </div>
             <div class="col-md-4 d-flex gap-3">
                 <span class="step-number flex-shrink-0">2</span>
                 <div>
-                    <h3 class="h6 mb-1">We check the registry</h3>
-                    <p class="text-body-secondary mb-0">BAYYINAH asks the reference registry and applies the verification rules.</p>
+                    <h3 class="h6 mb-1">{{ t.we_check_registry }}</h3>
+                    <p class="text-body-secondary mb-0">{{ t.bayyinah_asks_reference_registry }}</p>
                 </div>
             </div>
             <div class="col-md-4 d-flex gap-3">
                 <span class="step-number flex-shrink-0">3</span>
                 <div>
-                    <h3 class="h6 mb-1">Get a clear report</h3>
-                    <p class="text-body-secondary mb-0">See the result at once and find it later in your organization's history.</p>
+                    <h3 class="h6 mb-1">{{ t.get_clear_report }}</h3>
+                    <p class="text-body-secondary mb-0">{{ t.see_result_at_once }}</p>
                 </div>
             </div>
         </div>
@@ -110,8 +110,8 @@
     <section class="py-5">
         <div class="card">
             <div class="card-body p-4">
-                <h2 class="h4">About BAYYINAH</h2>
-                <p class="text-body-secondary mb-0">Each organization works in its own private space: managers add their employees, employees run verifications, and nobody can see another organization's records. BAYYINAH is a training project, and the reference registry it checks against holds synthetic data only.</p>
+                <h2 class="h4">{{ t.about_bayyinah }}</h2>
+                <p class="text-body-secondary mb-0">{{ t.each_organization_works_own }}</p>
             </div>
         </div>
     </section>

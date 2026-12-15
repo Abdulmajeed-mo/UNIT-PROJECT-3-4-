@@ -1,21 +1,22 @@
 from django.db import models
 from django.contrib.auth.models import User
 from organizations.models import Organization
+from main.translate import text_lazy
 
 # مودل الاستعلامات
 class Inquiry(models.Model):
 
     class InquiryType(models.TextChoices):
-        IDENTITY = 'identity', 'Identity'
-        VEHICLE = 'vehicle', 'Vehicle'
-        DOCUMENT = 'document', 'Document'
+        IDENTITY = 'identity', text_lazy("identity")
+        VEHICLE = 'vehicle', text_lazy("vehicle")
+        DOCUMENT = 'document', text_lazy("document")
 
     class Status(models.TextChoices):
-        DRAFT = 'draft', 'Draft'
-        VERIFIED = 'verified', 'Verified'
-        REVIEW = 'review', 'Needs Review'
-        FAILED = 'failed', 'Failed'
-        UNAVAILABLE = 'unavailable', 'Unavailable'
+        DRAFT = 'draft', text_lazy("draft")
+        VERIFIED = 'verified', text_lazy("verified")
+        REVIEW = 'review', text_lazy("needs_review_title")
+        FAILED = 'failed', text_lazy("failed")
+        UNAVAILABLE = 'unavailable', text_lazy("unavailable")
 
     reference_number = models.CharField(max_length=20, unique=True)
 

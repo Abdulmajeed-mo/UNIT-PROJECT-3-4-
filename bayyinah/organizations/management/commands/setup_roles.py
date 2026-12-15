@@ -8,6 +8,7 @@ MANAGER_PERMISSIONS = [
     "view_membership",
     "add_membership",
     "change_membership",
+    "delete_membership",
     "view_auditlog",
     "view_inquiry",
     "add_inquiry",

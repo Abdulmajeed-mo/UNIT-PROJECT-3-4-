@@ -30,6 +30,8 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 - Organization sign up: the organization and its manager account are created together in one transaction.
 - Employee management: managers add employees with a temporary password, and can deactivate or reactivate them.
+- Organization detail changes (name, type, email) wait for the platform admin's approval before they apply.
+- Users can change their password from their profile, so employees can replace the temporary one.
 - Identity, vehicle and document verification against the YAQEEN registry.
 - Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
 - Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
@@ -38,12 +40,25 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Inquiry history with search by reference number, filters, sorting and pagination.
 - Activity log of everything the team did.
 - Organization data isolation: users only see their own organization's records, even when opening a URL directly.
+- Arabic and English interface with a language button, including a right-to-left layout for Arabic.
 - Light and dark mode that stays the same across pages.
 - Responsive layout for phones, tablets and desktops.
+- Smooth page transitions, and dashboard cards that open the history already filtered by status.
+
+## Screenshots
+
+| Home | Dashboard |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Verification report | Arabic interface |
+|---|---|
+| ![Verification report](docs/screenshots/report.png) | ![Dashboard in Arabic](docs/screenshots/arabic.png) |
+
+<img src="docs/screenshots/mobile-dark.png" alt="Inquiry history on a phone in dark mode" width="300">
 
 ## Project documents
 
-- [User Stories](docs/user-stories.md)
 - [UML](docs/uml.md)
 - [Wireframes](docs/wireframes.md)
 
@@ -109,13 +124,19 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000/
 
+## Translations
+
+The language button saves the choice in a cookie named `lang`. On every request, `main/middleware.py` reads that cookie and `main/context_processors.py` hands the templates the matching texts as `t`, so a template writes `{{ t.inquiry_history }}`.
+
+All texts are in `bayyinah/main/translate.py`, in an English and an Arabic dictionary with the same keys. To add a text, add its key to both dictionaries. Python code uses `text("key")`, and forms and models use `text_lazy("key")`.
+
 ## Demo accounts
 
 1. Open **Register organization** and create an organization. This account becomes the organization's **manager**.
 2. Sign in as the manager, open **Employees** and add an employee with a temporary password.
 3. Sign in as the employee to try the employee view.
 4. Repeat step 1 with a second organization to test that organizations can't see each other's records.
-5. Use the superuser from `createsuperuser` to open **Django Admin** at `/admin/`.
+5. Sign in with the superuser from `createsuperuser` to review **Change requests** from organizations, or open **Django Admin** at `/admin/`.
 
 Test data for verifications is shown on the **New verification** page under **Demo Data**.
 
@@ -123,8 +144,8 @@ Test data for verifications is shown on the **New verification** page under **De
 
 | Role | How they get it | What they can do |
 |---|---|---|
-| Platform admin | `createsuperuser` | Manage organizations, memberships and inquiries in Django Admin, and deactivate an organization |
-| Manager | Registers the organization | Everything an employee can do, plus manage employees, edit organization settings, see all the organization's inquiries and the activity log |
+| Platform admin | `createsuperuser` | Approve or reject organization change requests, manage organizations, memberships and inquiries in Django Admin, and deactivate an organization |
+| Manager | Registers the organization | Everything an employee can do, plus manage employees, request changes to the organization's details, see all the organization's inquiries and the activity log |
 | Employee | Added by a manager | Run verifications, save and edit their own drafts, and see their own inquiries |
 
 | Group | Permissions |
@@ -151,5 +172,5 @@ Responses: `200` with the result, `400` for missing data, `401` for a wrong API 
 
 - YAQEEN holds a small set of synthetic records and is read-only.
 - Document verification checks the registry record only. It doesn't read or check document images.
-- Employees get a temporary password from their manager. There is no password reset by email yet.
+- There is no password reset by email. A user who forgets their password needs the platform admin to set a new one.
 - The project runs on SQLite and the Django development server only.

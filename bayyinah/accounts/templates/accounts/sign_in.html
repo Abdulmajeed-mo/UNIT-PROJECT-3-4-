@@ -1,13 +1,13 @@
 {% extends "main/base.html" %}
 
-{% block title %}Sign in | BAYYINAH{% endblock %}
+{% block title %}{{ t.sign }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
-                    <h1 class="h3 mb-4">Sign in</h1>
+                    <h1 class="h3 mb-4">{{ t.sign }}</h1>
 
                     <form method="post" novalidate>
                         {% csrf_token %}
@@ -19,10 +19,10 @@
                         {% include "main/form_field.html" with field=form.username %}
                         {% include "main/form_field.html" with field=form.password %}
 
-                        <button type="submit" class="btn btn-primary w-100 mt-2">Sign in</button>
+                        <button type="submit" class="btn btn-primary w-100 mt-2">{{ t.sign }}</button>
                     </form>
 
-                    <p class="text-center text-body-secondary mt-4 mb-0">New organization? <a href="{% url 'accounts:sign_up_view' %}">Register</a></p>
+                    <p class="text-center text-body-secondary mt-4 mb-0">{{ t.new_organization }} <a href="{% url 'accounts:sign_up_view' %}">{{ t.register }}</a></p>
                 </div>
             </div>
         </div>
