@@ -152,20 +152,6 @@
     background-color: #242b31;
 }
 
-.hero {
-    padding: 3rem 0;
-}
-
-.hero-title {
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.report-preview {
-    border-inline-start: 4px solid var(--bs-primary);
-}
-
 .report-row {
     display: flex;
     justify-content: space-between;
@@ -250,25 +236,6 @@ html[lang="ar"] .navbar-brand {
 
 .inquiry-row:hover {
     background-color: rgba(var(--bs-primary-rgb), 0.06);
-}
-
-.service-card {
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.service-card:hover {
-    border-color: rgba(var(--bs-primary-rgb), 0.45);
-    box-shadow: 0 10px 22px var(--card-shadow);
-}
-
-.service-card .service-icon {
-    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.08) rotate(-4deg);
-    color: var(--bs-body-bg);
-    background-color: var(--bs-primary);
 }
 
 html {
@@ -387,6 +354,426 @@ html {
 
 .btn-primary:hover {
     box-shadow: 0 6px 16px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+@font-face {
+    font-family: "The Year of Handicrafts";
+    font-weight: 900;
+    font-display: swap;
+    src: url("../fonts/TheYearofHandicrafts-Black.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+    font-family: "The Year of Handicrafts";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/TheYearofHandicrafts-SemiBold.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+.welcome {
+    --w-bg: #eef4f1;
+    --w-word: #0e2a20;
+    --w-muted: #5b7a6e;
+    --w-lead: #4a5d56;
+    --w-outline: #9fbfb2;
+    --w-sky-top: #eef4f1;
+    --w-sky-bottom: #cfe5da;
+    --w-building: #b8d1c5;
+    --w-landmark: #a6c3b6;
+    --w-window: #cadfd5;
+    --w-window-lit: #cadfd5;
+    --w-ball: #e0a93b;
+    --w-lamp: #93b2a5;
+    --w-lamp-head: #e9efec;
+    --w-lamp-glow: 0;
+    --w-sun: 1;
+    --w-moon: 0;
+    --w-stars: 0;
+    --w-road: #2f3b37;
+    --w-curb: #8fb3a4;
+    --w-lane: #e4ece8;
+    --w-shadow: 0.25;
+    --w-beam: 0.55;
+    --w-accent: #047857;
+    --w-shield: #ffffff;
+    --w-halo: 0.08;
+    --w-cone: 0.12;
+    --w-chip-bg: #ffffff;
+    --w-chip-border: #b7d8c9;
+    --w-chip-text: #1c2623;
+    --w-chip-tick: #ffffff;
+    overflow: hidden;
+    color: var(--w-word);
+    background-color: var(--w-bg);
+    font-family: "Readex Pro", var(--bs-body-font-family);
+}
+
+[data-bs-theme="dark"] .welcome {
+    --w-bg: #050d0a;
+    --w-word: #f3faf6;
+    --w-muted: #8aa69b;
+    --w-lead: #a3b8b0;
+    --w-outline: #4d6a5f;
+    --w-sky-top: #050d0a;
+    --w-sky-bottom: #0c231b;
+    --w-building: #0f241d;
+    --w-landmark: #11281f;
+    --w-window: #1f4537;
+    --w-window-lit: #f2c46d;
+    --w-ball: #e9b44c;
+    --w-lamp: #1a3129;
+    --w-lamp-head: #fff1c4;
+    --w-lamp-glow: 0.07;
+    --w-sun: 0;
+    --w-moon: 0.85;
+    --w-stars: 0.55;
+    --w-road: #08120f;
+    --w-curb: #1b3a2f;
+    --w-lane: #2b4a3f;
+    --w-shadow: 0.55;
+    --w-beam: 1;
+    --w-accent: #34d399;
+    --w-shield: #0a1f18;
+    --w-halo: 0.07;
+    --w-cone: 0.14;
+    --w-chip-bg: #0b1d17;
+    --w-chip-border: #21503f;
+    --w-chip-text: #e6f2ed;
+    --w-chip-tick: #05140e;
+}
+
+[data-bs-theme="dark"] .welcome .btn-primary {
+    --bs-btn-color: #03140d;
+    --bs-btn-bg: #10b981;
+    --bs-btn-border-color: #10b981;
+    --bs-btn-hover-color: #03140d;
+    --bs-btn-hover-bg: #34d399;
+    --bs-btn-hover-border-color: #34d399;
+    --bs-btn-active-color: #03140d;
+    --bs-btn-active-bg: #34d399;
+    --bs-btn-active-border-color: #34d399;
+}
+
+.welcome-outline {
+    --bs-btn-color: var(--w-word);
+    --bs-btn-border-color: var(--w-outline);
+    --bs-btn-hover-color: var(--w-word);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-active-color: var(--w-word);
+    --bs-btn-active-border-color: var(--bs-primary);
+}
+
+.welcome .sky-top {
+    stop-color: var(--w-sky-top);
+}
+
+.welcome .sky-bottom {
+    stop-color: var(--w-sky-bottom);
+}
+
+.welcome .sun {
+    fill: #f2c46d;
+    opacity: var(--w-sun);
+}
+
+.welcome .moon {
+    fill: #e7efe9;
+    opacity: var(--w-moon);
+}
+
+.welcome .stars {
+    fill: #cfe3da;
+    opacity: var(--w-stars);
+}
+
+.welcome .road {
+    fill: var(--w-road);
+}
+
+.welcome .curb {
+    stroke: var(--w-curb);
+}
+
+.welcome .lane {
+    stroke: var(--w-lane);
+}
+
+.welcome .car-shadow {
+    fill: #000000;
+    opacity: var(--w-shadow);
+}
+
+.welcome .beam {
+    opacity: var(--w-beam);
+}
+
+.welcome .cone {
+    fill: var(--w-accent);
+    opacity: var(--w-cone);
+}
+
+.welcome .halo {
+    fill: var(--w-accent);
+    opacity: var(--w-halo);
+}
+
+.welcome .shield {
+    fill: var(--w-shield);
+    stroke: var(--w-accent);
+}
+
+.welcome .check {
+    stroke: var(--w-accent);
+}
+
+.welcome .chip-bg {
+    fill: var(--w-chip-bg);
+    stroke: var(--w-chip-border);
+}
+
+.welcome .chip-dot {
+    fill: var(--w-accent);
+}
+
+.welcome .chip-tick {
+    stroke: var(--w-chip-tick);
+}
+
+.welcome-text {
+    padding-top: 1.5rem;
+}
+
+.welcome-word,
+.welcome-line,
+.home-heading {
+    font-family: "The Year of Handicrafts", "Readex Pro", var(--bs-body-font-family);
+}
+
+.welcome-word {
+    margin: 0;
+    font-size: clamp(6.5rem, 15vw, 13.5rem);
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--w-word);
+}
+
+[dir="ltr"] .welcome-word {
+    font-size: clamp(4rem, 10vw, 8.5rem);
+}
+
+.welcome-line {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--w-muted);
+}
+
+.welcome-line-strong {
+    font-weight: 900;
+    color: var(--w-word);
+}
+
+.welcome-lead {
+    max-width: 42.5rem;
+    margin: 1.4rem auto 1.9rem;
+    font-size: 1.125rem;
+    line-height: 1.85;
+    color: var(--w-lead);
+}
+
+.welcome-scene {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    margin-top: 0.5rem;
+    aspect-ratio: 3 / 1;
+}
+
+.welcome-scene svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.welcome-scene text {
+    font-family: "Readex Pro", var(--bs-body-font-family);
+    font-size: 15px;
+    fill: var(--w-chip-text);
+}
+
+.home-content {
+    font-family: "Readex Pro", var(--bs-body-font-family);
+}
+
+.home-heading {
+    font-weight: 900;
+}
+
+h3.home-heading {
+    font-weight: 600;
+}
+
+.verify-item {
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--bs-border-color);
+    transition: border-color 0.25s ease;
+}
+
+.verify-item:hover {
+    border-top-color: var(--bs-primary);
+}
+
+.verify-icon {
+    font-size: 2rem;
+    color: var(--bs-primary);
+}
+
+.scene-city {
+    animation: scene-drift 160s linear infinite;
+}
+
+.scene-lamps {
+    animation: scene-pass 1.5s linear infinite;
+}
+
+.scene-lane {
+    animation: scene-lane 0.5s linear infinite;
+}
+
+.scene-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: scene-spin 0.6s linear infinite;
+}
+
+.scene-car {
+    animation: scene-bob 0.9s ease-in-out infinite;
+}
+
+.scene-scan {
+    transform-box: view-box;
+    transform-origin: 720px 252px;
+    animation: scene-sweep 3s ease-in-out infinite;
+}
+
+.scene-check {
+    stroke-dasharray: 60;
+    animation: scene-draw 6s ease-out infinite;
+}
+
+.scene-chip {
+    animation: scene-chip 6s ease-out infinite both;
+}
+
+.scene-chip-2 {
+    animation-delay: 0.35s;
+}
+
+.scene-chip-3 {
+    animation-delay: 0.7s;
+}
+
+.rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rise-2 {
+    animation-delay: 0.15s;
+}
+
+.rise-3 {
+    animation-delay: 0.3s;
+}
+
+.rise-4 {
+    animation-delay: 0.45s;
+}
+
+.rise-5 {
+    animation-delay: 0.6s;
+}
+
+@keyframes scene-drift {
+    to {
+        transform: translateX(1440px);
+    }
+}
+
+@keyframes scene-pass {
+    to {
+        transform: translateX(360px);
+    }
+}
+
+@keyframes scene-lane {
+    to {
+        stroke-dashoffset: -120;
+    }
+}
+
+@keyframes scene-spin {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes scene-bob {
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes scene-sweep {
+    0%,
+    100% {
+        transform: rotate(-16deg);
+    }
+
+    50% {
+        transform: rotate(16deg);
+    }
+}
+
+@keyframes scene-draw {
+    0%,
+    20% {
+        stroke-dashoffset: 60;
+    }
+
+    45%,
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes scene-chip {
+    0%,
+    30% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    40%,
+    90% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
