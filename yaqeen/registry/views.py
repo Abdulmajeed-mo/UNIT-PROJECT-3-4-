@@ -1,22 +1,13 @@
-import json
 from datetime import date
-from .models import Citizen, Vehicle, Document
+
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
+
 from .decorators import require_api_key
+from .models import Citizen, Vehicle, Document
 
-
-
-
-
-# إخفاء جزء من اسم صاحب الهوية لحماية الخصوصية
-def mask_full_name(full_name):
-    return ' '.join(
-        word[0] + '*' * (len(word) - 1)
-        for word in full_name.split()
-    )
+from .utils import ( is_valid_national_id, mask_full_name,  parse_request_data)
 
 
 # دالة التحقق من الهويه
@@ -25,20 +16,17 @@ def mask_full_name(full_name):
 @require_api_key
 def verify_identity_view(request):
     try:
-        data = json.loads(request.body)
+        data = parse_request_data(request)
 
         national_id = data['national_id']
         date_of_birth = date.fromisoformat(data['date_of_birth'])
 
         if (
-            not isinstance(national_id, str)
-            or len(national_id) != 10
-            or not national_id.isascii()
-            or not national_id.isdigit()
-            or national_id[0] not in ('1', '2')
+            not is_valid_national_id(national_id)
             or date_of_birth > date.today()
         ):
             raise ValueError
+            
 
     except (ValueError, KeyError, TypeError):
         return JsonResponse(
@@ -75,7 +63,7 @@ def verify_identity_view(request):
 @require_api_key
 def lookup_vehicle_view(request):
     try:
-        data = json.loads(request.body)
+        data = parse_request_data(request)
 
         national_id = data['national_id']
         date_of_birth = date.fromisoformat(data['date_of_birth'])
@@ -85,11 +73,7 @@ def lookup_vehicle_view(request):
         plate_letters = data.get('plate_letters', '')
 
         if (
-            not isinstance(national_id, str)
-            or len(national_id) != 10
-            or not national_id.isascii()
-            or not national_id.isdigit()
-            or national_id[0] not in ('1', '2')
+            not is_valid_national_id(national_id)
             or date_of_birth > date.today()
         ):
             raise ValueError
@@ -99,7 +83,26 @@ def lookup_vehicle_view(request):
             for value in (sequence_number, plate_number, plate_letters)
         ):
             raise ValueError
+        if sequence_number and (
+            not sequence_number.isascii()
+            or not sequence_number.isdigit()
+            or len(sequence_number) > 20
+        ):
+            raise ValueError
 
+        if plate_number and (
+            not plate_number.isascii()
+            or not plate_number.isdigit()
+            or len(plate_number) > 4
+        ):
+            raise ValueError
+
+        if plate_letters and (
+            len(plate_letters) != 3
+            or not plate_letters.isalpha()
+        ):
+            raise ValueError
+            
         if sequence_number:
             if plate_number or plate_letters:
                 raise ValueError
@@ -171,7 +174,7 @@ def lookup_vehicle_view(request):
 @require_api_key
 def lookup_document_view(request):
     try:
-        data = json.loads(request.body)
+        data = parse_request_data(request)
 
         document_number = data['document_number']
         document_type = data['document_type']
@@ -187,12 +190,7 @@ def lookup_document_view(request):
         ):
             raise ValueError
 
-        if (
-            len(holder_national_id) != 10
-            or not holder_national_id.isascii()
-            or not holder_national_id.isdigit()
-            or holder_national_id[0] not in ('1', '2')
-        ):
+        if not is_valid_national_id(holder_national_id):
             raise ValueError
 
     except (ValueError, KeyError, TypeError):
