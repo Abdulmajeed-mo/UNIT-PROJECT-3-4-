@@ -30,6 +30,7 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 - Organization sign up: the organization and its manager account are created together in one transaction.
 - Employee management: managers add employees with a temporary password, and can deactivate or reactivate them.
+- Users can change their password from their profile, so employees can replace the temporary one.
 - Identity, vehicle and document verification against the YAQEEN registry.
 - Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
 - Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
@@ -43,7 +44,6 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 ## Project documents
 
-- [User Stories](docs/user-stories.md)
 - [UML](docs/uml.md)
 - [Wireframes](docs/wireframes.md)
 
@@ -151,5 +151,5 @@ Responses: `200` with the result, `400` for missing data, `401` for a wrong API 
 
 - YAQEEN holds a small set of synthetic records and is read-only.
 - Document verification checks the registry record only. It doesn't read or check document images.
-- Employees get a temporary password from their manager. There is no password reset by email yet.
+- There is no password reset by email. A user who forgets their password needs the platform admin to set a new one.
 - The project runs on SQLite and the Django development server only.

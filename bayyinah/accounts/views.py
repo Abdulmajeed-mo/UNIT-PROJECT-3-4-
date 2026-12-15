@@ -2,13 +2,13 @@ from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib.auth.models import User, Group
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import IntegrityError, transaction
 from organizations.models import Organization, Membership, AuditLog
 from organizations.utils import get_user_organization, log_action
-from .forms import OrganizationSignUpForm, SignInForm, ProfileForm
+from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, ChangePasswordForm
 
 
 def get_next_url(request: HttpRequest):
@@ -100,3 +100,18 @@ def update_profile_view(request: HttpRequest):
         form = ProfileForm(instance=request.user)
 
     return render(request, "accounts/update_profile.html", {"form": form})
+
+
+@login_required
+def change_password_view(request: HttpRequest):
+    if request.method == "POST":
+        form = ChangePasswordForm(request.user, request.POST)
+        if form.is_valid():
+            user = form.save()
+            update_session_auth_hash(request, user)
+            messages.success(request, "Your password was changed.")
+            return redirect("accounts:profile_view")
+    else:
+        form = ChangePasswordForm(request.user)
+
+    return render(request, "accounts/change_password.html", {"form": form})
