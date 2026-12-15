@@ -1,12 +1,12 @@
 {% extends "main/base.html" %}
 
-{% block title %}Page not found | BAYYINAH{% endblock %}
+{% block title %}{{ t.page_not_found }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="text-center py-5">
         <span class="service-icon mb-3"><i class="bi bi-search"></i></span>
-        <h1 class="h3">Page not found</h1>
-        <p class="text-body-secondary">The page you're looking for doesn't exist, or you can't open it.</p>
-        <a href="{% url 'main:home_view' %}" class="btn btn-primary">Back to home</a>
+        <h1 class="h3">{{ t.page_not_found }}</h1>
+        <p class="text-body-secondary">{{ t.page_youre_looking_doesnt }}</p>
+        <a href="{% url 'main:home_view' %}" class="btn btn-primary">{{ t.back_home }}</a>
     </div>
 {% endblock %}

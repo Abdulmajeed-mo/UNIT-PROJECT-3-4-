@@ -1,68 +1,73 @@
 {% extends "main/base.html" %}
 
-{% block title %}Dashboard | BAYYINAH{% endblock %}
+{% block title %}{{ t.dashboard }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h3 mb-1">Welcome, {{ request.user.first_name|default:request.user.username }}</h1>
-            <p class="text-body-secondary mb-0">{{ organization.name }}{% if not organization.is_active %} - <span class="text-danger">This organization is deactivated</span>{% endif %}</p>
+            <h1 class="h3 mb-1">{{ t.welcome }} {{ request.user.first_name|default:request.user.username }}</h1>
+            <p class="text-body-secondary mb-0">{{ organization.name }}{% if not organization.is_active %} - <span class="text-danger">{{ t.organization_deactivated }}</span>{% endif %}</p>
         </div>
         {% if perms.inquiries.add_inquiry and organization.is_active %}
-            <a href="{% url 'inquiries:new_inquiry_view' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New verification</a>
+            <a href="{% url 'inquiries:new_inquiry_view' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> {{ t.new_verification }}</a>
         {% endif %}
     </div>
 
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg">
-            <div class="card h-100"><div class="card-body">
-                <div class="small text-body-secondary">Total</div>
+            <a href="{% url 'dashboard:history_view' %}" class="card stat-card h-100"><div class="card-body">
+                <span class="stat-icon stat-icon-total mb-2"><i class="bi bi-collection"></i></span>
+                <div class="small text-body-secondary">{{ t.total }}</div>
                 <div class="fs-3 fw-bold">{{ counts.total }}</div>
-            </div></div>
+            </div></a>
         </div>
         <div class="col-6 col-lg">
-            <div class="card h-100"><div class="card-body">
-                <div class="small text-body-secondary">Verified</div>
+            <a href="{% url 'dashboard:history_view' %}?status=verified" class="card stat-card h-100"><div class="card-body">
+                <span class="stat-icon status-verified mb-2"><i class="bi bi-patch-check"></i></span>
+                <div class="small text-body-secondary">{{ t.verified }}</div>
                 <div class="fs-3 fw-bold">{{ counts.verified }}</div>
-            </div></div>
+            </div></a>
         </div>
         <div class="col-6 col-lg">
-            <div class="card h-100"><div class="card-body">
-                <div class="small text-body-secondary">Needs review</div>
+            <a href="{% url 'dashboard:history_view' %}?status=review" class="card stat-card h-100"><div class="card-body">
+                <span class="stat-icon status-review mb-2"><i class="bi bi-hourglass-split"></i></span>
+                <div class="small text-body-secondary">{{ t.needs_review }}</div>
                 <div class="fs-3 fw-bold">{{ counts.review }}</div>
-            </div></div>
+            </div></a>
         </div>
         <div class="col-6 col-lg">
-            <div class="card h-100"><div class="card-body">
-                <div class="small text-body-secondary">Failed</div>
+            <a href="{% url 'dashboard:history_view' %}?status=failed" class="card stat-card h-100"><div class="card-body">
+                <span class="stat-icon status-failed mb-2"><i class="bi bi-x-octagon"></i></span>
+                <div class="small text-body-secondary">{{ t.failed }}</div>
                 <div class="fs-3 fw-bold">{{ counts.failed }}</div>
-            </div></div>
+            </div></a>
         </div>
         <div class="col-12 col-lg">
-            <div class="card h-100"><div class="card-body">
-                <div class="small text-body-secondary">Drafts</div>
+            <a href="{% url 'dashboard:history_view' %}?status=draft" class="card stat-card h-100"><div class="card-body">
+                <span class="stat-icon status-draft mb-2"><i class="bi bi-pencil-square"></i></span>
+                <div class="small text-body-secondary">{{ t.drafts }}</div>
                 <div class="fs-3 fw-bold">{{ counts.drafts }}</div>
-            </div></div>
+            </div></a>
         </div>
     </div>
 
     <div class="row g-4">
         <div class="col-lg-6">
-            <h2 class="h5 mb-3">Needs your attention</h2>
+            <h2 class="h5 mb-3">{{ t.needs_attention }}</h2>
             <div class="card">
                 <ul class="list-group list-group-flush">
                     {% for inquiry in needs_attention %}
                         {% include "dashboard/inquiry_row.html" %}
                     {% empty %}
-                        <li class="list-group-item text-center text-body-secondary py-4">Nothing needs your attention.</li>
+                        <li class="list-group-item text-center text-body-secondary py-4">{{ t.nothing_needs_attention }}</li>
                     {% endfor %}
                 </ul>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h5 mb-0">Latest inquiries</h2>
-                <a href="{% url 'dashboard:history_view' %}" class="small">See all history</a>
+                <h2 class="h5 mb-0">{{ t.latest_inquiries }}</h2>
+                <a href="{% url 'dashboard:history_view' %}" class="small">{{ t.see_all_history }}</a>
             </div>
             <div class="card">
                 <ul class="list-group list-group-flush">
@@ -70,9 +75,9 @@
                         {% include "dashboard/inquiry_row.html" %}
                     {% empty %}
                         <li class="list-group-item text-center py-4">
-                            <p class="text-body-secondary mb-2">No inquiries yet.</p>
+                            <p class="text-body-secondary mb-2">{{ t.no_inquiries_yet }}</p>
                             {% if perms.inquiries.add_inquiry and organization.is_active %}
-                                <a href="{% url 'inquiries:new_inquiry_view' %}" class="btn btn-primary btn-sm">Start your first verification</a>
+                                <a href="{% url 'inquiries:new_inquiry_view' %}" class="btn btn-primary btn-sm">{{ t.start_first_verification }}</a>
                             {% endif %}
                         </li>
                     {% endfor %}
@@ -82,18 +87,18 @@
     </div>
 
     {% if is_manager %}
-        <h2 class="h5 mt-5 mb-3">Team activity</h2>
+        <h2 class="h5 mt-5 mb-3">{{ t.team_activity }}</h2>
         <div class="card">
             <ul class="list-group list-group-flush">
                 {% for member in team %}
                     <li class="list-group-item d-flex flex-wrap justify-content-between gap-2 py-3">
                         <span class="fw-semibold">{{ member.get_full_name|default:member.username }}</span>
-                        <span class="text-body-secondary small">{{ member.total }} inquiries - {{ member.verified }} verified - {{ member.failed }} failed</span>
+                        <span class="text-body-secondary small">{{ member.total }} {{ t.inquiries_word }} - {{ member.verified }} {{ t.verified_word }} - {{ member.failed }} {{ t.failed_word }}</span>
                     </li>
                 {% empty %}
                     <li class="list-group-item text-center py-4">
-                        <p class="text-body-secondary mb-2">You haven't added any employees yet.</p>
-                        <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary btn-sm">Add your first employee</a>
+                        <p class="text-body-secondary mb-2">{{ t.havent_added_any_employees }}</p>
+                        <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary btn-sm">{{ t.add_first_employee }}</a>
                     </li>
                 {% endfor %}
             </ul>

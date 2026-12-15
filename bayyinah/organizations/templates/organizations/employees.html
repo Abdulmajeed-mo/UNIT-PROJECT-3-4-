@@ -1,15 +1,15 @@
 {% extends "main/base.html" %}
 
-{% block title %}Employees | BAYYINAH{% endblock %}
+{% block title %}{{ t.employees }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h3 mb-1">Employees</h1>
+            <h1 class="h3 mb-1">{{ t.employees }}</h1>
             <p class="text-body-secondary mb-0">{{ organization.name }}</p>
         </div>
         {% if perms.organizations.add_membership %}
-            <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i> Add employee</a>
+            <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i> {{ t.add_employee }}</a>
         {% endif %}
     </div>
 
@@ -23,33 +23,59 @@
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         {% if membership.is_manager %}
-                            <span class="status status-verified"><i class="bi bi-person-gear"></i> Manager</span>
+                            <span class="status status-verified"><i class="bi bi-person-gear"></i> {{ t.manager }}</span>
                         {% else %}
-                            <span class="status status-draft"><i class="bi bi-person"></i> Employee</span>
+                            <span class="status status-draft"><i class="bi bi-person"></i> {{ t.employee }}</span>
                         {% endif %}
 
                         {% if membership.user.is_active %}
-                            <span class="status status-verified"><i class="bi bi-check-circle"></i> Active</span>
+                            <span class="status status-verified"><i class="bi bi-check-circle"></i> {{ t.active }}</span>
                         {% else %}
-                            <span class="status status-failed"><i class="bi bi-slash-circle"></i> Inactive</span>
+                            <span class="status status-failed"><i class="bi bi-slash-circle"></i> {{ t.inactive }}</span>
                         {% endif %}
 
                         {% if perms.organizations.change_membership and not membership.is_manager %}
                             <form action="{% url 'organizations:toggle_employee_view' membership.id %}" method="post">
                                 {% csrf_token %}
                                 {% if membership.user.is_active %}
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Deactivate</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">{{ t.deactivate }}</button>
                                 {% else %}
-                                    <button type="submit" class="btn btn-outline-primary btn-sm">Activate</button>
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">{{ t.activate }}</button>
                                 {% endif %}
                             </form>
+                        {% endif %}
+
+                        {% if perms.organizations.delete_membership and not membership.is_manager %}
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delete-employee-{{ membership.id }}"><i class="bi bi-trash"></i> {{ t.delete }}</button>
+
+                            <div class="modal fade" id="delete-employee-{{ membership.id }}" tabindex="-1" aria-labelledby="delete-employee-title-{{ membership.id }}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h2 class="modal-title h5" id="delete-employee-title-{{ membership.id }}">{{ t.delete_employee }}</h2>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ t.close }}"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>{{ t.delete_employee_question }} {{ membership.user.get_full_name|default:membership.user.username }}{{ t.question_mark }}</p>
+                                            <p class="small text-body-secondary mb-0">{{ t.delete_employee_note }}</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ t.cancel }}</button>
+                                            <form action="{% url 'organizations:delete_employee_view' membership.id %}" method="post">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> {{ t.delete_employee }}</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         {% endif %}
                     </div>
                 </li>
             {% empty %}
                 <li class="list-group-item text-center py-5">
-                    <p class="text-body-secondary mb-3">No employees yet.</p>
-                    <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary">Add your first employee</a>
+                    <p class="text-body-secondary mb-3">{{ t.no_employees_yet }}</p>
+                    <a href="{% url 'organizations:add_employee_view' %}" class="btn btn-primary">{{ t.add_first_employee }}</a>
                 </li>
             {% endfor %}
         </ul>

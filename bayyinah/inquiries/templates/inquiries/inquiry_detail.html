@@ -3,13 +3,13 @@
 
 
 
-{% block title %}Verification Report | BAYYINAH{% endblock %}
+{% block title %}{{ t.verification_report }} | BAYYINAH{% endblock %}
 
 {% block content %}
 <div class="py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h1 class="fw-bold">Verification Report</h1>
+            <h1 class="fw-bold">{{ t.verification_report }}</h1>
             <p class="text-body-secondary mb-0">
                 {{ inquiry.reference_number }}
             </p>
@@ -25,44 +25,44 @@
 
             <h5 class="fw-bold mb-4">
                 <i class="bi bi-info-circle me-2"></i>
-                Inquiry Information
+                {{ t.inquiry_information }}
             </h5>
 
             <div class="row g-4">
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">Reference Number</small>
+                    <small class="text-body-secondary">{{ t.reference_number_title }}</small>
                     <p class="fw-semibold">{{ inquiry.reference_number }}</p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">Verification Type</small>
+                    <small class="text-body-secondary">{{ t.verification_type_title }}</small>
                     <p>{{ inquiry.get_inquiry_type_display }}</p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">National ID</small>
-                    <p>{{ inquiry.masked_national_id }}</p>
+                    <small class="text-body-secondary">{{ t.national_id }}</small>
+                    <p><bdi dir="ltr">{{ inquiry.masked_national_id }}</bdi></p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">Organization</small>
+                    <small class="text-body-secondary">{{ t.organization }}</small>
                     <p>{{ inquiry.organization.name }}</p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">Created By</small>
+                    <small class="text-body-secondary">{{ t.created_by }}</small>
                     <p>{{ inquiry.created_by.username }}</p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-body-secondary">Created At</small>
+                    <small class="text-body-secondary">{{ t.created_at }}</small>
                     <p>{{ inquiry.created_at|date:"d M Y - H:i" }}</p>
                 </div>
 
                 {% if inquiry.previous_inquiry %}
                     <div class="col-12">
-                        <small class="text-body-secondary">Previous Inquiry</small>
+                        <small class="text-body-secondary">{{ t.previous_inquiry }}</small>
                         <p>
                             <a href="{% url 'inquiries:inquiry_detail_view' inquiry.previous_inquiry.pk %}">
                                 {{ inquiry.previous_inquiry.reference_number }}
@@ -80,12 +80,12 @@
 
             <h5 class="fw-bold mb-4">
                 <i class="bi bi-shield-check me-2"></i>
-                Verification Result
+                {{ t.verification_result }}
             </h5>
 
             {% if inquiry.result %}
 
-                <p>{{ inquiry.result.message }}</p>
+                <p>{{ result_message }}</p>
 
                 {% if inquiry.result.details %}
                     <div class="table-responsive">
@@ -105,14 +105,14 @@
                 {% endif %}
 
                 <small class="text-body-secondary">
-                    Verified at:
+                    {{ t.verified_at }}
                     {{ inquiry.result.verified_at|date:"d M Y - H:i" }}
                 </small>
 
             {% else %}
 
                 <p class="text-body-secondary mb-0">
-                    This inquiry has not been verified yet.
+                    {{ t.inquiry_has_not_been }}
                 </p>
 
             {% endif %}
@@ -124,7 +124,7 @@
 
     <a href="{% url 'inquiries:new_inquiry_view' %}"
        class="btn btn-primary">
-        <i class="bi bi-plus-lg me-2"></i>New Verification
+        <i class="bi bi-plus-lg me-2"></i>{{ t.new_verification_title }}
     </a>
 
     {% if inquiry.created_by == request.user %}
@@ -134,14 +134,14 @@
             {% if perms.inquiries.change_inquiry %}
                 <a href="{% url 'inquiries:update_inquiry_view' inquiry.pk %}"
                    class="btn btn-outline-secondary">
-                    <i class="bi bi-pencil me-2"></i>Edit
+                    <i class="bi bi-pencil me-2"></i>{{ t.edit }}
                 </a>
             {% endif %}
 
             {% if perms.inquiries.delete_inquiry %}
                 <button type="button" class="btn btn-outline-danger"
         data-bs-toggle="modal" data-bs-target="#deleteModal">
-    <i class="bi bi-trash me-2"></i>Delete
+    <i class="bi bi-trash me-2"></i>{{ t.delete }}
 </button>
 
 <div class="modal fade" id="deleteModal" tabindex="-1"
@@ -151,29 +151,28 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel">Delete Inquiry</h5>
+                <h5 class="modal-title" id="deleteModalLabel">{{ t.delete_inquiry }}</h5>
                 <button type="button" class="btn-close"
-                        data-bs-dismiss="modal" aria-label="Close"></button>
+                        data-bs-dismiss="modal" aria-label="{{ t.close }}"></button>
             </div>
 
             <div class="modal-body">
-                Are you sure you want to delete inquiry
-                {{ inquiry.reference_number }}?
-                This action cannot be undone.
+                {{ t.delete_question }} {{ inquiry.reference_number }}{{ t.question_mark }}
+                {{ t.delete_warning }}
             </div>
 
             <div class="modal-footer">
 
                 <button type="button" class="btn btn-secondary"
                         data-bs-dismiss="modal">
-                    Cancel
+                    {{ t.cancel }}
                 </button>
 
                 <form method="post"
                       action="{% url 'inquiries:delete_inquiry_view' inquiry.pk %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger">
-                        Confirm Delete
+                        {{ t.confirm_delete }}
                     </button>
                 </form>
 
@@ -193,9 +192,9 @@
 
             <button type="submit" class="btn btn-outline-primary">
                 {% if inquiry.status == 'draft' %}
-                    <i class="bi bi-shield-check me-2"></i>Verify Now
+                    <i class="bi bi-shield-check me-2"></i>{{ t.verify_now }}
                 {% else %}
-                    <i class="bi bi-arrow-clockwise me-2"></i>Retry
+                    <i class="bi bi-arrow-clockwise me-2"></i>{{ t.retry }}
                 {% endif %}
             </button>
         </form>
@@ -211,7 +210,7 @@
                   action="{% url 'inquiries:reverify_inquiry_view' inquiry.pk %}">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-outline-primary">
-                    <i class="bi bi-arrow-repeat me-2"></i>Reverify
+                    <i class="bi bi-arrow-repeat me-2"></i>{{ t.reverify }}
                 </button>
             </form>
         {% endif %}

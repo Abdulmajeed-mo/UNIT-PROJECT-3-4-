@@ -21,7 +21,7 @@ def dashboard_view(request: HttpRequest):
     organization = get_user_organization(request.user)
     if organization is None:
         if request.user.is_superuser:
-            return redirect("admin:index")
+            return redirect("organizations:change_requests_view")
         return render(request, "403.html", status=403)
 
     is_manager = request.user.membership.is_manager()

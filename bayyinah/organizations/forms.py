@@ -5,14 +5,15 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
 from accounts.forms import BootstrapFormMixin
 from .models import Organization
+from main.translate import text, text_lazy
 
 
 class EmployeeForm(BootstrapFormMixin, forms.Form):
-    first_name = forms.CharField(max_length=150)
-    last_name = forms.CharField(max_length=150)
-    username = forms.CharField(max_length=150, validators=[UnicodeUsernameValidator()])
-    email = forms.EmailField()
-    password = forms.CharField(label="Temporary password", widget=forms.PasswordInput)
+    first_name = forms.CharField(label=text_lazy("first_name"), max_length=150)
+    last_name = forms.CharField(label=text_lazy("last_name"), max_length=150)
+    username = forms.CharField(label=text_lazy("username"), max_length=150, validators=[UnicodeUsernameValidator()])
+    email = forms.EmailField(label=text_lazy("email"))
+    password = forms.CharField(label=text_lazy("temporary_password"), widget=forms.PasswordInput)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -21,13 +22,13 @@ class EmployeeForm(BootstrapFormMixin, forms.Form):
     def clean_username(self):
         username = self.cleaned_data["username"].strip()
         if User.objects.filter(username__iexact=username).exists():
-            raise ValidationError("This username is already taken. Try another one.")
+            raise ValidationError(text("username_already_taken_try"))
         return username
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
         if User.objects.filter(email__iexact=email).exists():
-            raise ValidationError("This email is already registered. Try another one.")
+            raise ValidationError(text("email_already_registered_try"))
         return email
 
     def clean(self):
@@ -55,10 +56,12 @@ class OrganizationForm(BootstrapFormMixin, forms.ModelForm):
         model = Organization
         fields = ["name", "organization_type", "email"]
         labels = {
-            "name": "Organization name",
-            "email": "Organization email",
+            "name": text_lazy("organization_name"),
+            "organization_type": text_lazy("organization_type"),
+            "email": text_lazy("organization_email"),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["organization_type"].choices = Organization.OrganizationType.choices
         self.add_bootstrap_classes()

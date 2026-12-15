@@ -1,13 +1,13 @@
 {% if page_obj.paginator.num_pages > 1 %}
-    <nav class="d-flex justify-content-between align-items-center mt-4" aria-label="Pages">
+    <nav class="d-flex justify-content-between align-items-center mt-4" aria-label="{{ t.pages }}">
         {% if page_obj.has_previous %}
-            <a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-chevron-left"></i> Previous</a>
+            <a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-chevron-left flip-rtl"></i> {{ t.previous }}</a>
         {% else %}
             <span></span>
         {% endif %}
-        <span class="small text-body-secondary">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        <span class="small text-body-secondary">{{ t.page_word }} {{ page_obj.number }} {{ t.of_word }} {{ page_obj.paginator.num_pages }}</span>
         {% if page_obj.has_next %}
-            <a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-outline-secondary btn-sm">Next <i class="bi bi-chevron-right"></i></a>
+            <a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-outline-secondary btn-sm">{{ t.next }} <i class="bi bi-chevron-right flip-rtl"></i></a>
         {% else %}
             <span></span>
         {% endif %}

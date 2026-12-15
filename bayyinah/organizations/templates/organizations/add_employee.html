@@ -1,14 +1,14 @@
 {% extends "main/base.html" %}
 
-{% block title %}Add employee | BAYYINAH{% endblock %}
+{% block title %}{{ t.add_employee }} | BAYYINAH{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
-                    <h1 class="h3 mb-1">Add employee</h1>
-                    <p class="text-body-secondary mb-4">The employee signs in with this username and temporary password.</p>
+                    <h1 class="h3 mb-1">{{ t.add_employee }}</h1>
+                    <p class="text-body-secondary mb-4">{{ t.employee_signs_username_temporary }}</p>
 
                     <form method="post" novalidate>
                         {% csrf_token %}
@@ -25,8 +25,8 @@
                         {% include "main/form_field.html" with field=form.password %}
 
                         <div class="d-flex gap-2 mt-2">
-                            <button type="submit" class="btn btn-primary">Add employee</button>
-                            <a href="{% url 'organizations:employees_view' %}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">{{ t.add_employee }}</button>
+                            <a href="{% url 'organizations:employees_view' %}" class="btn btn-outline-secondary">{{ t.cancel }}</a>
                         </div>
                     </form>
                 </div>

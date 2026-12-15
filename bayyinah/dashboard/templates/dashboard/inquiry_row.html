@@ -1,7 +1,7 @@
-<li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 py-3">
+<li class="list-group-item inquiry-row position-relative d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 py-3">
     <div>
-        <a href="{% url 'inquiries:inquiry_detail_view' inquiry.id %}" class="fw-semibold">{{ inquiry.reference_number }}</a>
-        <div class="small text-body-secondary">{{ inquiry.get_inquiry_type_display }} - {{ inquiry.masked_national_id }} - {{ inquiry.created_by.get_full_name|default:inquiry.created_by.username }}</div>
+        <a href="{% url 'inquiries:inquiry_detail_view' inquiry.id %}" class="fw-semibold stretched-link">{{ inquiry.reference_number }}</a>
+        <div class="small text-body-secondary">{{ inquiry.get_inquiry_type_display }} - <bdi dir="ltr">{{ inquiry.masked_national_id }}</bdi> - {{ inquiry.created_by.get_full_name|default:inquiry.created_by.username }}</div>
     </div>
     <div class="d-flex align-items-center gap-3">
         <span class="status status-{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
