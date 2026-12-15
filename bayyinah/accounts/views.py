@@ -9,7 +9,7 @@ from django.db import IntegrityError, transaction
 from organizations.models import Organization, Membership, AuditLog, OrganizationChangeRequest
 from organizations.utils import get_user_organization, log_action
 from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, ChangePasswordForm
-from main.texts import text
+from main.translate import text
 
 
 def get_next_url(request: HttpRequest):

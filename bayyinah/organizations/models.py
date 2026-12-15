@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
-from main.texts import text_lazy
+from main.translate import text_lazy
 
 
 class Organization(models.Model):

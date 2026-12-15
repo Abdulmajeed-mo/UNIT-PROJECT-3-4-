@@ -128,7 +128,7 @@ Open http://127.0.0.1:8000/
 
 The language button saves the choice in a cookie named `lang`. On every request, `main/middleware.py` reads that cookie and `main/context_processors.py` hands the templates the matching texts as `t`, so a template writes `{{ t.inquiry_history }}`.
 
-All texts are in `bayyinah/main/texts.py`, in an English and an Arabic dictionary with the same keys. To add a text, add its key to both dictionaries. Python code uses `text("key")`, and forms and models use `text_lazy("key")`.
+All texts are in `bayyinah/main/translate.py`, in an English and an Arabic dictionary with the same keys. To add a text, add its key to both dictionaries. Python code uses `text("key")`, and forms and models use `text_lazy("key")`.
 
 ## Demo accounts
 

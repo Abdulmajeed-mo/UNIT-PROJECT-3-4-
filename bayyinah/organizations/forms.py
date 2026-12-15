@@ -5,7 +5,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
 from accounts.forms import BootstrapFormMixin
 from .models import Organization
-from main.texts import text, text_lazy
+from main.translate import text, text_lazy
 
 
 class EmployeeForm(BootstrapFormMixin, forms.Form):

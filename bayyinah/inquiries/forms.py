@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from accounts.forms import BootstrapFormMixin
 from .models import Inquiry
-from main.texts import text, text_lazy
+from main.translate import text, text_lazy
 
 
 # ذا الفورم يتحقق من :

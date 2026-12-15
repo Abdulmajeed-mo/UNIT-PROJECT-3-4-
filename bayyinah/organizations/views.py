@@ -8,7 +8,7 @@ from django.db import IntegrityError, transaction
 from .models import Membership, AuditLog, OrganizationChangeRequest
 from .forms import EmployeeForm, OrganizationForm
 from .utils import get_user_organization, log_action, review_change_request
-from main.texts import text
+from main.translate import text
 
 
 @login_required

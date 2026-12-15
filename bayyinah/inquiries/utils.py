@@ -3,7 +3,7 @@ from datetime import date
 from django.utils import timezone
 
 from .models import Inquiry
-from main.texts import text, text_lazy
+from main.translate import text, text_lazy
 
 # تحديد حالة الاستعلام بناءً على التطابق والصلاحية واستجابة يقين
 def evaluate_verification(response):

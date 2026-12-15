@@ -1,4 +1,4 @@
-from .texts import TEXTS
+from .translate import TEXTS
 
 
 def language(request):

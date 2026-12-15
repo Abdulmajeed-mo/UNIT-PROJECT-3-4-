@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from organizations.models import Organization
-from main.texts import text_lazy
+from main.translate import text_lazy
 
 # مودل الاستعلامات
 class Inquiry(models.Model):

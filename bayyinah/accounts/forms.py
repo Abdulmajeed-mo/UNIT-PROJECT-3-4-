@@ -5,7 +5,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
 from organizations.models import Organization
-from main.texts import text, text_lazy
+from main.translate import text, text_lazy
 
 
 class BootstrapFormMixin:

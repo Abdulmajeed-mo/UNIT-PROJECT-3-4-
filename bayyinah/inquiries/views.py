@@ -18,7 +18,7 @@ from .utils import evaluate_verification, format_details, result_message
 from django.views.decorators.http import require_POST
 
 from django.contrib import messages
-from main.texts import text
+from main.translate import text
 
 # نربط صفحة التحقق بالفورم وخدمة يقين
 
