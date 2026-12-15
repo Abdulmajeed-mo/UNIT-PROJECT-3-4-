@@ -6,34 +6,66 @@ from .models import Inquiry
 from main.translate import text, text_lazy
 
 # تحديد حالة الاستعلام بناءً على التطابق والصلاحية واستجابة يقين
-def evaluate_verification(response):
-    if not response['available']:
-        return Inquiry.Status.UNAVAILABLE, 'Yaqeen service is unavailable.'
+def evaluate_verification(response, inquiry_type):
+    unavailable = (
+        Inquiry.Status.UNAVAILABLE,
+        'Yaqeen service is unavailable.'
+    )
 
-    data = response['data']
+    if not response.get('available'):
+        return unavailable
 
-    if response['status_code'] != 200:
+    data = response.get('data')
+
+    if not isinstance(data, dict):
+        return unavailable
+
+    if response.get('status_code') != 200:
         return Inquiry.Status.FAILED, 'Invalid or missing record.'
 
-    if not data.get('found') or not data.get('match'):
+    if data.get('found') is False or data.get('match') is False:
         return Inquiry.Status.FAILED, 'Information does not match.'
 
-    details = data.get('data', {})
+    if data.get('found') is not True or data.get('match') is not True:
+        return unavailable
+
+    details = data.get('data')
+
+    if not isinstance(details, dict):
+        return unavailable
+
+    required_expiry_fields = {
+        Inquiry.InquiryType.IDENTITY: [
+            'identity_expiry_date'
+        ],
+        Inquiry.InquiryType.VEHICLE: [
+            'identity_expiry_date',
+            'registration_expiry_date',
+            'inspection_expiry_date'
+        ],
+        Inquiry.InquiryType.DOCUMENT: [
+            'expiry_date'
+        ]
+    }
+
+    expiry_fields = required_expiry_fields.get(inquiry_type)
+
+    if not expiry_fields:
+        return unavailable
+
+    if any(field not in details for field in expiry_fields):
+        return unavailable
+
     today = timezone.localdate()
-
-    expiry_fields = [
-        'identity_expiry_date',
-        'registration_expiry_date',
-        'inspection_expiry_date',
-        'expiry_date'
-    ]
-
     remaining_days = []
 
-    for field in expiry_fields:
-        if field in details:
+    try:
+        for field in expiry_fields:
             expiry_date = date.fromisoformat(details[field])
             remaining_days.append((expiry_date - today).days)
+
+    except (ValueError, TypeError):
+        return unavailable
 
     if any(days < 0 for days in remaining_days):
         return Inquiry.Status.FAILED, 'One or more records have expired.'

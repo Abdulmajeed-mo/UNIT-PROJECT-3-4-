@@ -18,13 +18,15 @@ def yaqeen_request(endpoint, payload):
             timeout=5
         )
 
-        if response.status_code not in (200, 400, 404):
+        data = response.json()
+
+        if not isinstance(data, dict):
             return {'available': False}
 
         return {
             'available': True,
             'status_code': response.status_code,
-            'data': response.json()
+            'data': data
         }
 
     except (requests.RequestException, ValueError):

@@ -1,7 +1,6 @@
 from uuid import uuid4
 
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from django.db import transaction
 
@@ -20,6 +19,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from main.translate import text
 
+from django.utils import timezone
 # نربط صفحة التحقق بالفورم وخدمة يقين
 
 
@@ -56,6 +56,8 @@ def perform_verification(inquiry):
             'document_type': inquiry.document_type,
             'holder_national_id': inquiry.national_id
         })
+        
+    return {'available': False}
 
 
 # إنشاء استعلام جديد والتحقق منه أو حفظه كمسودة
@@ -171,30 +173,54 @@ def inquiry_detail_view(request, inquiry_id):
 
 
 
-
 # معالجة نتيجة التحقق وحفظها وتحديث حالة الاستعلام
 def save_verification_result(inquiry, response):
-    status, message = evaluate_verification(response)
+    status, message = evaluate_verification(
+        response,
+        inquiry.inquiry_type
+    )
 
     data = response.get('data', {})
-    matched = data.get('match', False)
+
+    if not isinstance(data, dict):
+        data = {}
+
+    matched = data.get('match') is True
     details = data.get('data', {})
+    available = status != Inquiry.Status.UNAVAILABLE
 
     inquiry.status = status
-    inquiry.save()
+    inquiry.save(update_fields=['status', 'updated_at'])
 
     VerificationResult.objects.update_or_create(
         inquiry=inquiry,
         defaults={
-            'identity_match': matched if inquiry.inquiry_type == Inquiry.InquiryType.IDENTITY else False,
-            'ownership_match': matched if inquiry.inquiry_type == Inquiry.InquiryType.VEHICLE else None,
-            'document_valid': (
-                status in (Inquiry.Status.VERIFIED, Inquiry.Status.REVIEW)
-                if inquiry.inquiry_type == Inquiry.InquiryType.DOCUMENT
-                and response['available'] else None
+            'identity_match': (
+                available
+                and matched
+                and inquiry.inquiry_type in (
+                    Inquiry.InquiryType.IDENTITY,
+                    Inquiry.InquiryType.VEHICLE
+                )
             ),
-            'details': details,
-            'message': message
+            'ownership_match': (
+                matched
+                if available
+                and inquiry.inquiry_type == Inquiry.InquiryType.VEHICLE
+                else None
+            ),
+            'document_valid': (
+                status in (
+                    Inquiry.Status.VERIFIED,
+                    Inquiry.Status.REVIEW
+                )
+                if available
+                and inquiry.inquiry_type == Inquiry.InquiryType.DOCUMENT
+                else None
+            ),
+            'details': details if available and isinstance(details, dict) else {},
+            'message': message,
+            'verified_at': timezone.now()
         }
     )
 

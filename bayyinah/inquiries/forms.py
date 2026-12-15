@@ -2,15 +2,9 @@ from django import forms
 from django.utils import timezone
 
 from accounts.forms import BootstrapFormMixin
-from .models import Inquiry
 from main.translate import text, text_lazy
 
-
-# ذا الفورم يتحقق من :
-# Identity	رقم الهوية وتاريخ الميلاد
-# Vehicle	الهوية وتاريخ الميلاد والرقم التسلسلي أو بيانات اللوحة
-# Document	الهوية وتاريخ الميلاد ورقم الوثيقة ونوعها
-
+from .models import Inquiry
 
 
 class InquiryForm(BootstrapFormMixin, forms.ModelForm):
@@ -52,6 +46,7 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
         self.fields['inquiry_type'].choices = Inquiry.InquiryType.choices
         self.add_bootstrap_classes()
 
+    # التحقق من صحة رقم الهوية
     def clean_national_id(self):
         national_id = self.cleaned_data['national_id']
 
@@ -65,6 +60,7 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
 
         return national_id
 
+    # التحقق من تاريخ الميلاد
     def clean_date_of_birth(self):
         date_of_birth = self.cleaned_data['date_of_birth']
 
@@ -73,6 +69,45 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
 
         return date_of_birth
 
+    # التحقق من الرقم التسلسلي للمركبة
+    def clean_sequence_number(self):
+        sequence_number = self.cleaned_data['sequence_number']
+
+        if sequence_number and (
+            not sequence_number.isascii()
+            or not sequence_number.isdigit()
+            or len(sequence_number) > 20
+        ):
+            raise forms.ValidationError(text("invalid_sequence_number"))
+
+        return sequence_number
+
+    # التحقق من رقم اللوحة
+    def clean_plate_number(self):
+        plate_number = self.cleaned_data['plate_number']
+
+        if plate_number and (
+            not plate_number.isascii()
+            or not plate_number.isdigit()
+            or len(plate_number) > 4
+        ):
+            raise forms.ValidationError(text("invalid_plate_number"))
+
+        return plate_number
+
+    # التحقق من حروف اللوحة
+    def clean_plate_letters(self):
+        plate_letters = self.cleaned_data['plate_letters']
+
+        if plate_letters and (
+            len(plate_letters) != 3
+            or not plate_letters.isalpha()
+        ):
+            raise forms.ValidationError(text("invalid_plate_letters"))
+
+        return plate_letters
+
+    # التحقق من الحقول المطلوبة حسب نوع الاستعلام
     def clean(self):
         cleaned_data = super().clean()
 
