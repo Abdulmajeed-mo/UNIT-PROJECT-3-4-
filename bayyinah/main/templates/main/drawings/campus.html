@@ -1,0 +1,46 @@
+<defs>
+    <pattern id="campus-windows" width="24" height="35" patternUnits="userSpaceOnUse" x="72" y="208">
+        <rect x="6" y="8" width="12" height="19" rx="1" style="fill: var(--w-window)"></rect>
+    </pattern>
+    <pattern id="campus-fins" width="11" height="17" patternUnits="userSpaceOnUse">
+        <rect x="4" width="3" height="17" style="fill: var(--t-fin)"></rect>
+    </pattern>
+    <g id="campus-palm">
+        <path d="M-3 392 Q-6 340 2 296 L6 296 Q0 340 4 392 Z" style="fill: var(--t-trunk)"></path>
+        <path d="M4 296 Q-22 282 -40 300 Q-18 288 4 300 Z M4 296 Q30 282 48 300 Q26 288 4 300 Z M4 296 Q-14 270 -30 268 Q-12 278 2 298 Z M4 296 Q22 270 38 268 Q20 278 6 298 Z M4 296 Q2 272 6 260 Q10 274 6 298 Z" style="fill: var(--t-palm)"></path>
+    </g>
+</defs>
+
+<g class="campus">
+    <g transform="translate(310 392) scale(1.4) translate(-310 -392)">
+        <path class="campus-wall" d="M60 392 V232 Q60 198 94 198 H560 V392 Z"></path>
+        <rect class="campus-roof" x="60" y="190" width="500" height="8" rx="3"></rect>
+        <rect x="72" y="208" width="476" height="176" fill="url(#campus-windows)"></rect>
+        <rect class="campus-entrance" x="292" y="172" width="88" height="220"></rect>
+        <rect class="campus-panel" x="304" y="186" width="64" height="142" rx="3"></rect>
+        <rect class="campus-door" x="316" y="346" width="40" height="46"></rect>
+    </g>
+
+    <g transform="translate(1200 392) scale(1.27) translate(-1150 -392)">
+        <rect class="campus-wall" x="1040" y="310" width="220" height="82"></rect>
+        <rect class="campus-door" x="1130" y="356" width="40" height="36"></rect>
+        <path class="campus-band" d="M1090 310 H1210 L1238 277 H1062 Z"></path>
+        <path class="campus-band" d="M1062 277 H1238 L1266 244 H1034 Z"></path>
+        <path class="campus-band" d="M1034 244 H1266 L1294 211 H1006 Z"></path>
+        <path class="campus-band" d="M1006 211 H1294 L1322 178 H978 Z"></path>
+        <path d="M1086.6 306 H1213.4 L1234.6 281 H1065.4 Z" fill="url(#campus-fins)"></path>
+        <path d="M1058.6 273 H1241.4 L1262.6 248 H1037.4 Z" fill="url(#campus-fins)"></path>
+        <path d="M1030.6 240 H1269.4 L1290.6 215 H1009.4 Z" fill="url(#campus-fins)"></path>
+        <path d="M1002.6 207 H1297.4 L1318.6 182 H981.4 Z" fill="url(#campus-fins)"></path>
+        <rect class="campus-roof" x="966" y="170" width="368" height="9" rx="3"></rect>
+        <path class="campus-dome" d="M1078 170 Q1084 132 1150 128 Q1216 132 1222 170 Z"></path>
+        <path class="campus-rib" d="M1114 170 Q1118 140 1150 136 Q1182 140 1186 170"></path>
+        <rect class="campus-roof" x="1142" y="116" width="16" height="13" rx="2"></rect>
+        <line class="campus-spire" x1="1150" y1="116" x2="1150" y2="96"></line>
+    </g>
+
+    <use href="#campus-palm" x="90"></use>
+    <use href="#campus-palm" x="200"></use>
+    <use href="#campus-palm" x="1340"></use>
+    <use href="#campus-palm" x="1420"></use>
+</g>

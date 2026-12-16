@@ -1,0 +1,539 @@
+.team-hero {
+    --t-floor: #d9e8e0;
+    --t-desk-top: #8fb3a4;
+    --t-desk: #b8d1c5;
+    --t-laptop: #22302b;
+    --t-rack: #2b3833;
+    --t-slot: #3e514a;
+    --t-thobe: #fbfcfa;
+    --t-line: #cfdad4;
+    --t-thobe-gray: #6f7673;
+    --t-skin: #c98e62;
+    --t-skin-shade: #a5714c;
+    --t-hair: #2a1d17;
+    --t-ghutra: #f2ebd8;
+    --t-shadow: 0.12;
+    --t-fin: #cadfd5;
+    --t-palm: #8fb3a4;
+    --t-trunk: #a9c3b7;
+    --t-panel: 0.2;
+}
+
+[data-bs-theme="dark"] .team-hero {
+    --t-floor: #07110e;
+    --t-desk-top: #1f3d33;
+    --t-desk: #122820;
+    --t-laptop: #0c1714;
+    --t-rack: #0b1714;
+    --t-slot: #15302a;
+    --t-thobe: #dfe7e3;
+    --t-line: #9fb0a8;
+    --t-thobe-gray: #7d8582;
+    --t-ghutra: #e3dcc9;
+    --t-shadow: 0.4;
+    --t-fin: #1f5a43;
+    --t-palm: #173a2e;
+    --t-trunk: #12291f;
+    --t-panel: 0.35;
+}
+
+.welcome-word.team-word,
+[dir="ltr"] .welcome-word.team-word {
+    font-size: clamp(4.5rem, 11vw, 9rem);
+}
+
+.team-hero .welcome-lead {
+    margin-bottom: 0.5rem;
+}
+
+.team-hero .welcome-scene {
+    flex-basis: 13.75rem;
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+    .welcome-word.team-word,
+    [dir="ltr"] .welcome-word.team-word {
+        font-size: clamp(4rem, 15svh, 9rem);
+    }
+}
+
+.campus-wall {
+    fill: var(--w-building);
+}
+
+.campus-roof,
+.campus-entrance,
+.campus-band,
+.campus-dome {
+    fill: var(--w-landmark);
+}
+
+.campus-panel {
+    fill: var(--w-accent);
+    opacity: var(--t-panel);
+}
+
+.campus-door {
+    fill: var(--w-window);
+}
+
+.campus-rib {
+    fill: none;
+    stroke: var(--w-building);
+    stroke-width: 2;
+}
+
+.campus-spire {
+    stroke: var(--w-landmark);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.team-floor {
+    fill: var(--t-floor);
+}
+
+.team-wire {
+    fill: none;
+    stroke: var(--w-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 10;
+    opacity: 0.45;
+}
+
+.team-shadow {
+    fill: #000000;
+    opacity: var(--t-shadow);
+}
+
+.team-rack {
+    fill: var(--t-rack);
+}
+
+.team-slot {
+    fill: var(--t-slot);
+}
+
+.team-led {
+    fill: var(--w-accent);
+    opacity: 0.45;
+    animation: team-led 6s linear infinite;
+}
+
+.team-vent {
+    fill: var(--t-rack);
+}
+
+.team-thobe {
+    fill: var(--t-thobe);
+    stroke: var(--t-line);
+    stroke-width: 1.5;
+}
+
+.team-person-second .team-thobe {
+    fill: var(--t-thobe-gray);
+}
+
+.team-placket {
+    stroke: var(--t-line);
+    stroke-width: 1.5;
+}
+
+.team-skin {
+    fill: var(--t-skin);
+}
+
+.team-cloth {
+    fill: url(#team-shemagh);
+    stroke: var(--t-line);
+    stroke-width: 1.2;
+}
+
+.team-person-second .team-cloth {
+    fill: var(--t-ghutra);
+}
+
+.team-person-second .team-drape {
+    fill: url(#team-ghutra);
+}
+
+
+
+
+
+
+
+.team-agal {
+    fill: none;
+    stroke: #16110e;
+    stroke-width: 4.5;
+}
+
+.team-brow {
+    fill: none;
+    stroke: var(--t-hair);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+}
+
+.team-eye {
+    fill: #1a120e;
+}
+
+.team-nose {
+    fill: none;
+    stroke: var(--t-skin-shade);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.team-cheek {
+    fill: #e39b78;
+    opacity: 0.35;
+}
+
+.team-beard {
+    fill: var(--t-hair);
+}
+
+.team-stubble {
+    fill: var(--t-hair);
+    opacity: 0.28;
+}
+
+.team-hair {
+    fill: var(--t-hair);
+}
+
+.team-mouth {
+    fill: none;
+    stroke: #f3d9cc;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.team-photo {
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: 1.25rem;
+    border: 3px solid var(--bs-body-bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--bs-primary);
+    object-fit: cover;
+}
+
+.team-collar {
+    stroke: var(--t-line);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+.team-desk-top {
+    fill: var(--t-desk-top);
+}
+
+.team-desk {
+    fill: var(--t-desk);
+}
+
+
+
+.team-laptop {
+    fill: var(--t-laptop);
+}
+
+.team-laptop-base {
+    fill: var(--t-slot);
+}
+
+.team-logo {
+    fill: var(--w-shield);
+    stroke: var(--w-accent);
+    stroke-width: 6;
+}
+
+.team-logo-tick {
+    fill: none;
+    stroke: var(--w-accent);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.team-logo-line {
+    fill: none;
+    stroke: var(--w-accent);
+    stroke-width: 2.2;
+}
+
+.team-glow {
+    fill: var(--w-accent);
+    opacity: 0;
+}
+
+.team-packet {
+    fill: var(--w-chip-bg);
+    stroke: var(--w-accent);
+    stroke-width: 2;
+}
+
+.team-packet-ink {
+    fill: var(--w-accent);
+}
+
+.team-packet-line {
+    fill: none;
+    stroke: var(--w-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.team-ok {
+    fill: var(--w-accent);
+}
+
+.team-ok-tick {
+    fill: none;
+    stroke: var(--w-chip-tick);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--bs-border-color);
+    transition: border-color 0.25s ease;
+}
+
+.team-member:hover {
+    border-top-color: var(--bs-primary);
+}
+
+.team-name {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+}
+
+
+
+
+
+@media (min-width: 768px) {
+    [dir="ltr"] .team-cards {
+        flex-direction: row-reverse;
+    }
+}
+
+.team-request {
+    transform: translate(670px, 173px);
+    animation: team-request 6s linear infinite;
+}
+
+.team-response {
+    opacity: 0;
+    animation: team-response 6s linear infinite;
+}
+
+.team-led-late {
+    animation-delay: 0.15s;
+}
+
+.team-head {
+    transform-box: fill-box;
+    transform-origin: 50% 63%;
+}
+
+.team-person-first .team-head {
+    animation: team-nod-back 6s ease-in-out infinite;
+}
+
+.team-person-second .team-head {
+    animation: team-nod 6s ease-in-out infinite;
+}
+
+
+.team-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: team-blink 4.6s linear infinite;
+}
+
+.team-person-second .team-eyes {
+    animation-duration: 5.4s;
+}
+
+.team-person-first .team-hand {
+    animation: team-type 0.5s ease-in-out infinite alternate;
+}
+
+.team-person-first .team-hand-right {
+    animation-delay: 0.25s;
+}
+
+.team-glow-first {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: team-glow 6s ease-out infinite;
+}
+
+@keyframes team-request {
+    0% {
+        opacity: 0;
+        transform: translate(510px, 282px) scale(0.6);
+    }
+
+    6% {
+        opacity: 1;
+        transform: translate(510px, 282px) scale(1);
+    }
+
+    14.5% {
+        transform: translate(590px, 207px) scale(1);
+    }
+
+    23% {
+        transform: translate(670px, 173px) scale(1);
+    }
+
+    31.5% {
+        transform: translate(749px, 180px) scale(1);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translate(828px, 228px) scale(1);
+    }
+
+    44%,
+    100% {
+        opacity: 0;
+        transform: translate(828px, 228px) scale(0.6);
+    }
+}
+
+@keyframes team-response {
+    0%,
+    50% {
+        opacity: 0;
+        transform: translate(828px, 250px) scale(0.6);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translate(828px, 250px) scale(1);
+    }
+
+    63.75% {
+        transform: translate(749px, 223px) scale(1);
+    }
+
+    72.5% {
+        transform: translate(670px, 222px) scale(1);
+    }
+
+    81.25% {
+        transform: translate(591px, 248px) scale(1);
+    }
+
+    90% {
+        opacity: 1;
+        transform: translate(512px, 300px) scale(1);
+    }
+
+    94%,
+    100% {
+        opacity: 0;
+        transform: translate(512px, 300px) scale(0.6);
+    }
+}
+
+@keyframes team-led {
+    0%,
+    40%,
+    46%,
+    54%,
+    100% {
+        opacity: 0.45;
+    }
+
+    42%,
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes team-nod {
+    0%,
+    38%,
+    52%,
+    100% {
+        transform: rotate(0);
+    }
+
+    43% {
+        transform: rotate(-5deg);
+    }
+
+    48% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes team-nod-back {
+    0%,
+    88%,
+    100% {
+        transform: rotate(0);
+    }
+
+    93% {
+        transform: rotate(5deg);
+    }
+
+    97% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes team-blink {
+    0%,
+    92%,
+    98%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes team-type {
+    to {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes team-glow {
+    0%,
+    88% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    93% {
+        opacity: 0.45;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
