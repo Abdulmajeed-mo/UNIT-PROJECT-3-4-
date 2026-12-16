@@ -127,7 +127,10 @@
     </main>
 
     <footer class="border-top py-3 app-footer">
-        <div class="container small text-body-secondary">{{ t.bayyinah_training_project_all }}</div>
+        <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
+            <span>{{ t.bayyinah_training_project_all }}</span>
+            <a href="{% url 'main:team_view' %}" class="link-secondary">{{ t.meet_team }}</a>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

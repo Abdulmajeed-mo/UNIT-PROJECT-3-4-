@@ -40,41 +40,7 @@
                         <stop offset="0" stop-color="#fff6d2" stop-opacity="0.38"></stop>
                         <stop offset="1" stop-color="#fff6d2" stop-opacity="0"></stop>
                     </linearGradient>
-                    <pattern id="scene-windows" width="14" height="18" patternUnits="userSpaceOnUse">
-                        <rect x="5" y="6" width="3" height="5" style="fill: var(--w-window)"></rect>
-                    </pattern>
-                    <pattern id="scene-lights" width="42" height="36" patternUnits="userSpaceOnUse">
-                        <rect x="19" y="12" width="3" height="5" style="fill: var(--w-window-lit); opacity: 0.75"></rect>
-                    </pattern>
-                    <g id="scene-city">
-                        <rect x="40" y="200" width="56" height="172" style="fill: var(--w-building)"></rect>
-                        <rect x="112" y="150" width="62" height="222" style="fill: var(--w-building)"></rect>
-                        <path d="M190 372 V210 L232 182 V372 Z" style="fill: var(--w-building)"></path>
-                        <rect x="250" y="236" width="74" height="136" style="fill: var(--w-building)"></rect>
-                        <path d="M392 372 L420 124 L436 30 L452 124 L480 372 Z" style="fill: var(--w-landmark)"></path>
-                        <line x1="436" y1="30" x2="436" y2="4" style="stroke: var(--w-landmark)" stroke-width="3"></line>
-                        <circle cx="436" cy="132" r="13" style="fill: var(--w-ball)"></circle>
-                        <rect x="520" y="226" width="48" height="146" style="fill: var(--w-building)"></rect>
-                        <rect x="584" y="262" width="86" height="110" style="fill: var(--w-building)"></rect>
-                        <path d="M700 372 V196 L744 214 V372 Z" style="fill: var(--w-building)"></path>
-                        <rect x="770" y="250" width="58" height="122" style="fill: var(--w-building)"></rect>
-                        <rect x="860" y="184" width="52" height="188" style="fill: var(--w-building)"></rect>
-                        <rect x="930" y="270" width="54" height="102" style="fill: var(--w-building)"></rect>
-                        <path d="M1002 372 L1014 104 Q1018 72 1027 58 L1053 58 Q1062 72 1066 104 L1078 372 Z M1026 72 Q1040 168 1054 72 Z" style="fill: var(--w-landmark)" fill-rule="evenodd"></path>
-                        <rect x="1026" y="80" width="28" height="4" style="fill: var(--w-landmark)"></rect>
-                        <rect x="1110" y="214" width="64" height="158" style="fill: var(--w-building)"></rect>
-                        <path d="M1196 372 V240 L1250 222 V372 Z" style="fill: var(--w-building)"></path>
-                        <rect x="1270" y="168" width="56" height="204" style="fill: var(--w-building)"></rect>
-                        <rect x="1346" y="246" width="78" height="126" style="fill: var(--w-building)"></rect>
-                        <rect x="40" y="200" width="56" height="172" fill="url(#scene-windows)"></rect>
-                        <rect x="112" y="150" width="62" height="222" fill="url(#scene-lights)"></rect>
-                        <rect x="250" y="236" width="74" height="136" fill="url(#scene-windows)"></rect>
-                        <rect x="584" y="262" width="86" height="110" fill="url(#scene-lights)"></rect>
-                        <rect x="860" y="184" width="52" height="188" fill="url(#scene-windows)"></rect>
-                        <rect x="1110" y="214" width="64" height="158" fill="url(#scene-lights)"></rect>
-                        <rect x="1270" y="168" width="56" height="204" fill="url(#scene-windows)"></rect>
-                        <rect x="1346" y="246" width="78" height="126" fill="url(#scene-lights)"></rect>
-                    </g>
+                    {% include "main/scene_city.html" %}
                     <g id="scene-lamp">
                         <line x1="0" y1="372" x2="0" y2="262" style="stroke: var(--w-lamp)" stroke-width="4"></line>
                         <path d="M0 264 Q0 252 -22 252" fill="none" style="stroke: var(--w-lamp)" stroke-width="4"></path>
@@ -242,7 +208,8 @@
             <div class="card">
                 <div class="card-body p-4">
                     <h2 class="home-heading h4">{{ t.about_bayyinah }}</h2>
-                    <p class="text-body-secondary mb-0">{{ t.each_organization_works_own }}</p>
+                    <p class="text-body-secondary">{{ t.each_organization_works_own }}</p>
+                    <a href="{% url 'main:team_view' %}" class="btn btn-outline-primary">{{ t.meet_team }}</a>
                 </div>
             </div>
         </section>

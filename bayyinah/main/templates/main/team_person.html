@@ -1,0 +1,62 @@
+<g class="team-person team-person-{{ order }}" transform="translate({{ x }} 0)">
+    <path class="team-thobe" style="fill: {{ thobe }}" d="M-60 340 C-60 304 -52 288 -36 280 C-26 275 -16 270 -12 262 L12 262 C16 270 26 275 36 280 C52 288 60 304 60 340 Z"></path>
+    <path class="team-placket" d="M0 270 V306"></path>
+    <rect class="team-skin" x="-11" y="236" width="22" height="30" rx="6"></rect>
+    <path class="team-collar" style="fill: {{ thobe }}" d="M-13 261 L-3 279 L0 267 L3 279 L13 261 L0 266 Z"></path>
+
+    <g class="team-head">
+        {% if drape == "side" %}
+            <path class="team-cloth" style="fill: {{ cloth }}" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C44 226 46 238 44 248 L28 240 L-28 236 C-30 248 -36 258 -46 266 C-46 246 -44 228 -40 212 Z"></path>
+            <path class="team-cloth" style="fill: {{ drape_fill }}" d="M30 208 C45 222 49 246 47 270 C45 296 41 320 35 340 L9 340 C15 318 21 292 23 268 C25 250 25 232 21 220 Z"></path>
+        {% else %}
+            <path class="team-cloth" style="fill: {{ cloth }}" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C46 240 52 268 56 300 L34 300 C30 276 28 252 28 234 L-28 234 C-28 252 -30 276 -34 300 L-56 300 C-52 268 -46 240 -40 212 Z"></path>
+        {% endif %}
+        <ellipse class="team-skin" cx="0" cy="214" rx="27" ry="34"></ellipse>
+        {% if hair == "sides" %}
+            <path class="team-hair" d="M-26 196 C-34 206 -36 228 -30 244 C-28 230 -27 214 -21 202 Z"></path>
+            <path class="team-hair" d="M26 196 C34 206 36 228 30 244 C28 230 27 214 21 202 Z"></path>
+        {% endif %}
+        <path class="team-cloth" style="fill: {{ cloth }}" d="M-31 207 C-31 180 -16 170 0 170 C16 170 31 180 31 207 C22 197 12 194 0 194 C-12 194 -22 197 -31 207 Z"></path>
+        <ellipse class="team-agal" cx="0" cy="183" rx="27" ry="5.5"></ellipse>
+        <ellipse class="team-agal" cx="0" cy="190" rx="29" ry="5.5"></ellipse>
+        <path class="team-brow" d="M-19 205 Q-12 200 -5 203"></path>
+        <path class="team-brow" d="M5 203 Q12 200 19 205"></path>
+        <g class="team-eyes">
+            <ellipse class="team-eye" cx="-11" cy="214" rx="3" ry="3.8"></ellipse>
+            <ellipse class="team-eye" cx="11" cy="214" rx="3" ry="3.8"></ellipse>
+        </g>
+        <path class="team-nose" d="M0 217 Q-4 226 1 228"></path>
+        <ellipse class="team-cheek" cx="-17" cy="227" rx="5" ry="3"></ellipse>
+        <ellipse class="team-cheek" cx="17" cy="227" rx="5" ry="3"></ellipse>
+        <path class="team-stubble" d="M-26 222 C-25 241 -15 251 0 253 C15 251 25 241 26 222 C23 235 17 242 10 243 C5 246 -5 246 -10 243 C-17 242 -23 235 -26 222 Z"></path>
+        {% if beard == "goatee" %}
+            <path class="team-beard" d="M-10 243 C-9 253 9 253 10 243 C5 247 -5 247 -10 243 Z"></path>
+        {% else %}
+            <path class="team-beard" d="M-5 245 C-4 250 4 250 5 245 C2 247 -2 247 -5 245 Z"></path>
+        {% endif %}
+        <path class="team-beard" d="M-15 233 C-10 226 -3 228 0 230 C3 228 10 226 15 233 C10 236 3 235 0 234 C-3 235 -10 236 -15 233 Z"></path>
+        <path class="team-mouth" d="M-6 239 Q0 242 6 239"></path>
+    </g>
+
+    <ellipse class="team-shadow" cx="0" cy="394" rx="150" ry="5"></ellipse>
+    <rect class="team-desk-top" x="-140" y="338" width="280" height="12" rx="4"></rect>
+    <rect class="team-desk" x="-128" y="350" width="256" height="42"></rect>
+
+    <circle class="team-glow team-glow-{{ order }}" cx="0" cy="313" r="24"></circle>
+    <rect class="team-laptop" x="-64" y="288" width="128" height="52" rx="7"></rect>
+    {% if logo == "registry" %}
+        <g class="team-logo-line" transform="translate(0 313)">
+            <ellipse cx="0" cy="-9" rx="12" ry="4"></ellipse>
+            <path d="M-12 -9 V9 A12 4 0 0 0 12 9 V-9"></path>
+            <path d="M-12 0 A12 4 0 0 0 12 0"></path>
+        </g>
+    {% else %}
+        <g transform="translate(0 313) scale(0.34)">
+            <path class="team-logo" d="M0 -50 L42 -35 V2 C42 28 24 44 0 52 C-24 44 -42 28 -42 2 V-35 Z"></path>
+            <path class="team-logo-tick" d="M-17 0 L-5 13 L19 -13"></path>
+        </g>
+    {% endif %}
+    <rect class="team-laptop-base" x="-78" y="336" width="156" height="6" rx="3"></rect>
+    <ellipse class="team-skin team-hand" cx="-70" cy="333" rx="9" ry="6"></ellipse>
+    <ellipse class="team-skin team-hand team-hand-right" cx="70" cy="333" rx="9" ry="6"></ellipse>
+</g>
