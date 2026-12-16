@@ -3,9 +3,10 @@ from django.http import HttpRequest
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.paginator import Paginator
-from django.db.models import Count, Q
+from django.db.models import Count, F, Max, Q
 from django.utils.dateparse import parse_date
 from inquiries.models import Inquiry
+from organizations.models import AuditLog, Membership, Organization, OrganizationChangeRequest
 from organizations.utils import get_user_organization
 
 
@@ -21,7 +22,7 @@ def dashboard_view(request: HttpRequest):
     organization = get_user_organization(request.user)
     if organization is None:
         if request.user.is_superuser:
-            return redirect("organizations:change_requests_view")
+            return redirect("dashboard:platform_view")
         return render(request, "403.html", status=403)
 
     is_manager = request.user.membership.is_manager()
@@ -119,4 +120,68 @@ def history_view(request: HttpRequest):
         "date_to": request.GET.get("to", ""),
         "selected_employee": selected_employee,
         "sort": sort,
+    })
+
+
+@login_required
+def platform_view(request: HttpRequest):
+    if not request.user.is_superuser:
+        return render(request, "403.html", status=403)
+
+    totals = Organization.objects.aggregate(
+        organizations=Count("id"),
+        active=Count("id", filter=Q(is_active=True)),
+    )
+    totals["employees"] = Membership.objects.count()
+    totals["verifications"] = Inquiry.objects.exclude(status=Inquiry.Status.DRAFT).count()
+    totals["pending_requests"] = OrganizationChangeRequest.objects.filter(status=OrganizationChangeRequest.Status.PENDING).count()
+
+    organizations = Organization.objects.annotate(
+        employees_count=Count("memberships", distinct=True),
+        verifications_count=Count("inquiries", filter=~Q(inquiries__status=Inquiry.Status.DRAFT), distinct=True),
+        last_activity=Max("audit_logs__created_at"),
+    )
+
+    search = request.GET.get("search", "").strip()
+    if search:
+        organizations = organizations.filter(name__icontains=search)
+
+    organizations = organizations.order_by(F("last_activity").desc(nulls_last=True), "name")
+
+    latest_logs = AuditLog.objects.select_related("organization", "user__profile")[:8]
+
+    return render(request, "dashboard/platform.html", {
+        "totals": totals,
+        "organizations": organizations,
+        "search": search,
+        "latest_logs": latest_logs,
+    })
+
+
+@login_required
+def organization_logs_view(request: HttpRequest, organization_id: int):
+    if not request.user.is_superuser:
+        return render(request, "403.html", status=403)
+
+    try:
+        organization = Organization.objects.get(pk=organization_id)
+    except Organization.DoesNotExist:
+        return render(request, "404.html", status=404)
+
+    logs = organization.audit_logs.select_related("user__profile")
+
+    selected_action = request.GET.get("action", "")
+    if selected_action in AuditLog.Action.values:
+        logs = logs.filter(action=selected_action)
+
+    paginator = Paginator(logs, 15)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    return render(request, "dashboard/organization_logs.html", {
+        "organization": organization,
+        "employees_count": organization.memberships.count(),
+        "verifications_count": organization.inquiries.exclude(status=Inquiry.Status.DRAFT).count(),
+        "page_obj": page_obj,
+        "actions": AuditLog.Action.choices,
+        "selected_action": selected_action,
     })

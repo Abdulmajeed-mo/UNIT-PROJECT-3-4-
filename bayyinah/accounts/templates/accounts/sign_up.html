@@ -26,6 +26,14 @@
                                 {% include "main/form_field.html" with field=form.organization_email %}
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {% include "main/form_field.html" with field=form.organization_region %}
+                            </div>
+                            <div class="col-md-6">
+                                {% include "main/form_field.html" with field=form.organization_city %}
+                            </div>
+                        </div>
 
                         <h2 class="h6 text-body-secondary mt-3 mb-3">{{ t.manager_account }}</h2>
                         <div class="row">

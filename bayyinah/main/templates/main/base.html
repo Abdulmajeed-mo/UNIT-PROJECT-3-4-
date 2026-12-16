@@ -31,6 +31,9 @@
                     </li>
                     {% if request.user.is_superuser %}
                         <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard:platform_view' %}">{{ t.platform_dashboard }}</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {% if request.resolver_match.url_name == 'change_requests_view' %}active{% endif %}" href="{% url 'organizations:change_requests_view' %}">{{ t.change_requests }}{% if pending_change_requests %} <span class="badge rounded-pill text-bg-danger">{{ pending_change_requests }}</span>{% endif %}</a>
                         </li>
                     {% elif request.user.is_authenticated %}
@@ -64,11 +67,24 @@
                 </ul>
                 <div class="d-flex flex-column flex-xl-row align-items-xl-center gap-2 py-2 py-xl-0">
                     {% if request.user.is_authenticated %}
-                        <a class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}" href="{% url 'accounts:profile_view' %}"><i class="bi bi-person-circle"></i> {{ request.user.first_name|default:request.user.username }}</a>
-                        <form action="{% url 'accounts:log_out_view' %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-link nav-link px-0 text-nowrap">{{ t.log_out }}</button>
-                        </form>
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-2 px-0 text-nowrap {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ t.account_menu }}">
+                                {% include "main/avatar.html" with person=request.user size="sm" %}
+                                {{ request.user.first_name|default:request.user.username }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile_view' %}"><i class="bi bi-person"></i> {{ t.profile }}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:update_profile_view' %}"><i class="bi bi-pencil"></i> {{ t.edit_profile }}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:change_password_view' %}"><i class="bi bi-key"></i> {{ t.change_password }}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{% url 'accounts:log_out_view' %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right flip-rtl"></i> {{ t.log_out }}</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     {% else %}
                         <a class="nav-link" href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}">{{ t.sign }}</a>
                         <a class="btn btn-primary btn-sm" href="{% url 'accounts:sign_up_view' %}">{{ t.register_organization_button }}</a>

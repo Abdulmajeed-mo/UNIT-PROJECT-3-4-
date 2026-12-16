@@ -13,7 +13,7 @@
                     {% if latest_request.status == "pending" %}
                         <div class="alert alert-warning">
                             <div class="fw-semibold mb-2"><i class="bi bi-hourglass-split"></i> {{ t.change_waiting }}</div>
-                            <div class="small">{{ latest_request.name }} - {{ latest_request.get_organization_type_display }} - {{ latest_request.email }}</div>
+                            <div class="small">{{ latest_request.name }} - {{ latest_request.get_organization_type_display }} - {{ latest_request.get_city_display }} - {{ latest_request.get_region_display }} - <bdi>{{ latest_request.email }}</bdi></div>
                             <div class="small text-body-secondary">{{ latest_request.created_at|date:"j M Y, H:i" }}</div>
                         </div>
                     {% elif latest_request.status == "rejected" %}
@@ -28,6 +28,14 @@
                         {% include "main/form_field.html" with field=form.name %}
                         {% include "main/form_field.html" with field=form.organization_type %}
                         {% include "main/form_field.html" with field=form.email %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                {% include "main/form_field.html" with field=form.region %}
+                            </div>
+                            <div class="col-md-6">
+                                {% include "main/form_field.html" with field=form.city %}
+                            </div>
+                        </div>
 
                         <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-send"></i> {{ t.send_for_approval }}</button>
                     </form>

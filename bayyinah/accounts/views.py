@@ -8,7 +8,8 @@ from django.contrib import messages
 from django.db import IntegrityError, transaction
 from organizations.models import Organization, Membership, AuditLog, OrganizationChangeRequest
 from organizations.utils import get_user_organization, log_action
-from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, ChangePasswordForm
+from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, AvatarForm, ChangePasswordForm
+from .models import Profile
 from main.translate import text
 
 
@@ -33,6 +34,8 @@ def sign_up_view(request: HttpRequest):
                         name=data["organization_name"],
                         organization_type=data["organization_type"],
                         email=data["organization_email"],
+                        region=data["organization_region"],
+                        city=data["organization_city"],
                     )
                     user = User.objects.create_user(
                         username=data["username"],
@@ -95,16 +98,27 @@ def profile_view(request: HttpRequest):
 
 @login_required
 def update_profile_view(request: HttpRequest):
+    profile, created = Profile.objects.get_or_create(user=request.user)
+    old_avatar = profile.avatar.name
+
     if request.method == "POST":
         form = ProfileForm(request.POST, instance=request.user)
-        if form.is_valid():
+        avatar_form = AvatarForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid() and avatar_form.is_valid():
             form.save()
+            profile = avatar_form.save(commit=False)
+            if avatar_form.cleaned_data["remove_avatar"] and "avatar" not in request.FILES:
+                profile.avatar = None
+            profile.save()
+            if old_avatar and old_avatar != profile.avatar.name:
+                profile.avatar.storage.delete(old_avatar)
             messages.success(request, text("profile_was_updated"))
             return redirect("accounts:profile_view")
     else:
         form = ProfileForm(instance=request.user)
+        avatar_form = AvatarForm(instance=profile)
 
-    return render(request, "accounts/update_profile.html", {"form": form})
+    return render(request, "accounts/update_profile.html", {"form": form, "avatar_form": avatar_form})
 
 
 @login_required

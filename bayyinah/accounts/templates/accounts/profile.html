@@ -8,10 +8,10 @@
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <span class="service-icon"><i class="bi bi-person"></i></span>
+                        {% include "main/avatar.html" with person=request.user size="lg" %}
                         <div>
                             <h1 class="h3 mb-0">{{ request.user.get_full_name|default:request.user.username }}</h1>
-                            <div class="text-body-secondary">@{{ request.user.username }}</div>
+                            <div class="text-body-secondary"><bdi dir="ltr">@{{ request.user.username }}</bdi></div>
                         </div>
                     </div>
 

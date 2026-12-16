@@ -1,0 +1,34 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ organization.name }} | BAYYINAH{% endblock %}
+
+{% block content %}
+    <a href="{% url 'dashboard:platform_view' %}" class="d-inline-block small text-decoration-none mb-3"><i class="bi bi-chevron-left flip-rtl"></i> {{ t.all_organizations }}</a>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">
+                {{ organization.name }}
+                {% if organization.is_active %}
+                    <span class="badge text-bg-success fs-6 align-middle">{{ t.active }}</span>
+                {% else %}
+                    <span class="badge text-bg-secondary fs-6 align-middle">{{ t.inactive }}</span>
+                {% endif %}
+            </h1>
+            <p class="text-body-secondary mb-0">
+                {{ organization.get_organization_type_display }}
+                {% if organization.city %}- {{ organization.get_city_display }} - {{ organization.get_region_display }}{% endif %}
+                - <bdi>{{ organization.email }}</bdi>
+                - {{ t.registered_on }} {{ organization.created_at|date:"j M Y" }}
+            </p>
+            <p class="text-body-secondary mb-0">
+                {{ t.employees }}: {{ employees_count }}
+                - {{ t.verifications }}: {{ verifications_count }}
+            </p>
+        </div>
+        {% include "organizations/action_filter.html" %}
+    </div>
+
+    <h2 class="h5 mb-3">{{ t.activity_log }}</h2>
+    {% include "organizations/log_list.html" %}
+{% endblock %}

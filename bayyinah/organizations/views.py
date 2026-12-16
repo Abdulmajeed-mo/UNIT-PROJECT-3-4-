@@ -17,7 +17,7 @@ def employees_view(request: HttpRequest):
     if organization is None or not request.user.has_perm("organizations.view_membership"):
         return render(request, "403.html", status=403)
 
-    memberships = organization.memberships.select_related("user").order_by("user__first_name")
+    memberships = organization.memberships.select_related("user__profile").order_by("user__first_name")
     return render(request, "organizations/employees.html", {"organization": organization, "memberships": memberships})
 
 
@@ -131,6 +131,8 @@ def settings_view(request: HttpRequest):
                         "name": data["name"],
                         "organization_type": data["organization_type"],
                         "email": data["email"],
+                        "region": data["region"],
+                        "city": data["city"],
                     },
                 )
                 log_action(request.user, AuditLog.Action.ORGANIZATION_CHANGE_REQUESTED)
@@ -151,7 +153,7 @@ def activity_view(request: HttpRequest):
     if organization is None or not request.user.has_perm("organizations.view_auditlog"):
         return render(request, "403.html", status=403)
 
-    logs = organization.audit_logs.select_related("user")
+    logs = organization.audit_logs.select_related("user__profile")
 
     selected_action = request.GET.get("action", "")
     if selected_action in AuditLog.Action.values:

@@ -4,7 +4,9 @@ from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import UploadedFile
 from organizations.models import Organization
+from .models import Profile
 from main.translate import text, text_lazy
 
 
@@ -22,6 +24,8 @@ class OrganizationSignUpForm(BootstrapFormMixin, forms.Form):
     organization_name = forms.CharField(label=text_lazy("organization_name"), max_length=150)
     organization_type = forms.ChoiceField(label=text_lazy("organization_type"), choices=Organization.OrganizationType.choices)
     organization_email = forms.EmailField(label=text_lazy("organization_email"))
+    organization_region = forms.ChoiceField(label=text_lazy("region"), choices=[("", text_lazy("choose_region"))] + Organization.Region.choices)
+    organization_city = forms.ChoiceField(label=text_lazy("city"), choices=[("", text_lazy("choose_city"))] + Organization.City.choices)
     first_name = forms.CharField(label=text_lazy("first_name"), max_length=150)
     last_name = forms.CharField(label=text_lazy("last_name"), max_length=150)
     username = forms.CharField(label=text_lazy("username"), max_length=150, validators=[UnicodeUsernameValidator()])
@@ -92,6 +96,27 @@ class ProfileForm(BootstrapFormMixin, forms.ModelForm):
         if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
             raise ValidationError(text("email_already_registered_try"))
         return email
+
+
+class AvatarForm(BootstrapFormMixin, forms.ModelForm):
+    remove_avatar = forms.BooleanField(label=text_lazy("remove_photo"), required=False)
+
+    class Meta:
+        model = Profile
+        fields = ["avatar"]
+        labels = {"avatar": text_lazy("profile_photo")}
+        widgets = {"avatar": forms.FileInput(attrs={"accept": "image/png, image/jpeg"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.add_bootstrap_classes()
+        self.fields["remove_avatar"].widget.attrs["class"] = "form-check-input"
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get("avatar")
+        if isinstance(avatar, UploadedFile) and avatar.size > 2 * 1024 * 1024:
+            raise ValidationError(text("photo_too_large"))
+        return avatar
 
 
 class ChangePasswordForm(BootstrapFormMixin, PasswordChangeForm):

@@ -25,6 +25,8 @@ def review_change_request(change_request, reviewer, approve):
             organization.name = change_request.name
             organization.organization_type = change_request.organization_type
             organization.email = change_request.email
+            organization.region = change_request.region
+            organization.city = change_request.city
             organization.save()
             change_request.status = OrganizationChangeRequest.Status.APPROVED
             action = AuditLog.Action.ORGANIZATION_CHANGE_APPROVED
