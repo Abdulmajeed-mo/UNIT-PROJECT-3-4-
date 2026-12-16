@@ -2,7 +2,8 @@ import requests
 
 from django.conf import settings
 
-# ذي الدالة تربط بينة مع يقين 
+
+# ربط منصة بيّنة بخدمة يقين ومعالجة الاستجابات
 def yaqeen_request(endpoint, payload):
     url = f"{settings.YAQEEN_URL.rstrip('/')}/api/v1/{endpoint}/"
 
@@ -17,6 +18,9 @@ def yaqeen_request(endpoint, payload):
             headers=headers,
             timeout=5
         )
+
+        if response.status_code not in (200, 400, 404):
+            return {'available': False}
 
         data = response.json()
 

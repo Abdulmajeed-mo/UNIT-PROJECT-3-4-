@@ -1,4 +1,4 @@
-# BAYYINAH | بيّنة
+# BAYYINAH | بيّــــــنة
 
 **More than checking a fact. BAYYINAH is a safe future.**
 
@@ -17,7 +17,8 @@ The project is made of two independent Django projects that talk over HTTP only:
 
 | Name | Role | Contribution |
 |---|---|---|
-| Abdulmajeed Mohammed | Project leader | YAQEEN mock API, integration service with BAYYINAH, verification flow (new inquiry, report, drafts, retry, re-verify) |
+| Abdulmajeed Mohammed | Project leader | YAQEEN mock API, API security and input validation, integration service with BAYYINAH, inquiry and verification workflow, verification result evaluation, error handling, automated testing, typography and visual identity improvements. |
+
 | Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile and profile photos), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, platform admin dashboard and change approval, Arabic translation, welcome page, shared layout, design system and light/dark theme, demo data command, tests |
 
 ## The problem
@@ -47,6 +48,10 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Responsive layout for phones, tablets and desktops.
 - Smooth page transitions, and dashboard cards that open the history already filtered by status.
 - Animated welcome page with a Riyadh scene that turns from day to night with the theme, made with SVG and CSS only.
+- API key authentication and strict input validation for YAQEEN.
+- Reliable handling of API errors, invalid responses and service interruptions.
+- Arabic and English heading typography with a unified visual identity.
+- Animated team page introducing the project developers.
 
 ## Screenshots
 
@@ -212,6 +217,7 @@ Results from 16 Dec 2026, all passing:
 | BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
 | BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
 | BAYYINAH | `main` | 5 | Home page, language and theme switch, unsafe redirects, 404 page |
+| BAYYINAH | `inquiries` | 18 | Verification logic, expiry validation, API errors, malformed responses and connection timeouts |
 | YAQEEN | `registry` | 15 | Health check, identity, vehicle and document lookups, API key checks, invalid input, mismatches |
 
 Every page was also opened as a visitor, a manager, an employee and the platform admin, in both languages and both themes, with no server errors.
@@ -221,6 +227,7 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 - Arabic heading font: The Year of Handicrafts, from the Saudi Ministry of Culture.
 - Readex Pro, IBM Plex Sans and IBM Plex Sans Arabic from Google Fonts.
 - Bootstrap and Bootstrap Icons.
+- English heading font: Libre Baskerville, licensed under the SIL Open Font License 1.1.
 
 ## Known limitations
 
