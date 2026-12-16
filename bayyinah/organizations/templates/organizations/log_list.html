@@ -1,0 +1,23 @@
+<div class="card">
+    <ul class="list-group list-group-flush">
+        {% for log in page_obj %}
+            <li class="list-group-item d-flex flex-column flex-md-row justify-content-between gap-1 py-3">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    {% if log.user %}
+                        {% include "main/avatar.html" with person=log.user size="sm" %}
+                    {% endif %}
+                    <span class="fw-semibold">{{ log.user.get_full_name|default:log.user.username|default:t.deleted_user }}</span>
+                    <span class="text-body-secondary">{{ log.get_action_display|lower }}</span>
+                    {% if log.reference %}
+                        <span class="badge text-bg-secondary">{{ log.reference }}</span>
+                    {% endif %}
+                </div>
+                <span class="small text-body-secondary">{{ log.created_at|date:"j M Y, H:i" }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-center text-body-secondary py-5">{{ t.no_activity_matches_filter }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% include "main/pagination.html" %}

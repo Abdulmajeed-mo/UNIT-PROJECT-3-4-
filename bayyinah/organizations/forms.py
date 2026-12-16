@@ -54,14 +54,20 @@ class OrganizationForm(BootstrapFormMixin, forms.ModelForm):
 
     class Meta:
         model = Organization
-        fields = ["name", "organization_type", "email"]
+        fields = ["name", "organization_type", "email", "region", "city"]
         labels = {
             "name": text_lazy("organization_name"),
             "organization_type": text_lazy("organization_type"),
             "email": text_lazy("organization_email"),
+            "region": text_lazy("region"),
+            "city": text_lazy("city"),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["organization_type"].choices = Organization.OrganizationType.choices
+        self.fields["region"].choices = [("", text_lazy("choose_region"))] + Organization.Region.choices
+        self.fields["city"].choices = [("", text_lazy("choose_city"))] + Organization.City.choices
+        self.fields["region"].required = True
+        self.fields["city"].required = True
         self.add_bootstrap_classes()

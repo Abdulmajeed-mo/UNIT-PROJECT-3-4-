@@ -4,9 +4,9 @@ from .utils import review_change_request
 
 
 class OrganizationAdmin(admin.ModelAdmin):
-    list_display = ("name", "organization_type", "email", "is_active", "created_at")
+    list_display = ("name", "organization_type", "region", "city", "email", "is_active", "created_at")
     list_editable = ("is_active",)
-    list_filter = ("organization_type", "is_active")
+    list_filter = ("organization_type", "region", "is_active")
     search_fields = ("name", "email")
 
 
@@ -23,7 +23,7 @@ class AuditLogAdmin(admin.ModelAdmin):
 
 
 class OrganizationChangeRequestAdmin(admin.ModelAdmin):
-    list_display = ("organization", "name", "organization_type", "email", "status", "requested_by", "created_at")
+    list_display = ("organization", "name", "organization_type", "region", "city", "email", "status", "requested_by", "created_at")
     list_filter = ("status",)
     search_fields = ("organization__name", "name", "email")
     actions = ["approve_requests", "reject_requests"]
