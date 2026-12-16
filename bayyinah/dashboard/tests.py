@@ -5,6 +5,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
+from inquiries.models import Inquiry
 from organizations.models import AuditLog, Organization
 
 PASSWORD = "Strong-pass-2026"
@@ -72,3 +73,18 @@ class PlatformDashboardTests(TestCase):
         response = self.client.get(reverse("dashboard:dashboard_view"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["counts"]["total"], 0)
+
+    def test_report_page_highlights_history(self):
+        inquiry = Inquiry.objects.create(
+            reference_number="BYN-TEST00000001",
+            organization=self.organization,
+            created_by=self.manager,
+            inquiry_type=Inquiry.InquiryType.IDENTITY,
+            national_id="1000000001",
+            date_of_birth="1998-05-15",
+        )
+        self.client.force_login(self.manager)
+        report = self.client.get(reverse("inquiries:inquiry_detail_view", args=[inquiry.pk]))
+        self.assertContains(report, f'class="nav-link active" href="{reverse("dashboard:history_view")}"')
+        new = self.client.get(reverse("inquiries:new_inquiry_view"))
+        self.assertContains(new, f'class="nav-link active" href="{reverse("inquiries:new_inquiry_view")}"')

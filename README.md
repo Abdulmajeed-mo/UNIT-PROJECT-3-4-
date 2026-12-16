@@ -1,6 +1,6 @@
 # BAYYINAH | بيّنة
 
-**Trust before every transaction.**
+**More than checking a fact. BAYYINAH is a safe future.**
 
 BAYYINAH is a SaaS platform that helps car dealers, rental companies and insurers verify a customer's identity, vehicle ownership and documents before closing a deal. Each organization works in its own private space, and every verification is saved as a report the team can find later.
 
@@ -18,7 +18,7 @@ The project is made of two independent Django projects that talk over HTTP only:
 | Name | Role | Contribution |
 |---|---|---|
 | Abdulmajeed Mohammed | Project leader | YAQEEN mock API, integration service with BAYYINAH, verification flow (new inquiry, report, drafts, retry, re-verify) |
-| Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, shared layout, design system and light/dark theme |
+| Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile and profile photos), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, platform admin dashboard and change approval, Arabic translation, welcome page, shared layout, design system and light/dark theme, demo data command, tests |
 
 ## The problem
 
@@ -28,10 +28,11 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 ## Features
 
-- Organization sign up: the organization and its manager account are created together in one transaction.
+- Organization sign up: the organization, with its region and city, and its manager account are created together in one transaction.
 - Employee management: managers add employees with a temporary password, and can deactivate or reactivate them.
-- Organization detail changes (name, type, email) wait for the platform admin's approval before they apply.
+- Organization detail changes (name, type, email, region and city) wait for the platform admin's approval before they apply.
 - Users can change their password from their profile, so employees can replace the temporary one.
+- Profile photos for managers and employees, shown in the account menu, the employees list and the activity log.
 - Identity, vehicle and document verification against the YAQEEN registry.
 - Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
 - Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
@@ -39,11 +40,13 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Dashboard with counts, "Needs your attention", latest inquiries and team activity for managers.
 - Inquiry history with search by reference number, filters, sorting and pagination.
 - Activity log of everything the team did.
+- Platform dashboard for the admin: totals, every organization with its employees, verifications and last activity, and each organization's activity log.
 - Organization data isolation: users only see their own organization's records, even when opening a URL directly.
 - Arabic and English interface with a language button, including a right-to-left layout for Arabic.
 - Light and dark mode that stays the same across pages.
 - Responsive layout for phones, tablets and desktops.
 - Smooth page transitions, and dashboard cards that open the history already filtered by status.
+- Animated welcome page with a Riyadh scene that turns from day to night with the theme, made with SVG and CSS only.
 
 ## Screenshots
 
@@ -55,6 +58,10 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 |---|---|
 | ![Verification report](docs/screenshots/report.png) | ![Dashboard in Arabic](docs/screenshots/arabic.png) |
 
+| Platform dashboard | Welcome page in Arabic, dark mode |
+|---|---|
+| ![Platform dashboard](docs/screenshots/platform.png) | ![Welcome page in Arabic in dark mode](docs/screenshots/home-ar-dark.png) |
+
 <img src="docs/screenshots/mobile-dark.png" alt="Inquiry history on a phone in dark mode" width="300">
 
 ## Project documents
@@ -64,7 +71,7 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 ## Tech stack
 
-Python, Django 6.1, Bootstrap 5.3, Bootstrap Icons, SQLite, requests, python-dotenv.
+Python, Django 6.1, Bootstrap 5.3, Bootstrap Icons, SQLite, Pillow, requests, python-dotenv.
 
 ## Setup
 
@@ -124,6 +131,17 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000/
 
+**6. Load the demo data (optional)**
+
+With both servers running, in a third terminal:
+
+```bash
+cd bayyinah
+python manage.py seed_demo
+```
+
+It creates two organizations with their managers and employees, runs real verifications through YAQEEN, and adds one pending change request. It asks for one password for every demo account. If your terminal can't hide typing, pass it with `--password`. Run it with `--reset` to delete the demo data and create it again.
+
 ## Translations
 
 The language button saves the choice in a cookie named `lang`. On every request, `main/middleware.py` reads that cookie and `main/context_processors.py` hands the templates the matching texts as `t`, so a template writes `{{ t.inquiry_history }}`.
@@ -131,6 +149,15 @@ The language button saves the choice in a cookie named `lang`. On every request,
 All texts are in `bayyinah/main/translate.py`, in an English and an Arabic dictionary with the same keys. To add a text, add its key to both dictionaries. Python code uses `text("key")`, and forms and models use `text_lazy("key")`.
 
 ## Demo accounts
+
+`seed_demo` (setup step 6) creates these accounts, all with the password you give it:
+
+| Organization | Manager | Employees |
+|---|---|---|
+| Alnokhba Car Rental (Riyadh) | `faisal` | `sara`, `khalid` |
+| Aman Insurance (Jeddah) | `noura` | `omar` |
+
+To create your own accounts instead:
 
 1. Open **Register organization** and create an organization. This account becomes the organization's **manager**.
 2. Sign in as the manager, open **Employees** and add an employee with a temporary password.
@@ -144,7 +171,7 @@ Test data for verifications is shown on the **New verification** page under **De
 
 | Role | How they get it | What they can do |
 |---|---|---|
-| Platform admin | `createsuperuser` | Approve or reject organization change requests, manage organizations, memberships and inquiries in Django Admin, and deactivate an organization |
+| Platform admin | `createsuperuser` | See every organization and its activity log on the platform dashboard, approve or reject organization change requests, manage organizations, memberships and inquiries in Django Admin, and deactivate an organization |
 | Manager | Registers the organization | Everything an employee can do, plus manage employees, request changes to the organization's details, see all the organization's inquiries and the activity log |
 | Employee | Added by a manager | Run verifications, save and edit their own drafts, and see their own inquiries |
 
@@ -168,9 +195,36 @@ The `POST` endpoints need the `X-API-KEY` header. The health check is open.
 
 Responses: `200` with the result, `400` for missing data, `401` for a wrong API key, and `404` when the record isn't found. A mismatch or an expired record is a result with `200`, not an error.
 
+## Tests
+
+```bash
+cd bayyinah
+python manage.py test
+cd ../yaqeen
+python manage.py test
+```
+
+Results from 16 Dec 2026, all passing:
+
+| Project | App | Tests | What they cover |
+|---|---|---|---|
+| BAYYINAH | `accounts` | 12 | Sign up with region and city, sign in and out, profile and account menu, profile photos (upload, size and type checks, replace, remove), change password |
+| BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
+| BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
+| BAYYINAH | `main` | 5 | Home page, language and theme switch, unsafe redirects, 404 page |
+| YAQEEN | `registry` | 15 | Health check, identity, vehicle and document lookups, API key checks, invalid input, mismatches |
+
+Every page was also opened as a visitor, a manager, an employee and the platform admin, in both languages and both themes, with no server errors.
+
+## Credits
+
+- Arabic heading font: The Year of Handicrafts, from the Saudi Ministry of Culture.
+- Readex Pro, IBM Plex Sans and IBM Plex Sans Arabic from Google Fonts.
+- Bootstrap and Bootstrap Icons.
+
 ## Known limitations
 
 - YAQEEN holds a small set of synthetic records and is read-only.
 - Document verification checks the registry record only. It doesn't read or check document images.
 - There is no password reset by email. A user who forgets their password needs the platform admin to set a new one.
-- The project runs on SQLite and the Django development server only.
+- The project runs on SQLite and the Django development server only. Profile photos are served by Django only while `DEBUG` is on.

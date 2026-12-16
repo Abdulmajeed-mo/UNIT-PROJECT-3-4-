@@ -41,11 +41,11 @@
                             <a class="nav-link {% if request.resolver_match.url_name == 'dashboard_view' %}active{% endif %}" href="{% url 'dashboard:dashboard_view' %}">{{ t.dashboard }}</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'history_view' %}active{% endif %}" href="{% url 'dashboard:history_view' %}">{{ t.history }}</a>
+                            <a class="nav-link {% if request.resolver_match.url_name == 'history_view' or request.resolver_match.app_name == 'inquiries' and request.resolver_match.url_name != 'new_inquiry_view' %}active{% endif %}" href="{% url 'dashboard:history_view' %}">{{ t.history }}</a>
                         </li>
                         {% if perms.inquiries.add_inquiry %}
                             <li class="nav-item">
-                                <a class="nav-link {% if request.resolver_match.app_name == 'inquiries' %}active{% endif %}" href="{% url 'inquiries:new_inquiry_view' %}">{{ t.new_verification }}</a>
+                                <a class="nav-link {% if request.resolver_match.url_name == 'new_inquiry_view' %}active{% endif %}" href="{% url 'inquiries:new_inquiry_view' %}">{{ t.new_verification }}</a>
                             </li>
                         {% endif %}
                         {% if perms.organizations.view_membership %}
