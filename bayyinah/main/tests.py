@@ -26,5 +26,22 @@ class HomeTests(TestCase):
         response = self.client.post(reverse("main:toggle_language_view"), {"next": "https://evil.example/"})
         self.assertRedirects(response, reverse("main:home_view"), fetch_redirect_response=False)
 
+    def test_team_page(self):
+        response = self.client.get(reverse("main:team_view"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Abdulmajeed Mohammed")
+        self.assertContains(response, "Mohammed Alnsafi")
+        self.assertContains(response, "https://www.linkedin.com/in/abdulmajeed-mohammed1")
+        self.assertContains(response, "https://www.linkedin.com/in/mohammed-alnsafi-015b28453")
+
+    def test_team_page_in_arabic(self):
+        self.client.cookies["lang"] = "ar"
+        response = self.client.get(reverse("main:team_view"))
+        self.assertContains(response, "عبدالمجيد محمد")
+        self.assertContains(response, "محمد النصافي")
+
+    def test_footer_links_to_team(self):
+        self.assertContains(self.client.get(reverse("main:home_view")), f'href="{reverse("main:team_view")}"')
+
     def test_unknown_page(self):
         self.assertEqual(self.client.get("/no-such-page/").status_code, 404)

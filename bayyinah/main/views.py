@@ -8,6 +8,10 @@ def home_view(request: HttpRequest):
     return render(request, "main/home.html")
 
 
+def team_view(request: HttpRequest):
+    return render(request, "main/team.html")
+
+
 def toggle_theme_view(request: HttpRequest):
     if request.method == "POST":
         if request.session.get("theme") == "dark":
