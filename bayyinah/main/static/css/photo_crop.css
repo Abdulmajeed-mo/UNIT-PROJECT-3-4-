@@ -1,0 +1,32 @@
+.photo-crop-area {
+    height: 18rem;
+    overflow: hidden;
+    border-radius: var(--bs-border-radius-lg);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.photo-crop-image {
+    display: block;
+    max-width: 100%;
+}
+
+.photo-crop-area .cropper-view-box,
+.photo-crop-area .cropper-face {
+    border-radius: 50%;
+}
+
+.photo-crop-area .cropper-view-box {
+    outline: 2px solid var(--bs-primary);
+    outline-color: var(--bs-primary);
+}
+
+.photo-crop-area .cropper-modal {
+    background-color: #000;
+    opacity: 0.55;
+}
+
+.photo-crop-preview {
+    display: block;
+    overflow: hidden;
+    background-color: var(--bs-tertiary-bg);
+}

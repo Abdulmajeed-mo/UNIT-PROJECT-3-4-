@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpRequest
 from django.utils.http import url_has_allowed_host_and_scheme
 from .middleware import LANGUAGE_COOKIE
+from .translate import text
 
 
 def home_view(request: HttpRequest):
@@ -9,7 +10,19 @@ def home_view(request: HttpRequest):
 
 
 def team_view(request: HttpRequest):
-    return render(request, "main/team.html")
+    members = [
+        {
+            "name": text("majeed_name"),
+            "photo": "images/team/majeed.jpg",
+            "linkedin": "https://www.linkedin.com/in/abdulmajeed-mohammed1",
+        },
+        {
+            "name": text("mohammed_name"),
+            "photo": "images/team/mohammed.jpg",
+            "linkedin": "https://www.linkedin.com/in/mohammed-alnsafi-015b28453",
+        },
+    ]
+    return render(request, "main/team.html", {"members": members})
 
 
 def toggle_theme_view(request: HttpRequest):
