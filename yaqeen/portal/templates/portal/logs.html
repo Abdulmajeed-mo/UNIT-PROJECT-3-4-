@@ -1,0 +1,70 @@
+{% extends "portal/base.html" %}
+
+{% block title %}سجل الطلبات{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>سجل طلبات API</h1>
+    <p class="muted">متابعة استجابات الخدمات وأوقات تنفيذها.</p>
+</div>
+
+<section class="card section-card">
+
+    <form method="get" class="filter-form">
+
+        <div class="form-group">
+            <label for="search">البحث عن خدمة</label>
+
+            <input type="search"
+                   id="search"
+                   name="q"
+                   value="{{ query }}"
+                   placeholder="identity / vehicle / document">
+        </div>
+
+        <div class="form-group">
+
+            <label for="status">حالة الاستجابة</label>
+
+            <select name="status" id="status">
+
+                <option value="">جميع الحالات</option>
+
+                <option value="success"
+                        {% if status == 'success' %}selected{% endif %}>
+                    استجابة ناجحة
+                </option>
+
+                <option value="client_error"
+                        {% if status == 'client_error' %}selected{% endif %}>
+                    خطأ في الطلب
+                </option>
+
+                <option value="server_error"
+                        {% if status == 'server_error' %}selected{% endif %}>
+                    خطأ في الخادم
+                </option>
+
+            </select>
+
+        </div>
+
+        <button class="primary-button">
+            <i class="bi bi-search"></i>
+            بحث
+        </button>
+
+        <a href="{% url 'portal:logs_view' %}" class="secondary-button">
+            إعادة ضبط
+        </a>
+
+    </form>
+
+    {% include "portal/log_table.html" %}
+
+    {% include "portal/pagination.html" %}
+
+</section>
+
+{% endblock %}

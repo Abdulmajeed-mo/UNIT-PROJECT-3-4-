@@ -1,0 +1,47 @@
+<div class="table-wrapper">
+
+    <table>
+        <thead>
+            <tr>
+                <th>الخدمة</th>
+                <th>نوع الطلب</th>
+                <th>الاستجابة</th>
+                <th>المدة</th>
+                <th>التاريخ</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for log in logs %}
+
+                <tr>
+                    <td dir="ltr">{{ log.endpoint }}</td>
+
+                    <td>{{ log.method }}</td>
+
+                    <td>
+                        <span class="status {% if log.status_code >= 200 and log.status_code < 300 %}success{% elif log.status_code >= 400 %}error{% else %}neutral{% endif %}">
+                            {{ log.status_code }}
+                        </span>
+                    </td>
+
+                    <td dir="ltr">{{ log.duration_ms }} ms</td>
+
+                    <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        لا توجد طلبات لعرضها.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>

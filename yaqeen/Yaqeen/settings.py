@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'registry',
+    'portal',
 ]
 
 MIDDLEWARE = [
@@ -37,6 +38,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'portal.middleware.ApiLoggingMiddleware',
 ]
 
 ROOT_URLCONF = 'Yaqeen.urls'
@@ -115,3 +117,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+LOGIN_URL = 'portal:login_view'
+LOGIN_REDIRECT_URL = 'portal:dashboard_view'
+LOGOUT_REDIRECT_URL = 'portal:login_view'

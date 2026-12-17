@@ -1,3 +1,5 @@
+# مسؤولًا عن البيانات وخدمات API
+
 from datetime import date
 
 from django.http import JsonResponse

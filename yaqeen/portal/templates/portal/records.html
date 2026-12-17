@@ -1,0 +1,115 @@
+{% extends "portal/base.html" %}
+
+{% block title %}السجلات المرجعية{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>السجلات المرجعية</h1>
+    <p class="muted">عرض البيانات التجريبية للقراءة فقط.</p>
+</div>
+
+<section class="card section-card">
+
+    <div class="record-tabs">
+
+        <a href="?type=citizens"
+           class="{% if record_type == 'citizens' %}active{% endif %}">
+            الهويات
+        </a>
+
+        <a href="?type=vehicles"
+           class="{% if record_type == 'vehicles' %}active{% endif %}">
+            المركبات
+        </a>
+
+        <a href="?type=documents"
+           class="{% if record_type == 'documents' %}active{% endif %}">
+            الوثائق
+        </a>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+
+                    {% if record_type == 'citizens' %}
+
+                        <th>رقم الهوية</th>
+                        <th>الجنسية</th>
+                        <th>تاريخ انتهاء الهوية</th>
+
+                    {% elif record_type == 'vehicles' %}
+
+                        <th>الرقم التسلسلي</th>
+                        <th>الشركة</th>
+                        <th>الطراز</th>
+                        <th>انتهاء الاستمارة</th>
+
+                    {% else %}
+
+                        <th>رقم الوثيقة</th>
+                        <th>نوع الوثيقة</th>
+                        <th>جهة الإصدار</th>
+                        <th>تاريخ الانتهاء</th>
+
+                    {% endif %}
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                    <tr>
+
+                        {% if record_type == 'citizens' %}
+
+                            <td dir="ltr">******{{ record.national_id|slice:"-4:" }}</td>
+                            <td>{{ record.nationality }}</td>
+                            <td>{{ record.identity_expiry_date|date:"Y-m-d" }}</td>
+
+                        {% elif record_type == 'vehicles' %}
+
+                            <td dir="ltr">*****{{ record.sequence_number|slice:"-4:" }}</td>
+                            <td>{{ record.make }}</td>
+                            <td>{{ record.model }}</td>
+                            <td>{{ record.registration_expiry_date|date:"Y-m-d" }}</td>
+
+                        {% else %}
+
+                            <td dir="ltr">****{{ record.document_number|slice:"-4:" }}</td>
+                            <td>{{ record.document_type }}</td>
+                            <td>{{ record.issuing_authority }}</td>
+                            <td>{{ record.expiry_date|date:"Y-m-d" }}</td>
+
+                        {% endif %}
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            لا توجد سجلات.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include "portal/pagination.html" %}
+
+</section>
+
+{% endblock %}

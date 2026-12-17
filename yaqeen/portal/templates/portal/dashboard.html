@@ -1,0 +1,85 @@
+{% extends "portal/base.html" %}
+
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>لوحة التحكم</h1>
+
+    <p class="muted">
+        مرحبًا، {{ request.user.first_name|default:request.user.username }}
+    </p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="card stat-card">
+        <i class="bi bi-activity"></i>
+        <span>إجمالي الطلبات</span>
+        <strong>{{ total_requests }}</strong>
+    </div>
+
+    <div class="card stat-card">
+        <i class="bi bi-calendar-check"></i>
+        <span>طلبات اليوم</span>
+        <strong>{{ today_requests }}</strong>
+    </div>
+
+    <div class="card stat-card">
+        <i class="bi bi-check-circle"></i>
+        <span>استجابات ناجحة اليوم</span>
+        <strong>{{ successful_requests }}</strong>
+    </div>
+
+    <div class="card stat-card">
+        <i class="bi bi-speedometer2"></i>
+        <span>متوسط الاستجابة اليوم</span>
+        <strong dir="ltr">{{ average_duration }} ms</strong>
+    </div>
+
+</div>
+
+<section class="card section-card">
+
+    <h2>السجلات المرجعية</h2>
+
+    <div class="registry-grid">
+
+        <a href="{% url 'portal:records_view' %}?type=citizens">
+            <i class="bi bi-person-vcard"></i>
+            <span>الهويات</span>
+            <strong>{{ citizens_count }}</strong>
+        </a>
+
+        <a href="{% url 'portal:records_view' %}?type=vehicles">
+            <i class="bi bi-car-front"></i>
+            <span>المركبات</span>
+            <strong>{{ vehicles_count }}</strong>
+        </a>
+
+        <a href="{% url 'portal:records_view' %}?type=documents">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>الوثائق</span>
+            <strong>{{ documents_count }}</strong>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="card section-card">
+
+    <div class="section-heading">
+        <h2>أحدث الطلبات</h2>
+
+        <a href="{% url 'portal:logs_view' %}">
+            عرض الكل
+        </a>
+    </div>
+
+    {% include "portal/log_table.html" %}
+
+</section>
+
+{% endblock %}

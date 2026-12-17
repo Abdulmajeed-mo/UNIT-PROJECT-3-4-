@@ -1,0 +1,62 @@
+{% extends "portal/base.html" %}
+
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <section class="card login-card">
+
+        <div class="login-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+
+        <h1>تسجيل الدخول</h1>
+
+        <p class="muted">
+            الدخول مخصص لمسؤولي النظام المصرح لهم.
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-message" role="alert">
+                    تعذر تسجيل الدخول. تحقق من بيانات الحساب وصلاحياته.
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="id_username">اسم المستخدم</label>
+
+                <input type="text"
+                       id="id_username"
+                       name="username"
+                       value="{{ form.username.value|default:'' }}"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="id_password">كلمة المرور</label>
+
+                <input type="password"
+                       id="id_password"
+                       name="password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button class="primary-button full-width">
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}
