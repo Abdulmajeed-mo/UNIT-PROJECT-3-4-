@@ -9,10 +9,19 @@
 {% block messages %}{% endblock %}
 
 {% block hero %}
-    <section class="welcome">
-        <div class="container pt-3">
-            {% include "main/messages.html" %}
-        </div>
+     <section class="welcome">
+    <div class="container pt-3">
+        {% include "main/messages.html" %}
+
+        {% if request.user.is_authenticated %}
+            <div class="welcome-greeting text-start rise">
+                <span>
+                    {{ t.personal_greeting }}{% if lang == "ar" %}،{% else %},{% endif %}
+                    <strong>{{ request.user.first_name|default:request.user.username }}</strong>
+                </span>
+            </div>
+        {% endif %}
+    </div>
 
         <div class="welcome-text text-center px-3">
             <h1 class="welcome-word rise">{{ t.hero_word }}</h1>

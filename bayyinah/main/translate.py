@@ -4,6 +4,7 @@ from django.utils.translation import get_language
 
 TEXTS = {
     "en": {
+        "personal_greeting": "Welcome",
         "organization_name": "Organization name",
         "organization_type": "Organization type",
         "organization_email": "Organization email",
@@ -350,6 +351,7 @@ TEXTS = {
         "mohammed_name": "Mohammed Alnsafi",
     },
     "ar": {
+        "personal_greeting": "يا هلا فيك",
         "organization_name": "اسم المنشأة",
         "organization_type": "نوع المنشأة",
         "organization_email": "بريد المنشأة",

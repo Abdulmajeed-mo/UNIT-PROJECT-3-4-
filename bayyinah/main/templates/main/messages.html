@@ -1,6 +1,33 @@
-{% for message in messages %}
-    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ t.close }}"></button>
+{% if messages %}
+    <div class="app-toast-container">
+        {% for message in messages %}
+            <div class="app-toast alert fade show toast-{{ message.level_tag }}"
+                 role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">
+
+                <div class="app-toast-content">
+
+                    {% if message.level_tag == 'success' %}
+                        <i class="bi bi-check-circle-fill"></i>
+                    {% elif message.level_tag == 'error' %}
+                        <i class="bi bi-x-circle-fill"></i>
+                    {% elif message.level_tag == 'warning' %}
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    {% else %}
+                        <i class="bi bi-info-circle-fill"></i>
+                    {% endif %}
+
+                    <span>{{ message }}</span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="{{ t.close }}">
+                    </button>
+
+                </div>
+
+                <div class="app-toast-progress" aria-hidden="true"></div>
+            </div>
+        {% endfor %}
     </div>
-{% endfor %}
+{% endif %}

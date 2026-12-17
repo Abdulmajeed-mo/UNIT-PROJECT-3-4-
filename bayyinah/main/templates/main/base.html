@@ -1,3 +1,4 @@
+ 
 {% load static %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" dir="{{ dir }}" data-bs-theme="{{ request.session.theme|default:'light' }}">
@@ -15,27 +16,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
     {% block head %}{% endblock %}
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-xl border-bottom app-navbar">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'main:home_view' %}"><i class="bi bi-shield-check"></i> {{ t.brand }}</a>
+    <nav class="navbar navbar-expand-xxl border-bottom app-navbar">
+        <div class="container-fluid app-navbar-container">
+            <a class="navbar-brand fw-bold" href="{% url 'main:home_view' %}">
+                <i class="bi bi-shield-check"></i> {{ t.brand }}
+            </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="{{ t.toggle_navigation }}">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="main-nav">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav me-auto nav-main-links">
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'home_view' %}active{% endif %}" href="{% url 'main:home_view' %}">{{ t.home }}</a>
                     </li>
+
                     {% if request.user.is_superuser %}
                         <li class="nav-item">
                             <a class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard:platform_view' %}">{{ t.platform_dashboard }}</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'change_requests_view' %}active{% endif %}" href="{% url 'organizations:change_requests_view' %}">{{ t.change_requests }}{% if pending_change_requests %} <span class="badge rounded-pill text-bg-danger">{{ pending_change_requests }}</span>{% endif %}</a>
+                            <a class="nav-link {% if request.resolver_match.url_name == 'change_requests_view' %}active{% endif %}" href="{% url 'organizations:change_requests_view' %}">
+                                {{ t.change_requests }}
+                                {% if pending_change_requests %}
+                                    <span class="badge rounded-pill text-bg-danger">{{ pending_change_requests }}</span>
+                                {% endif %}
+                            </a>
                         </li>
+
                     {% elif request.user.is_authenticated %}
                         <li class="nav-item">
                             <a class="nav-link {% if request.resolver_match.url_name == 'dashboard_view' %}active{% endif %}" href="{% url 'dashboard:dashboard_view' %}">{{ t.dashboard }}</a>
@@ -43,21 +56,25 @@
                         <li class="nav-item">
                             <a class="nav-link {% if request.resolver_match.url_name == 'history_view' or request.resolver_match.app_name == 'inquiries' and request.resolver_match.url_name != 'new_inquiry_view' %}active{% endif %}" href="{% url 'dashboard:history_view' %}">{{ t.history }}</a>
                         </li>
+
                         {% if perms.inquiries.add_inquiry %}
                             <li class="nav-item">
                                 <a class="nav-link {% if request.resolver_match.url_name == 'new_inquiry_view' %}active{% endif %}" href="{% url 'inquiries:new_inquiry_view' %}">{{ t.new_verification }}</a>
                             </li>
                         {% endif %}
+
                         {% if perms.organizations.view_membership %}
                             <li class="nav-item">
                                 <a class="nav-link {% if request.resolver_match.url_name == 'employees_view' or request.resolver_match.url_name == 'add_employee_view' %}active{% endif %}" href="{% url 'organizations:employees_view' %}">{{ t.employees }}</a>
                             </li>
                         {% endif %}
+
                         {% if perms.organizations.view_auditlog %}
                             <li class="nav-item">
                                 <a class="nav-link {% if request.resolver_match.url_name == 'activity_view' %}active{% endif %}" href="{% url 'organizations:activity_view' %}">{{ t.activity }}</a>
                             </li>
                         {% endif %}
+
                         {% if perms.organizations.change_organization %}
                             <li class="nav-item">
                                 <a class="nav-link {% if request.resolver_match.url_name == 'settings_view' %}active{% endif %}" href="{% url 'organizations:settings_view' %}">{{ t.settings }}</a>
@@ -65,52 +82,80 @@
                         {% endif %}
                     {% endif %}
                 </ul>
-                <div class="d-flex flex-column flex-xl-row align-items-xl-center gap-2 py-2 py-xl-0">
+
+                <div class="nav-actions">
+                    <div class="nav-preferences">
+                        <form action="{% url 'main:toggle_language_view' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                            {% if lang == "ar" %}
+                                <button type="submit" class="btn nav-icon-btn" lang="en" title="English" aria-label="Switch to English">
+                                    <i class="bi bi-translate" aria-hidden="true"></i>
+                                </button>
+                            {% else %}
+                                <button type="submit" class="btn nav-icon-btn" lang="ar" title="العربية" aria-label="التبديل إلى العربية">
+                                    <i class="bi bi-translate" aria-hidden="true"></i>
+                                </button>
+                            {% endif %}
+                        </form>
+
+                        <form action="{% url 'main:toggle_theme_view' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                            {% if request.session.theme == "dark" %}
+                                <button type="submit" class="btn nav-icon-btn" title="{{ t.light_mode }}" aria-label="{{ t.light_mode }}">
+                                    <i class="bi bi-sun" aria-hidden="true"></i>
+                                </button>
+                            {% else %}
+                                <button type="submit" class="btn nav-icon-btn" title="{{ t.dark_mode }}" aria-label="{{ t.dark_mode }}">
+                                    <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                                </button>
+                            {% endif %}
+                        </form>
+                    </div>
+
+                    <span class="nav-separator d-none d-xxl-block" aria-hidden="true"></span>
+
                     {% if request.user.is_authenticated %}
                         <div class="dropdown">
                             <button type="button" class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-2 px-0 text-nowrap {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ t.account_menu }}">
                                 {% include "main/avatar.html" with person=request.user size="sm" %}
                                 {{ request.user.first_name|default:request.user.username }}
                             </button>
+
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{% url 'accounts:profile_view' %}"><i class="bi bi-person"></i> {{ t.profile }}</a></li>
-                                <li><a class="dropdown-item" href="{% url 'accounts:update_profile_view' %}"><i class="bi bi-pencil"></i> {{ t.edit_profile }}</a></li>
-                                <li><a class="dropdown-item" href="{% url 'accounts:change_password_view' %}"><i class="bi bi-key"></i> {{ t.change_password }}</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'accounts:profile_view' %}">
+                                        <i class="bi bi-person"></i> {{ t.profile }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'accounts:update_profile_view' %}">
+                                        <i class="bi bi-pencil"></i> {{ t.edit_profile }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'accounts:change_password_view' %}">
+                                        <i class="bi bi-key"></i> {{ t.change_password }}
+                                    </a>
+                                </li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form action="{% url 'accounts:log_out_view' %}" method="post">
                                         {% csrf_token %}
-                                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right flip-rtl"></i> {{ t.log_out }}</button>
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="bi bi-box-arrow-right flip-rtl"></i> {{ t.log_out }}
+                                        </button>
                                     </form>
                                 </li>
                             </ul>
                         </div>
                     {% else %}
-                        <a class="nav-link" href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}">{{ t.sign }}</a>
-                        <a class="btn btn-primary btn-sm" href="{% url 'accounts:sign_up_view' %}">{{ t.register_organization_button }}</a>
+                        <a class="nav-link text-nowrap" href="{% url 'accounts:sign_in_view' %}?next={{ request.path }}">{{ t.sign }}</a>
+                        <a class="btn btn-primary btn-sm text-nowrap" href="{% url 'accounts:sign_up_view' %}">{{ t.register_organization_button }}</a>
                     {% endif %}
-                    <div class="d-flex gap-2">
-                        <form action="{% url 'main:toggle_language_view' %}" method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                            {% if lang == "ar" %}
-                                <button type="submit" class="btn btn-outline-secondary btn-sm text-nowrap" lang="en"><i class="bi bi-translate"></i> English</button>
-                            {% else %}
-                                <button type="submit" class="btn btn-outline-secondary btn-sm text-nowrap" lang="ar"><i class="bi bi-translate"></i> العربية</button>
-                            {% endif %}
-                        </form>
-                        <form action="{% url 'main:toggle_theme_view' %}" method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                            <button type="submit" class="btn btn-outline-secondary btn-sm text-nowrap">
-                                {% if request.session.theme == "dark" %}
-                                    <i class="bi bi-sun"></i> {{ t.light_mode }}
-                                {% else %}
-                                    <i class="bi bi-moon-stars"></i> {{ t.dark_mode }}
-                                {% endif %}
-                            </button>
-                        </form>
-                    </div>
                 </div>
             </div>
         </div>
@@ -126,13 +171,43 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-top py-3 app-footer">
-        <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
-            <span>{{ t.bayyinah_training_project_all }}</span>
-            <a href="{% url 'main:team_view' %}" class="link-secondary">{{ t.meet_team }}</a>
+    <footer class="app-footer modern-footer">
+    <div class="container py-4">
+        <div class="footer-content">
+
+            <a class="navbar-brand fw-bold"
+               href="{% url 'main:home_view' %}">
+                <i class="bi bi-shield-check"></i>
+                {{ t.brand }}
+            </a>
+
+            <div class="footer-links">
+                <a href="{% url 'main:home_view' %}">
+                    {{ t.home }}
+                </a>
+
+                <a href="{% url 'main:team_view' %}">
+                    {{ t.meet_team }}
+                </a>
+
+                <a href="https://github.com/Abdulmajeed-mo/UNIT-PROJECT-3-4-"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+            </div>
+
+            <span class="footer-copyright">
+                {{ t.bayyinah_training_project_all }}
+            </span>
+
         </div>
-    </footer>
+    </div>
+</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="{% static 'javascript/main.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

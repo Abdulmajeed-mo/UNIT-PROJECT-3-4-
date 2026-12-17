@@ -1392,3 +1392,330 @@ h1, h2, h3, h4, h5, h6,
         font-size: clamp(2rem, 8vw, 3rem);
     }
 }
+
+
+.app-navbar-container {
+    max-width: 1760px;
+    padding-inline: clamp(1rem, 2vw, 2.5rem);
+}
+
+.app-navbar .navbar-brand {
+    margin-inline-end: clamp(1rem, 2vw, 2rem);
+    flex-shrink: 0;
+}
+
+.app-navbar .navbar-collapse {
+    gap: 1rem;
+}
+
+.nav-main-links {
+    gap: clamp(0.25rem, 0.6vw, 0.85rem);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.nav-preferences {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.app-navbar .nav-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    color: var(--bs-body-color);
+    background-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.app-navbar .nav-icon-btn .bi {
+    font-size: 1.2rem;
+}
+
+.app-navbar .nav-icon-btn:hover {
+    color: var(--bs-primary);
+    background-color: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.app-navbar .nav-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.nav-separator {
+    width: 1px;
+    height: 2rem;
+    background-color: var(--bs-border-color);
+    flex-shrink: 0;
+}
+
+@media (max-width: 1399.98px) {
+    .app-navbar .navbar-collapse {
+        padding-block: 1rem 0.25rem;
+    }
+
+    .nav-main-links {
+        gap: 0.35rem;
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1rem;
+        margin-top: 1rem;
+        border-top: 1px solid var(--bs-border-color);
+    }
+}
+
+@media (min-width: 1400px) {
+    .app-navbar .navbar-nav {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-navbar .nav-icon-btn {
+        transition: none;
+    }
+
+    .app-navbar .nav-icon-btn:hover,
+    .app-navbar .nav-icon-btn:active {
+        transform: none;
+    }
+}
+
+.welcome-greeting {
+    padding-block: 0.75rem;
+    font-family: var(--bs-body-font-family);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 500;
+    color: var(--w-muted);
+}
+
+.welcome-greeting strong {
+    color: var(--bs-primary);
+    font-weight: 600;
+}
+
+
+.modern-footer {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.modern-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #047857,
+        #34d399,
+        #a7f3d0,
+        #047857,
+        transparent
+    );
+    background-size: 200% 100%;
+    animation: footer-flow 6s linear infinite;
+}
+
+@keyframes footer-flow {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-links a {
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--bs-primary);
+}
+
+.footer-links .bi-github {
+    font-size: 1.3rem;
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modern-footer::before {
+        animation: none;
+    }
+}
+.profile-avatar-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.profile-camera {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #047857;
+    color: #ffffff;
+    border: 3px solid var(--bs-body-bg);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.profile-camera:hover {
+    transform: scale(1.12);
+}
+
+.profile-avatar-wrapper:has(+ div input:focus-visible) .profile-camera {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 3px;
+}
+
+.app-toast-container {
+    position: fixed;
+    top: 85px;
+    inset-inline: 0;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-inline: 16px;
+    pointer-events: none;
+}
+
+.app-toast {
+    --toast-color: var(--bs-info-text-emphasis);
+
+    position: relative;
+    width: fit-content;
+    max-width: 380px;
+    padding: 16px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 14px;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    animation: toast-enter 0.4s ease;
+}
+
+.app-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+.app-toast-content > i {
+    font-size: 1.4rem;
+    color: var(--toast-color);
+}
+
+.app-toast .btn-close {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    margin-inline-start: 8px;
+}
+
+.toast-success {
+    --toast-color: var(--bs-success-text-emphasis);
+}
+
+.toast-error {
+    --toast-color: var(--bs-danger-text-emphasis);
+}
+
+.toast-warning {
+    --toast-color: var(--bs-warning-text-emphasis);
+}
+
+.toast-info {
+    --toast-color: var(--bs-info-text-emphasis);
+}
+.app-toast-progress {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 4px;
+    display: block;
+    background-color: var(--toast-color, #047857);
+    transition: width 0.1s linear;
+    z-index: 2;
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-toast {
+        animation: none;
+    }
+
+    
+    .app-toast-progress {
+    transition: none;
+}
+}
+.app-toast {
+    pointer-events: auto;
+    max-width: min(380px, 100%);
+}
