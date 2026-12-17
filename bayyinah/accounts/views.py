@@ -12,6 +12,14 @@ from .forms import OrganizationSignUpForm, SignInForm, ProfileForm, AvatarForm, 
 from .models import Profile
 from main.translate import text
 
+from django.conf import settings
+from django.utils import timezone
+from django.utils.crypto import constant_time_compare
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
+
+from .otp_service import issue_login_otp, verify_login_otp
+from .models import LoginOTP
 
 def get_next_url(request: HttpRequest):
     next_url = request.POST.get("next") or request.GET.get("next", "")
@@ -60,26 +68,225 @@ def sign_up_view(request: HttpRequest):
 
     return render(request, "accounts/sign_up.html", {"form": form})
 
-
+@never_cache
 def sign_in_view(request: HttpRequest):
+
     if request.user.is_authenticated:
         return redirect("dashboard:dashboard_view")
 
+    next_url = request.POST.get("next") or request.GET.get("next", "")
+
     if request.method == "POST":
+
         form = SignInForm(request, data=request.POST)
+
         if form.is_valid():
+
             user = form.get_user()
-            login(request, user)
-            messages.success(request, text("welcome_back").format(name=user.first_name or user.username))
-            if user.is_superuser:
-                pending = OrganizationChangeRequest.objects.filter(status=OrganizationChangeRequest.Status.PENDING).count()
-                if pending:
-                    messages.info(request, text("pending_requests_alert").format(count=pending))
-            return redirect(get_next_url(request))
+
+            challenge_id, error = issue_login_otp(user)
+
+            if error:
+                form.add_error(None, text(f"otp_{error}"))
+
+            else:
+                request.session.cycle_key()
+
+                request.session["pending_login"] = {
+                    "user_id": user.pk,
+                    "challenge_id": challenge_id,
+                    "backend": user.backend,
+                    "email": user.email,
+                    "auth_hash": user.get_session_auth_hash(),
+                    "created_at": timezone.now().timestamp(),
+                    "next": get_next_url(request),
+                }
+
+                return redirect("accounts:sign_in_view")
+            
+
     else:
         form = SignInForm(request)
 
-    return render(request, "accounts/sign_in.html", {"form": form, "next": request.GET.get("next", "")})
+    pending, user = get_pending_login(request)
+
+    return render(request, "accounts/sign_in.html", {
+        "form": form,
+        "next": next_url,
+        "show_otp_modal": pending is not None and request.method == "GET",
+        "masked_email": mask_email(user.email) if user else "",
+    })
+
+
+def mask_email(email):
+
+    name, separator, domain = email.partition("@")
+
+    if not separator:
+        return "***"
+
+    return f"{name[:1]}***@{domain}"
+
+
+def get_pending_login(request):
+
+    pending = request.session.get("pending_login")
+
+    if not pending:
+        return None, None
+
+    user = User.objects.filter(
+        pk=pending["user_id"],
+        is_active=True
+    ).first()
+
+    elapsed = timezone.now().timestamp() - pending["created_at"]
+
+    if (
+        not user
+        or elapsed > 900
+        or pending["email"] != user.email
+        or pending["backend"] not in settings.AUTHENTICATION_BACKENDS
+        or not constant_time_compare(
+            pending["auth_hash"],
+            user.get_session_auth_hash()
+        )
+    ):
+        request.session.pop("pending_login", None)
+        return None, None
+
+    return pending, user
+
+
+@never_cache
+def verify_otp_view(request):
+
+    if request.user.is_authenticated:
+        return redirect("dashboard:dashboard_view")
+
+    pending, user = get_pending_login(request)
+
+    if not pending:
+        return redirect("accounts:sign_in_view")
+
+    error = None
+
+    if request.method == "POST":
+
+        code = request.POST.get("code", "").strip()
+
+        result = verify_login_otp(
+            user,
+            pending["challenge_id"],
+            code
+        )
+
+        if result == "verified":
+
+            request.session.pop("pending_login", None)
+
+            login(request, user, backend=pending["backend"])
+
+            messages.success(
+                request,
+                text("welcome_back").format(
+                    name=user.first_name or user.username
+                )
+            )
+
+            if user.is_superuser:
+
+                count = OrganizationChangeRequest.objects.filter(
+                    status=OrganizationChangeRequest.Status.PENDING
+                ).count()
+
+                if count:
+                    messages.info(
+                        request,
+                        text("pending_requests_alert").format(count=count)
+                    )
+
+            next_url = pending["next"]
+
+            if url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure()
+            ):
+                return redirect(next_url)
+
+            return redirect("dashboard:dashboard_view")
+
+        if result == "invalid_session":
+            request.session.pop("pending_login", None)
+            return redirect("accounts:sign_in_view")
+
+        error = text(f"otp_{result}")
+
+    return render(request, "accounts/verify_otp.html", {
+        "masked_email": mask_email(user.email),
+        "error": error,
+    })
+
+
+@require_POST
+@never_cache
+def resend_otp_view(request):
+
+    if request.user.is_authenticated:
+        return redirect("dashboard:dashboard_view")
+
+    pending, user = get_pending_login(request)
+
+    if not pending:
+        return redirect("accounts:sign_in_view")
+
+    challenge_id, error = issue_login_otp(
+        user,
+        previous_challenge=pending["challenge_id"]
+    )
+
+    if error:
+
+        messages.error(request, text(f"otp_{error}"))
+
+        if error in ("invalid_session", "send_failed"):
+            request.session.pop("pending_login", None)
+            return redirect("accounts:sign_in_view")
+
+    else:
+
+        pending["challenge_id"] = challenge_id
+        request.session["pending_login"] = pending
+
+        messages.success(request, text("otp_resent"))
+
+    return redirect("accounts:verify_otp_view")
+
+
+
+@require_POST
+def cancel_otp_view(request):
+
+    pending = request.session.pop("pending_login", None)
+
+    if pending:
+
+        LoginOTP.objects.filter(
+            user_id=pending["user_id"],
+            challenge_id=pending["challenge_id"],
+            is_used=False
+        ).update(
+            is_used=True,
+            code_hash=""
+        )
+
+    return redirect("accounts:sign_in_view")
+
+
+
+
+
 
 
 def log_out_view(request: HttpRequest):
@@ -87,6 +294,9 @@ def log_out_view(request: HttpRequest):
         logout(request)
         messages.success(request, text("signed_out"))
     return redirect("main:home_view")
+
+
+
 
 
 @login_required

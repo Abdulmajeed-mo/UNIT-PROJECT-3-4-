@@ -1277,3 +1277,47 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+
+
+.otp-modal {
+    border-radius: 20px;
+    border: 1px solid var(--bs-border-color);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.otp-modal .modal-body {
+    padding-bottom: 32px !important;
+}
+
+.otp-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--bs-primary);
+    font-size: 2rem;
+}
+
+.otp-card {
+    border-radius: 18px;
+}
+
+.otp-input {
+    height: 65px;
+    text-align: center;
+    font-size: 1.8rem;
+    letter-spacing: 0.45rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-radius: 10px;
+}
+
+.otp-input::placeholder {
+    opacity: 0.3;
+}
+
+.otp-input:focus {
+    border-color: var(--bs-primary);
+}

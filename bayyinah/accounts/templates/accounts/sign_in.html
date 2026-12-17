@@ -7,24 +7,112 @@
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
+
                     <h1 class="h3 mb-4">{{ t.sign }}</h1>
 
-                    <form method="post" novalidate>
-                        {% csrf_token %}
-                        <input type="hidden" name="next" value="{{ next }}">
-                        {% for error in form.non_field_errors %}
-                            <div class="alert alert-danger">{{ error }}</div>
-                        {% endfor %}
+                    {% if show_otp_modal %}
 
-                        {% include "main/form_field.html" with field=form.username %}
-                        {% include "main/form_field.html" with field=form.password %}
+                        <p class="text-body-secondary">
+                            {{ t.otp_sent_description }}
+                        </p>
 
-                        <button type="submit" class="btn btn-primary w-100 mt-2">{{ t.sign }}</button>
-                    </form>
+                        <a href="{% url 'accounts:verify_otp_view' %}"
+                           class="btn btn-primary w-100">
+                            {{ t.otp_continue }}
+                        </a>
 
-                    <p class="text-center text-body-secondary mt-4 mb-0">{{ t.new_organization }} <a href="{% url 'accounts:sign_up_view' %}">{{ t.register }}</a></p>
+                        <form method="post"
+                              action="{% url 'accounts:cancel_otp_view' %}">
+                            {% csrf_token %}
+                            <button class="btn btn-link w-100 mt-2 text-body-secondary">
+                                {{ t.otp_cancel }}
+                            </button>
+                        </form>
+
+                    {% else %}
+
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ next }}">
+
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                            {% include "main/form_field.html" with field=form.username %}
+                            {% include "main/form_field.html" with field=form.password %}
+
+                            <button type="submit" class="btn btn-primary w-100 mt-2">
+                                {{ t.sign }}
+                            </button>
+                        </form>
+
+                        <p class="text-center text-body-secondary mt-4 mb-0">
+                            {{ t.new_organization }}
+                            <a href="{% url 'accounts:sign_up_view' %}">
+                                {{ t.register }}
+                            </a>
+                        </p>
+
+                    {% endif %}
+
                 </div>
             </div>
         </div>
     </div>
+
+    {% if show_otp_modal %}
+
+        <div class="modal fade"
+             id="otpSentModal"
+             tabindex="-1"
+             aria-labelledby="otpModalTitle"
+             aria-describedby="otpModalDescription"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content otp-modal">
+
+                    <div class="d-flex justify-content-end p-3">
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="{{ t.close }}">
+                        </button>
+                    </div>
+
+                    <div class="modal-body text-center px-4 pb-4 pt-0">
+
+                        <div class="otp-icon mx-auto mb-3">
+                            <i class="bi bi-envelope-check" aria-hidden="true"></i>
+                        </div>
+
+                        <h2 class="h4" id="otpModalTitle">
+                            {{ t.otp_sent }}
+                        </h2>
+
+                        <p class="text-body-secondary" id="otpModalDescription">
+                            {{ t.otp_sent_description }}
+                        </p>
+
+                        <p class="fw-semibold" dir="ltr">
+                            {{ masked_email }}
+                        </p>
+
+                        <a href="{% url 'accounts:verify_otp_view' %}"
+                           class="btn btn-primary w-100 mt-2">
+                            {{ t.otp_ok }}
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    {% endif %}
 {% endblock %}

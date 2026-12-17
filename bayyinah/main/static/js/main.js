@@ -16,3 +16,20 @@ document.querySelectorAll('.app-toast').forEach(toast => {
         clearInterval(timer);
     });
 });
+
+const otpModalElement = document.getElementById('otpSentModal');
+
+if (otpModalElement) {
+    const otpModal = new bootstrap.Modal(otpModalElement);
+    otpModal.show();
+}
+
+const otpInput = document.getElementById('otp-code');
+
+if (otpInput) {
+    otpInput.addEventListener('input', () => {
+        otpInput.value = otpInput.value
+            .replace(/[^0-9]/g, '')
+            .slice(0, 6);
+    });
+}

@@ -1,0 +1,104 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ t.otp_title }} | BAYYINAH{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow-sm otp-card">
+
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center">
+
+                    <div class="otp-icon mx-auto mb-3">
+                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                    </div>
+
+                    <h1 class="h3">{{ t.otp_title }}</h1>
+
+                    <p class="text-body-secondary">
+                        {{ t.otp_description }}
+                    </p>
+
+                    <p class="fw-semibold" dir="ltr">
+                        {{ masked_email }}
+                    </p>
+
+                </div>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <label for="otp-code" class="form-label">
+                        {{ t.otp_code }}
+                    </label>
+
+                    <input type="text"
+                           id="otp-code"
+                           name="code"
+                           class="form-control otp-input"
+                           maxlength="6"
+                           minlength="6"
+                           pattern="[0-9]{6}"
+                           inputmode="numeric"
+                           autocomplete="one-time-code"
+                           placeholder="000000"
+                           dir="ltr"
+                           required>
+
+                    <p class="form-text text-center mt-3">
+                        {{ t.otp_expiry_hint }}
+                    </p>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-2">
+                        {{ t.otp_verify }}
+                    </button>
+
+                </form>
+
+                <form method="post"
+                      action="{% url 'accounts:resend_otp_view' %}"
+                      class="text-center mt-4">
+
+                    {% csrf_token %}
+
+                    <span class="text-body-secondary">
+                        {{ t.otp_not_received }}
+                    </span>
+
+                    <button type="submit" class="btn btn-link p-0">
+                        {{ t.otp_resend }}
+                    </button>
+
+                </form>
+
+                <form method="post"
+                      action="{% url 'accounts:cancel_otp_view' %}"
+                      class="text-center mt-2">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-link text-body-secondary">
+                        {{ t.otp_cancel }}
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

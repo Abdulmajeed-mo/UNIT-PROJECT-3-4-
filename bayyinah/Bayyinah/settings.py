@@ -129,3 +129,9 @@ MAILERS = {
     },
 }
 LOGIN_URL = "accounts:sign_in_view"
+
+RESEND_API_KEY = os.getenv('RESEND_API_KEY', '')
+RESEND_FROM_EMAIL = (
+    os.getenv('RESEND_FROM_EMAIL', '').strip()
+    or 'onboarding@resend.dev'
+)
