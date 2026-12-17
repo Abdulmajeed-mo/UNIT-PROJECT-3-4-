@@ -1,6 +1,12 @@
 {% extends "main/base.html" %}
+{% load static %}
 
 {% block title %}{{ t.edit_profile }} | BAYYINAH{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+    <link rel="stylesheet" href="{% static 'css/photo_crop.css' %}">
+{% endblock %}
 
 {% block content %}
     <div class="row justify-content-center">
@@ -25,6 +31,25 @@
                             </div>
                         </div>
 
+                        <div class="photo-crop mb-4" hidden>
+                            <div class="row g-3 align-items-center">
+                                <div class="col-sm-8">
+                                    <div class="photo-crop-area" dir="ltr">
+                                        <img class="photo-crop-image" alt="{{ t.profile_photo }}">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 text-center">
+                                    <div class="avatar avatar-lg photo-crop-preview mx-auto mb-2" dir="ltr"></div>
+                                    <div class="small text-body-secondary mb-3">{{ t.photo_preview }}</div>
+                                    <div class="btn-group" role="group" aria-label="{{ t.zoom }}">
+                                        <button type="button" class="btn btn-outline-secondary" data-zoom="-0.1" aria-label="{{ t.zoom_out }}"><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+                                        <button type="button" class="btn btn-outline-secondary" data-zoom="0.1" aria-label="{{ t.zoom_in }}"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-text mt-2">{{ t.photo_crop_hint }}</div>
+                        </div>
+
                         <div class="row">
                             <div class="col-md-6">
                                 {% include "main/form_field.html" with field=form.first_name %}
@@ -44,4 +69,9 @@
             </div>
         </div>
     </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+    <script src="{% static 'js/photo_crop.js' %}"></script>
 {% endblock %}

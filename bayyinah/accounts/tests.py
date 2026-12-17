@@ -130,6 +130,23 @@ class AccountTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("avatar", response.context["avatar_form"].errors)
 
+    def test_edit_profile_page_has_photo_crop(self):
+        self.client.force_login(self.manager)
+        response = self.client.get(reverse("accounts:update_profile_view"))
+        self.assertContains(response, 'class="photo-crop mb-4" hidden')
+        self.assertContains(response, "cropperjs@1.6.2/dist/cropper.min.js")
+        self.assertContains(response, "js/photo_crop.js")
+
+    def test_upload_cropped_jpeg(self):
+        self.client.force_login(self.manager)
+        buffer = BytesIO()
+        Image.new("RGB", (512, 512), "white").save(buffer, "JPEG", quality=90)
+        photo = SimpleUploadedFile("photo.jpg", buffer.getvalue(), content_type="image/jpeg")
+        response = self.client.post(reverse("accounts:update_profile_view"), {**self.profile_data(self.manager), "avatar": photo})
+        self.assertRedirects(response, reverse("accounts:profile_view"))
+        with Image.open(Profile.objects.get(user=self.manager).avatar.path) as saved:
+            self.assertEqual(saved.size, (512, 512))
+
     def test_replacing_avatar_deletes_old_file(self):
         self.client.force_login(self.manager)
         url = reverse("accounts:update_profile_view")
@@ -147,6 +164,19 @@ class AccountTests(TestCase):
         self.client.post(url, {**self.profile_data(self.manager), "remove_avatar": "on"})
         self.assertFalse(Profile.objects.get(user=self.manager).avatar)
         self.assertFalse(os.path.exists(path))
+
+    def test_password_fields_have_show_button(self):
+        pages = (
+            (reverse("accounts:sign_in_view"), None, 1),
+            (reverse("accounts:sign_up_view"), None, 2),
+            (reverse("accounts:change_password_view"), self.employee, 3),
+        )
+        for url, user, count in pages:
+            if user:
+                self.client.force_login(user)
+            response = self.client.get(url)
+            self.assertContains(response, 'class="btn btn-outline-secondary password-toggle"', count=count)
+            self.assertContains(response, "js/password_toggle.js")
 
     def test_change_password(self):
         self.client.force_login(self.employee)

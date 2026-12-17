@@ -1,22 +1,22 @@
 <g class="team-person team-person-{{ order }}" transform="translate({{ x }} 0)">
-    <path class="team-thobe" style="fill: {{ thobe }}" d="M-60 340 C-60 304 -52 288 -36 280 C-26 275 -16 270 -12 262 L12 262 C16 270 26 275 36 280 C52 288 60 304 60 340 Z"></path>
+    <path class="team-thobe" d="M-60 340 C-60 304 -52 288 -36 280 C-26 275 -16 270 -12 262 L12 262 C16 270 26 275 36 280 C52 288 60 304 60 340 Z"></path>
     <path class="team-placket" d="M0 270 V306"></path>
     <rect class="team-skin" x="-11" y="236" width="22" height="30" rx="6"></rect>
-    <path class="team-collar" style="fill: {{ thobe }}" d="M-13 261 L-3 279 L0 267 L3 279 L13 261 L0 266 Z"></path>
+    <path class="team-thobe team-collar" d="M-13 261 L-3 279 L0 267 L3 279 L13 261 L0 266 Z"></path>
 
     <g class="team-head">
         {% if drape == "side" %}
-            <path class="team-cloth" style="fill: {{ cloth }}" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C44 226 46 238 44 248 L28 240 L-28 236 C-30 248 -36 258 -46 266 C-46 246 -44 228 -40 212 Z"></path>
-            <path class="team-cloth" style="fill: {{ drape_fill }}" d="M30 208 C45 222 49 246 47 270 C45 296 41 320 35 340 L9 340 C15 318 21 292 23 268 C25 250 25 232 21 220 Z"></path>
+            <path class="team-cloth" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C44 226 46 238 44 248 L28 240 L-28 236 C-30 248 -36 258 -46 266 C-46 246 -44 228 -40 212 Z"></path>
+            <path class="team-cloth team-drape" d="M30 208 C45 222 49 246 47 270 C45 296 41 320 35 340 L9 340 C15 318 21 292 23 268 C25 250 25 232 21 220 Z"></path>
         {% else %}
-            <path class="team-cloth" style="fill: {{ cloth }}" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C46 240 52 268 56 300 L34 300 C30 276 28 252 28 234 L-28 234 C-28 252 -30 276 -34 300 L-56 300 C-52 268 -46 240 -40 212 Z"></path>
+            <path class="team-cloth" d="M-40 212 C-42 176 -22 164 0 164 C22 164 42 176 40 212 C46 240 52 268 56 300 L34 300 C30 276 28 252 28 234 L-28 234 C-28 252 -30 276 -34 300 L-56 300 C-52 268 -46 240 -40 212 Z"></path>
         {% endif %}
         <ellipse class="team-skin" cx="0" cy="214" rx="27" ry="34"></ellipse>
         {% if hair == "sides" %}
             <path class="team-hair" d="M-26 196 C-34 206 -36 228 -30 244 C-28 230 -27 214 -21 202 Z"></path>
             <path class="team-hair" d="M26 196 C34 206 36 228 30 244 C28 230 27 214 21 202 Z"></path>
         {% endif %}
-        <path class="team-cloth" style="fill: {{ cloth }}" d="M-31 207 C-31 180 -16 170 0 170 C16 170 31 180 31 207 C22 197 12 194 0 194 C-12 194 -22 197 -31 207 Z"></path>
+        <path class="team-cloth" d="M-31 207 C-31 180 -16 170 0 170 C16 170 31 180 31 207 C22 197 12 194 0 194 C-12 194 -22 197 -31 207 Z"></path>
         <ellipse class="team-agal" cx="0" cy="183" rx="27" ry="5.5"></ellipse>
         <ellipse class="team-agal" cx="0" cy="190" rx="29" ry="5.5"></ellipse>
         <path class="team-brow" d="M-19 205 Q-12 200 -5 203"></path>

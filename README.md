@@ -18,7 +18,6 @@ The project is made of two independent Django projects that talk over HTTP only:
 | Name | Role | Contribution |
 |---|---|---|
 | Abdulmajeed Mohammed | Project leader | YAQEEN mock API, API security and input validation, integration service with BAYYINAH, inquiry and verification workflow, verification result evaluation, error handling, automated testing, typography and visual identity improvements. |
-
 | Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile and profile photos), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, platform admin dashboard and change approval, Arabic translation, welcome page, shared layout, design system and light/dark theme, demo data command, tests |
 
 ## The problem
@@ -33,7 +32,8 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Employee management: managers add employees with a temporary password, and can deactivate or reactivate them.
 - Organization detail changes (name, type, email, region and city) wait for the platform admin's approval before they apply.
 - Users can change their password from their profile, so employees can replace the temporary one.
-- Profile photos for managers and employees, shown in the account menu, the employees list and the activity log.
+- Every password field has a button to show or hide what was typed.
+- Profile photos for managers and employees, shown in the account menu, the employees list and the activity log. Before saving, users drag and zoom the photo to place their face inside the circle.
 - Identity, vehicle and document verification against the YAQEEN registry.
 - Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
 - Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
@@ -209,14 +209,14 @@ cd ../yaqeen
 python manage.py test
 ```
 
-Results from 16 Dec 2026, all passing:
+Results from 17 Dec 2026, all passing:
 
 | Project | App | Tests | What they cover |
 |---|---|---|---|
-| BAYYINAH | `accounts` | 12 | Sign up with region and city, sign in and out, profile and account menu, profile photos (upload, size and type checks, replace, remove), change password |
+| BAYYINAH | `accounts` | 15 | Sign up with region and city, sign in and out, profile and account menu, profile photos (upload, size and type checks, cropped photo, replace, remove), show password button, change password |
 | BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
 | BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
-| BAYYINAH | `main` | 5 | Home page, language and theme switch, unsafe redirects, 404 page |
+| BAYYINAH | `main` | 8 | Home page, team page, language and theme switch, unsafe redirects, 404 page |
 | BAYYINAH | `inquiries` | 18 | Verification logic, expiry validation, API errors, malformed responses and connection timeouts |
 | YAQEEN | `registry` | 15 | Health check, identity, vehicle and document lookups, API key checks, invalid input, mismatches |
 
@@ -227,6 +227,7 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 - Arabic heading font: The Year of Handicrafts, from the Saudi Ministry of Culture.
 - Readex Pro, IBM Plex Sans and IBM Plex Sans Arabic from Google Fonts.
 - Bootstrap and Bootstrap Icons.
+- Cropper.js for cropping profile photos, licensed under the MIT License.
 - English heading font: Libre Baskerville, licensed under the SIL Open Font License 1.1.
 
 ## Known limitations
