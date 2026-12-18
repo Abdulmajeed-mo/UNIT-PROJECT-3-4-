@@ -33,6 +33,303 @@
     }
   },
   {
+    "model": "registry.citizen",
+    "pk": 4,
+    "fields": {
+      "national_id": "1000000003",
+      "full_name": "سليمان صالح التويجري",
+      "date_of_birth": "1997-08-01",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-08-31"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 5,
+    "fields": {
+      "national_id": "1000000004",
+      "full_name": "محمد احمد الصاعدي",
+      "date_of_birth": "1994-01-11",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2029-05-06"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 6,
+    "fields": {
+      "national_id": "1000000005",
+      "full_name": "مصطفى اسامه العلي",
+      "date_of_birth": "1998-06-16",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2029-03-06"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 7,
+    "fields": {
+      "national_id": "1000000006",
+      "full_name": "عبدالله محمد الحربي",
+      "date_of_birth": "2000-01-13",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2031-02-15"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 8,
+    "fields": {
+      "national_id": "1000000007",
+      "full_name": "هايل فائز البلوي",
+      "date_of_birth": "1999-03-04",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-01-14"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 9,
+    "fields": {
+      "national_id": "1000000008",
+      "full_name": "سلطان فلاح الشهراني",
+      "date_of_birth": "2003-01-01",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2026-09-30"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 10,
+    "fields": {
+      "national_id": "1000000009",
+      "full_name": "فارس سعود العتيبي",
+      "date_of_birth": "2003-03-06",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-09-21"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 11,
+    "fields": {
+      "national_id": "1000000010",
+      "full_name": "بدر منصور الحويطي",
+      "date_of_birth": "2003-12-02",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-09-14"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 12,
+    "fields": {
+      "national_id": "1000000011",
+      "full_name": "ممدوح سعود المطيري",
+      "date_of_birth": "2000-02-24",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2027-01-08"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 13,
+    "fields": {
+      "national_id": "1000000012",
+      "full_name": "فيصل فواز الشهري",
+      "date_of_birth": "2001-05-09",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-11-02"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 14,
+    "fields": {
+      "national_id": "1000000013",
+      "full_name": "محمد الحميدي النصافي",
+      "date_of_birth": "2003-01-23",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-10-15"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 15,
+    "fields": {
+      "national_id": "1000000014",
+      "full_name": "محمد علي العازمي",
+      "date_of_birth": "2004-05-04",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-07-16"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 16,
+    "fields": {
+      "national_id": "1000000015",
+      "full_name": "محمد معجب المطيري",
+      "date_of_birth": "2002-05-20",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2029-02-02"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 17,
+    "fields": {
+      "national_id": "1000000016",
+      "full_name": "عبدالله صالح الجدعي",
+      "date_of_birth": "2000-02-17",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2031-04-04"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 18,
+    "fields": {
+      "national_id": "1000000017",
+      "full_name": "عبدالمجيد محمد الحسني",
+      "date_of_birth": "1997-07-07",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-01-11"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 19,
+    "fields": {
+      "national_id": "1000000018",
+      "full_name": "سامي فهد الحربي",
+      "date_of_birth": "2001-07-01",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-05-05"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 20,
+    "fields": {
+      "national_id": "1000000019",
+      "full_name": "غالي عبيدالله المزمومي",
+      "date_of_birth": "1994-02-27",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-02-09"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 21,
+    "fields": {
+      "national_id": "1000000020",
+      "full_name": "معاذ محمد سفياني",
+      "date_of_birth": "1999-05-04",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-11-11"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 22,
+    "fields": {
+      "national_id": "1000000021",
+      "full_name": "صالح عبدالوهاب الشقحاء",
+      "date_of_birth": "2003-01-11",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2031-06-20"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 23,
+    "fields": {
+      "national_id": "1000000022",
+      "full_name": "عبدالرحمن حبيب السحيمي",
+      "date_of_birth": "2001-08-11",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2026-09-30"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 24,
+    "fields": {
+      "national_id": "1000000023",
+      "full_name": "معتز عبدالكريم المطيري",
+      "date_of_birth": "2003-09-26",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2030-07-14"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 25,
+    "fields": {
+      "national_id": "1000000024",
+      "full_name": "ناصر عبدالله المزيني",
+      "date_of_birth": "2003-06-21",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2031-09-16"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 26,
+    "fields": {
+      "national_id": "1000000025",
+      "full_name": "فهد سلطان العتيبي",
+      "date_of_birth": "1996-02-06",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2027-01-12"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 27,
+    "fields": {
+      "national_id": "1000000026",
+      "full_name": "عبدالرحمن عبدالعزيز القحطاني",
+      "date_of_birth": "1999-10-29",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2029-10-29"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 28,
+    "fields": {
+      "national_id": "1000000027",
+      "full_name": "وسام ضيف الله العُمري",
+      "date_of_birth": "2004-09-11",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-01-11"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 29,
+    "fields": {
+      "national_id": "1000000028",
+      "full_name": "مراد موسى الشهري",
+      "date_of_birth": "1997-12-11",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2028-11-17"
+    }
+  },
+  {
+    "model": "registry.citizen",
+    "pk": 30,
+    "fields": {
+      "national_id": "1000000029",
+      "full_name": "عبدالعزيز عايد الشمري",
+      "date_of_birth": "2000-03-26",
+      "nationality": "سعودي",
+      "identity_expiry_date": "2031-10-04"
+    }
+  },
+  {
     "model": "registry.vehicle",
     "pk": 1,
     "fields": {
@@ -81,6 +378,438 @@
     }
   },
   {
+    "model": "registry.vehicle",
+    "pk": 4,
+    "fields": {
+      "sequence_number": "100000004",
+      "plate_number": "9233",
+      "plate_letters": "ىده",
+      "make": "Toyota",
+      "model": "Camry",
+      "model_year": 2019,
+      "color": "بيج",
+      "owner": 4,
+      "registration_expiry_date": "2029-11-30",
+      "inspection_expiry_date": "2027-12-12"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 5,
+    "fields": {
+      "sequence_number": "100000005",
+      "plate_number": "2322",
+      "plate_letters": "دقن",
+      "make": "Toyota",
+      "model": "Land Cruiser",
+      "model_year": 2017,
+      "color": "ذهبي",
+      "owner": 5,
+      "registration_expiry_date": "2027-03-24",
+      "inspection_expiry_date": "2027-10-24"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 6,
+    "fields": {
+      "sequence_number": "100000006",
+      "plate_number": "5120",
+      "plate_letters": "لىم",
+      "make": "Toyota",
+      "model": "Hilux",
+      "model_year": 2022,
+      "color": "أسود",
+      "owner": 6,
+      "registration_expiry_date": "2026-10-01",
+      "inspection_expiry_date": "2027-08-08"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 7,
+    "fields": {
+      "sequence_number": "100000007",
+      "plate_number": "5786",
+      "plate_letters": "قهح",
+      "make": "Toyota",
+      "model": "Yaris",
+      "model_year": 2026,
+      "color": "أحمر",
+      "owner": 7,
+      "registration_expiry_date": "2027-04-20",
+      "inspection_expiry_date": "2027-08-22"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 8,
+    "fields": {
+      "sequence_number": "100000008",
+      "plate_number": "7917",
+      "plate_letters": "حمه",
+      "make": "Hyundai",
+      "model": "Elantra",
+      "model_year": 2025,
+      "color": "ذهبي",
+      "owner": 8,
+      "registration_expiry_date": "2027-10-25",
+      "inspection_expiry_date": "2027-09-20"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 9,
+    "fields": {
+      "sequence_number": "100000009",
+      "plate_number": "9045",
+      "plate_letters": "معن",
+      "make": "Hyundai",
+      "model": "Sonata",
+      "model_year": 2022,
+      "color": "ذهبي",
+      "owner": 9,
+      "registration_expiry_date": "2027-04-21",
+      "inspection_expiry_date": "2027-12-06"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 10,
+    "fields": {
+      "sequence_number": "100000010",
+      "plate_number": "1800",
+      "plate_letters": "ىدل",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "model_year": 2025,
+      "color": "بيج",
+      "owner": 10,
+      "registration_expiry_date": "2029-10-18",
+      "inspection_expiry_date": "2027-01-10"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 11,
+    "fields": {
+      "sequence_number": "100000011",
+      "plate_number": "4750",
+      "plate_letters": "دهك",
+      "make": "Nissan",
+      "model": "Patrol",
+      "model_year": 2023,
+      "color": "أحمر",
+      "owner": 11,
+      "registration_expiry_date": "2029-06-01",
+      "inspection_expiry_date": "2027-07-22"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 12,
+    "fields": {
+      "sequence_number": "100000012",
+      "plate_number": "9223",
+      "plate_letters": "ومص",
+      "make": "Nissan",
+      "model": "Altima",
+      "model_year": 2019,
+      "color": "أحمر",
+      "owner": 12,
+      "registration_expiry_date": "2028-09-01",
+      "inspection_expiry_date": "2027-02-19"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 13,
+    "fields": {
+      "sequence_number": "100000013",
+      "plate_number": "8507",
+      "plate_letters": "ىوس",
+      "make": "Kia",
+      "model": "K5",
+      "model_year": 2019,
+      "color": "أحمر",
+      "owner": 13,
+      "registration_expiry_date": "2029-11-19",
+      "inspection_expiry_date": "2027-10-11"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 14,
+    "fields": {
+      "sequence_number": "100000014",
+      "plate_number": "8114",
+      "plate_letters": "بقس",
+      "make": "Kia",
+      "model": "Sportage",
+      "model_year": 2023,
+      "color": "أسود",
+      "owner": 14,
+      "registration_expiry_date": "2029-08-14",
+      "inspection_expiry_date": "2027-11-05"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 15,
+    "fields": {
+      "sequence_number": "100000015",
+      "plate_number": "3999",
+      "plate_letters": "نوب",
+      "make": "Lexus",
+      "model": "ES",
+      "model_year": 2026,
+      "color": "أحمر",
+      "owner": 15,
+      "registration_expiry_date": "2029-12-15",
+      "inspection_expiry_date": "2027-08-23"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 16,
+    "fields": {
+      "sequence_number": "100000016",
+      "plate_number": "7738",
+      "plate_letters": "رهو",
+      "make": "Lexus",
+      "model": "LX",
+      "model_year": 2016,
+      "color": "أسود",
+      "owner": 16,
+      "registration_expiry_date": "2027-03-01",
+      "inspection_expiry_date": "2027-01-10"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 17,
+    "fields": {
+      "sequence_number": "100000017",
+      "plate_number": "2360",
+      "plate_letters": "صطب",
+      "make": "GMC",
+      "model": "Yukon",
+      "model_year": 2025,
+      "color": "أبيض",
+      "owner": 17,
+      "registration_expiry_date": "2028-08-31",
+      "inspection_expiry_date": "2027-08-16"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 18,
+    "fields": {
+      "sequence_number": "100000018",
+      "plate_number": "9060",
+      "plate_letters": "رطو",
+      "make": "Chevrolet",
+      "model": "Tahoe",
+      "model_year": 2025,
+      "color": "رمادي",
+      "owner": 18,
+      "registration_expiry_date": "2029-12-28",
+      "inspection_expiry_date": "2027-07-13"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 19,
+    "fields": {
+      "sequence_number": "100000019",
+      "plate_number": "3623",
+      "plate_letters": "رقع",
+      "make": "Ford",
+      "model": "Taurus",
+      "model_year": 2022,
+      "color": "بيج",
+      "owner": 19,
+      "registration_expiry_date": "2027-12-30",
+      "inspection_expiry_date": "2027-11-08"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 20,
+    "fields": {
+      "sequence_number": "100000020",
+      "plate_number": "2738",
+      "plate_letters": "محا",
+      "make": "Ford",
+      "model": "Explorer",
+      "model_year": 2021,
+      "color": "أزرق",
+      "owner": 20,
+      "registration_expiry_date": "2026-10-01",
+      "inspection_expiry_date": "2027-02-28"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 21,
+    "fields": {
+      "sequence_number": "100000021",
+      "plate_number": "6370",
+      "plate_letters": "قهس",
+      "make": "Mazda",
+      "model": "6",
+      "model_year": 2017,
+      "color": "ذهبي",
+      "owner": 21,
+      "registration_expiry_date": "2029-10-11",
+      "inspection_expiry_date": "2027-12-04"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 22,
+    "fields": {
+      "sequence_number": "100000022",
+      "plate_number": "3797",
+      "plate_letters": "رصو",
+      "make": "Honda",
+      "model": "Accord",
+      "model_year": 2025,
+      "color": "أزرق",
+      "owner": 22,
+      "registration_expiry_date": "2029-09-25",
+      "inspection_expiry_date": "2027-12-18"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 23,
+    "fields": {
+      "sequence_number": "100000023",
+      "plate_number": "2138",
+      "plate_letters": "مبد",
+      "make": "Haval",
+      "model": "H6",
+      "model_year": 2026,
+      "color": "رمادي",
+      "owner": 23,
+      "registration_expiry_date": "2027-06-01",
+      "inspection_expiry_date": "2027-11-20"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 24,
+    "fields": {
+      "sequence_number": "100000024",
+      "plate_number": "4088",
+      "plate_letters": "واح",
+      "make": "Geely",
+      "model": "Coolray",
+      "model_year": 2026,
+      "color": "فضي",
+      "owner": 24,
+      "registration_expiry_date": "2027-12-08",
+      "inspection_expiry_date": "2027-05-08"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 25,
+    "fields": {
+      "sequence_number": "100000025",
+      "plate_number": "4047",
+      "plate_letters": "معص",
+      "make": "MG",
+      "model": "ZS",
+      "model_year": 2024,
+      "color": "بيج",
+      "owner": 25,
+      "registration_expiry_date": "2027-08-09",
+      "inspection_expiry_date": "2027-08-30"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 26,
+    "fields": {
+      "sequence_number": "100000026",
+      "plate_number": "6637",
+      "plate_letters": "سعط",
+      "make": "Changan",
+      "model": "CS75",
+      "model_year": 2023,
+      "color": "بيج",
+      "owner": 26,
+      "registration_expiry_date": "2028-10-10",
+      "inspection_expiry_date": "2027-10-12"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 27,
+    "fields": {
+      "sequence_number": "100000027",
+      "plate_number": "8897",
+      "plate_letters": "هدع",
+      "make": "Toyota",
+      "model": "Corolla",
+      "model_year": 2024,
+      "color": "أحمر",
+      "owner": 27,
+      "registration_expiry_date": "2027-09-10",
+      "inspection_expiry_date": "2027-06-04"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 28,
+    "fields": {
+      "sequence_number": "100000028",
+      "plate_number": "2525",
+      "plate_letters": "هكص",
+      "make": "Hyundai",
+      "model": "Accent",
+      "model_year": 2024,
+      "color": "رمادي",
+      "owner": 28,
+      "registration_expiry_date": "2027-04-25",
+      "inspection_expiry_date": "2027-01-10"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 29,
+    "fields": {
+      "sequence_number": "100000029",
+      "plate_number": "9820",
+      "plate_letters": "صدق",
+      "make": "Nissan",
+      "model": "Sunny",
+      "model_year": 2020,
+      "color": "فضي",
+      "owner": 29,
+      "registration_expiry_date": "2028-10-24",
+      "inspection_expiry_date": "2027-11-30"
+    }
+  },
+  {
+    "model": "registry.vehicle",
+    "pk": 30,
+    "fields": {
+      "sequence_number": "100000030",
+      "plate_number": "3172",
+      "plate_letters": "دعب",
+      "make": "Jetour",
+      "model": "X70",
+      "model_year": 2022,
+      "color": "رمادي",
+      "owner": 30,
+      "registration_expiry_date": "2027-10-04",
+      "inspection_expiry_date": "2027-03-17"
+    }
+  },
+  {
     "model": "registry.document",
     "pk": 1,
     "fields": {
@@ -114,6 +843,330 @@
       "issuing_authority": "الإدارة العامة للمرور",
       "issue_date": "2022-01-01",
       "expiry_date": "2026-12-30"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 4,
+    "fields": {
+      "document_number": "DOC-0004",
+      "document_type": "driving_license",
+      "holder": 4,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2023-12-12",
+      "expiry_date": "2033-12-12"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 5,
+    "fields": {
+      "document_number": "DOC-0005",
+      "document_type": "driving_license",
+      "holder": 5,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-07-11",
+      "expiry_date": "2032-07-11"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 6,
+    "fields": {
+      "document_number": "DOC-0006",
+      "document_type": "driving_license",
+      "holder": 6,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2020-01-03",
+      "expiry_date": "2030-01-03"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 7,
+    "fields": {
+      "document_number": "DOC-0007",
+      "document_type": "driving_license",
+      "holder": 7,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2016-11-15",
+      "expiry_date": "2026-11-15"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 8,
+    "fields": {
+      "document_number": "DOC-0008",
+      "document_type": "driving_license",
+      "holder": 8,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2024-09-05",
+      "expiry_date": "2034-09-05"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 9,
+    "fields": {
+      "document_number": "DOC-0009",
+      "document_type": "driving_license",
+      "holder": 9,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2021-07-08",
+      "expiry_date": "2031-07-08"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 10,
+    "fields": {
+      "document_number": "DOC-0010",
+      "document_type": "driving_license",
+      "holder": 10,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2020-08-06",
+      "expiry_date": "2030-08-06"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 11,
+    "fields": {
+      "document_number": "DOC-0011",
+      "document_type": "driving_license",
+      "holder": 11,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2017-01-14",
+      "expiry_date": "2027-01-14"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 12,
+    "fields": {
+      "document_number": "DOC-0012",
+      "document_type": "driving_license",
+      "holder": 12,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2019-05-16",
+      "expiry_date": "2029-05-16"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 13,
+    "fields": {
+      "document_number": "DOC-0013",
+      "document_type": "driving_license",
+      "holder": 13,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2024-09-25",
+      "expiry_date": "2034-09-25"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 14,
+    "fields": {
+      "document_number": "DOC-0014",
+      "document_type": "driving_license",
+      "holder": 14,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2021-11-26",
+      "expiry_date": "2031-11-26"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 15,
+    "fields": {
+      "document_number": "DOC-0015",
+      "document_type": "driving_license",
+      "holder": 15,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2020-01-31",
+      "expiry_date": "2030-01-31"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 16,
+    "fields": {
+      "document_number": "DOC-0016",
+      "document_type": "driving_license",
+      "holder": 16,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2024-01-23",
+      "expiry_date": "2034-01-23"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 17,
+    "fields": {
+      "document_number": "DOC-0017",
+      "document_type": "driving_license",
+      "holder": 17,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2020-09-25",
+      "expiry_date": "2030-09-25"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 18,
+    "fields": {
+      "document_number": "DOC-0018",
+      "document_type": "driving_license",
+      "holder": 18,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2019-12-12",
+      "expiry_date": "2029-12-12"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 19,
+    "fields": {
+      "document_number": "DOC-0019",
+      "document_type": "driving_license",
+      "holder": 19,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2021-03-16",
+      "expiry_date": "2031-03-16"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 20,
+    "fields": {
+      "document_number": "DOC-0020",
+      "document_type": "driving_license",
+      "holder": 20,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2019-04-15",
+      "expiry_date": "2029-04-15"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 21,
+    "fields": {
+      "document_number": "DOC-0021",
+      "document_type": "driving_license",
+      "holder": 21,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2017-01-14",
+      "expiry_date": "2027-01-14"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 22,
+    "fields": {
+      "document_number": "DOC-0022",
+      "document_type": "driving_license",
+      "holder": 22,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2021-08-13",
+      "expiry_date": "2031-08-13"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 23,
+    "fields": {
+      "document_number": "DOC-0023",
+      "document_type": "driving_license",
+      "holder": 23,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2019-07-17",
+      "expiry_date": "2029-07-17"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 24,
+    "fields": {
+      "document_number": "DOC-0024",
+      "document_type": "driving_license",
+      "holder": 24,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2016-11-15",
+      "expiry_date": "2026-11-15"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 25,
+    "fields": {
+      "document_number": "DOC-0025",
+      "document_type": "driving_license",
+      "holder": 25,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-06-02",
+      "expiry_date": "2032-06-02"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 26,
+    "fields": {
+      "document_number": "DOC-0026",
+      "document_type": "driving_license",
+      "holder": 26,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2020-12-25",
+      "expiry_date": "2030-12-25"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 27,
+    "fields": {
+      "document_number": "DOC-0027",
+      "document_type": "driving_license",
+      "holder": 27,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2021-08-05",
+      "expiry_date": "2031-08-05"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 28,
+    "fields": {
+      "document_number": "DOC-0028",
+      "document_type": "driving_license",
+      "holder": 28,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-12-12",
+      "expiry_date": "2032-12-12"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 29,
+    "fields": {
+      "document_number": "DOC-0029",
+      "document_type": "driving_license",
+      "holder": 29,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-01-03",
+      "expiry_date": "2032-01-03"
+    }
+  },
+  {
+    "model": "registry.document",
+    "pk": 30,
+    "fields": {
+      "document_number": "DOC-0030",
+      "document_type": "driving_license",
+      "holder": 30,
+      "issuing_authority": "الإدارة العامة للمرور",
+      "issue_date": "2022-12-30",
+      "expiry_date": "2032-12-30"
     }
   }
 ]

@@ -11,7 +11,7 @@ The project is made of two independent Django projects that talk over HTTP only:
 | `bayyinah/` | 8000 | The platform: accounts, organizations, verifications, dashboard |
 | `yaqeen/` | 8001 | A read-only mock registry that answers verification requests in JSON |
 
-> This is a training project. All personal and government data in YAQEEN is synthetic.
+> This is a training project. The names in YAQEEN are our classmates' names; every ID number, date, vehicle and document is made up.
 
 ## Team
 
@@ -209,11 +209,11 @@ cd ../yaqeen
 python manage.py test
 ```
 
-Results from 17 Dec 2026, all passing:
+Results from 18 Dec 2026, all passing:
 
 | Project | App | Tests | What they cover |
 |---|---|---|---|
-| BAYYINAH | `accounts` | 15 | Sign up with region and city, sign in and out, profile and account menu, profile photos (upload, size and type checks, cropped photo, replace, remove), show password button, change password |
+| BAYYINAH | `accounts` | 22 | Sign up with region and city, sign in with an email code (code stored hashed, wrong and expired codes, attempt limit, resend wait, failed email, cancel), sign out, profile and account menu, profile photos (upload, size and type checks, cropped photo, replace, remove), show password button, change password |
 | BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
 | BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
 | BAYYINAH | `main` | 8 | Home page, team page, language and theme switch, unsafe redirects, 404 page |
@@ -232,7 +232,7 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 
 ## Known limitations
 
-- YAQEEN holds a small set of synthetic records and is read-only.
+- YAQEEN holds 30 made-up records (each person with one vehicle and one driving license) and is read-only.
 - Document verification checks the registry record only. It doesn't read or check document images.
 - There is no password reset by email. A user who forgets their password needs the platform admin to set a new one.
 - The project runs on SQLite and the Django development server only. Profile photos are served by Django only while `DEBUG` is on.
