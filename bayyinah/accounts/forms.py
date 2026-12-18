@@ -3,6 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.validators import UnicodeUsernameValidator
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import UploadedFile
 from organizations.models import Organization
@@ -72,11 +73,31 @@ class OrganizationSignUpForm(BootstrapFormMixin, forms.Form):
         return cleaned_data
 
 
+SIGN_IN_ATTEMPTS = 5
+SIGN_IN_LOCK_SECONDS = 15 * 60
+
+
 class SignInForm(BootstrapFormMixin, AuthenticationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.add_bootstrap_classes()
+
+    def clean(self):
+        key = "sign_in_failures:" + self.data.get("username", "").strip().lower()
+        failures = cache.get(key, 0)
+
+        if failures >= SIGN_IN_ATTEMPTS:
+            raise ValidationError(text("sign_in_locked"), code="locked")
+
+        try:
+            cleaned_data = super().clean()
+        except ValidationError:
+            cache.set(key, failures + 1, SIGN_IN_LOCK_SECONDS)
+            raise
+
+        cache.delete(key)
+        return cleaned_data
 
 
 class ProfileForm(BootstrapFormMixin, forms.ModelForm):

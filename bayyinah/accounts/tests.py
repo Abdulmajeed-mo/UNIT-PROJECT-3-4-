@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from PIL import Image
 from django.contrib.auth.models import Group, User
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
@@ -278,3 +279,34 @@ class LoginOTPTests(TestCase):
         response = self.verify(code)
         self.assertRedirects(response, reverse("accounts:sign_in_view"))
         self.assertNotIn("_auth_user_id", self.client.session)
+
+
+@patch("accounts.otp_service.send_otp_email", return_value=True)
+class SignInLimitTests(TestCase):
+
+    def setUp(self):
+        cache.clear()
+        User.objects.create_user("noura", email="noura@noor.test", password=PASSWORD)
+
+    def sign_in(self, password):
+        return self.client.post(reverse("accounts:sign_in_view"), {"username": "noura", "password": password})
+
+    def test_five_wrong_passwords_lock_sign_in(self, send_email):
+        for _ in range(5):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertContains(response, TEXTS["en"]["sign_in_locked"])
+        send_email.assert_not_called()
+
+    def test_correct_password_clears_failures(self, send_email):
+        for _ in range(4):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        self.client.post(reverse("accounts:cancel_otp_view"))
+        LoginOTP.objects.update(last_sent_at=timezone.now() - timedelta(seconds=61))
+        for _ in range(4):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        self.assertEqual(send_email.call_count, 2)

@@ -213,7 +213,7 @@ Results from 18 Dec 2026, all passing:
 
 | Project | App | Tests | What they cover |
 |---|---|---|---|
-| BAYYINAH | `accounts` | 22 | Sign up with region and city, sign in with an email code (code stored hashed, wrong and expired codes, attempt limit, resend wait, failed email, cancel), sign out, profile and account menu, profile photos (upload, size and type checks, cropped photo, replace, remove), show password button, change password |
+| BAYYINAH | `accounts` | 24 | Sign up with region and city, sign in with an email code (code stored hashed, wrong and expired codes, attempt limit, resend wait, failed email, cancel), sign-in lock after 5 wrong passwords, sign out, profile and account menu, profile photos (upload, size and type checks, cropped photo, replace, remove), show password button, change password |
 | BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
 | BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
 | BAYYINAH | `main` | 8 | Home page, team page, language and theme switch, unsafe redirects, 404 page |
