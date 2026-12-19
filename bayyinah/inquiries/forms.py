@@ -8,6 +8,17 @@ from .models import Inquiry
 
 
 class InquiryForm(BootstrapFormMixin, forms.ModelForm):
+    document_type = forms.ChoiceField(
+        required=False,
+        label=text_lazy("document_type"),
+        choices=[
+            ("", text_lazy("select_document_type")),
+            ("driving_license", text_lazy("document_option_driving_license")),
+            ("vehicle_registration", text_lazy("document_option_vehicle_registration")),
+            ("insurance_policy", text_lazy("document_option_insurance_policy")),
+            ("inspection_certificate", text_lazy("document_option_inspection_certificate")),
+        ]
+    )
 
     class Meta:
         model = Inquiry

@@ -4,6 +4,11 @@ from django.utils.translation import get_language
 
 TEXTS = {
     "en": {
+        "select_document_type": "Select document type",
+        "document_option_driving_license": "Driving License",
+        "document_option_vehicle_registration": "Vehicle Registration",
+        "document_option_insurance_policy": "Insurance Policy",
+        "document_option_inspection_certificate": "Vehicle Inspection Certificate",
         "otp_sent": "Verification code sent",
         "otp_sent_description": "Check your email to complete signing in.",
         "otp_ok": "Continue",
@@ -378,6 +383,11 @@ TEXTS = {
         "mohammed_name": "Mohammed Alnsafi",
     },
     "ar": {
+        "select_document_type": "اختر نوع الوثيقة",
+        "document_option_driving_license": "رخصة القيادة",
+        "document_option_vehicle_registration": "رخصة سير المركبة",
+        "document_option_insurance_policy": "وثيقة التأمين",
+        "document_option_inspection_certificate": "شهادة الفحص الدوري",
         "otp_sent": "تم إرسال رمز التحقق",
         "otp_sent_description": "تحقق من بريدك الإلكتروني لإكمال تسجيل الدخول.",
         "otp_ok": "حسنًا",

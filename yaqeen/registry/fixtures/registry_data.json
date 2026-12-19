@@ -1168,5 +1168,41 @@
       "issue_date": "2022-12-30",
       "expiry_date": "2032-12-30"
     }
-  }
+  } ,
+  {
+    "model": "registry.document",
+    "pk": 31,
+    "fields": {
+        "document_number": "REG-0018",
+        "document_type": "vehicle_registration",
+        "holder": 18,
+        "issuing_authority": "الإدارة العامة للمرور",
+        "issue_date": "2026-12-01",
+        "expiry_date": "2029-12-01"
+    }
+},
+{
+    "model": "registry.document",
+    "pk": 32,
+    "fields": {
+        "document_number": "INS-0018",
+        "document_type": "insurance_policy",
+        "holder": 18,
+        "issuing_authority": "شركة تأمين تجريبية",
+        "issue_date": "2026-12-01",
+        "expiry_date": "2027-12-01"
+    }
+},
+{
+    "model": "registry.document",
+    "pk": 33,
+    "fields": {
+        "document_number": "INSP-0018",
+        "document_type": "inspection_certificate",
+        "holder": 18,
+        "issuing_authority": "مركز فحص دوري تجريبي",
+        "issue_date": "2026-12-01",
+        "expiry_date": "2027-12-01"
+    }
+}
 ]

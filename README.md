@@ -62,6 +62,8 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Read-only access to citizen, vehicle and document records through the YAQEEN portal.
 - Animated toast notifications with automatic dismissal.
 - Animated footer and icon-based language and theme controls.
+- Bilingual document type dropdown with four supported document categories.
+- Independent session and CSRF cookies for BAYYINAH and YAQEEN.
 
 ## Screenshots
 
@@ -270,3 +272,4 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 - The project runs on SQLite and the Django development server only. Profile photos are served by Django only while `DEBUG` is on.
 - Real email verification requires a configured Resend account and authorized sender.
 - Console-based OTP delivery is available only for local development when DEBUG is enabled and no Resend API key is configured.
+- YAQEEN contains synthetic data for 30 citizens, 30 vehicles and 33 documents, with 93 registry records in total.

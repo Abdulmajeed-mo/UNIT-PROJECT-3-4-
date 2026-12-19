@@ -122,3 +122,6 @@ MAILERS = {
 LOGIN_URL = 'portal:login_view'
 LOGIN_REDIRECT_URL = 'portal:dashboard_view'
 LOGOUT_REDIRECT_URL = 'portal:login_view'
+
+SESSION_COOKIE_NAME = 'yaqeen_sessionid'
+CSRF_COOKIE_NAME = 'yaqeen_csrftoken'
