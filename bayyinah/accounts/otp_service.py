@@ -62,8 +62,6 @@ def send_otp_email(email, code):
             timeout=10
         )
 
-        print("Resend status:", response.status_code)
-
         return response.status_code == 200
 
     except requests.RequestException:

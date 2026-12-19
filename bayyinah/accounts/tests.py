@@ -1,17 +1,22 @@
 import os
 import shutil
 import tempfile
+from datetime import timedelta
 from io import BytesIO, StringIO
+from unittest.mock import patch
 
 from PIL import Image
 from django.contrib.auth.models import Group, User
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
+from main.translate import TEXTS
 from organizations.models import Membership, Organization
-from .models import Profile
+from .models import LoginOTP, Profile
 
 MEDIA_ROOT = tempfile.mkdtemp()
 PASSWORD = "Strong-pass-2026"
@@ -82,8 +87,12 @@ class AccountTests(TestCase):
         self.assertIn("organization_city", response.context["form"].errors)
         self.assertFalse(Organization.objects.filter(name="No City Motors").exists())
 
-    def test_sign_in_and_sign_out(self):
+    @patch("accounts.otp_service.send_otp_email", return_value=True)
+    def test_sign_in_and_sign_out(self, send_email):
         response = self.client.post(reverse("accounts:sign_in_view"), {"username": "sara", "password": PASSWORD})
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        code = send_email.call_args.args[1]
+        response = self.client.post(reverse("accounts:verify_otp_view"), {"code": code})
         self.assertRedirects(response, reverse("dashboard:dashboard_view"))
         response = self.client.post(reverse("accounts:log_out_view"))
         self.assertRedirects(response, reverse("main:home_view"))
@@ -188,3 +197,116 @@ class AccountTests(TestCase):
         self.assertRedirects(response, reverse("accounts:profile_view"))
         self.employee.refresh_from_db()
         self.assertTrue(self.employee.check_password("Another-pass-2026"))
+
+
+@patch("accounts.otp_service.send_otp_email", return_value=True)
+class LoginOTPTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user("noura", email="noura@noor.test", password=PASSWORD)
+
+    def sign_in(self):
+        return self.client.post(reverse("accounts:sign_in_view"), {"username": "noura", "password": PASSWORD})
+
+    def verify(self, code):
+        return self.client.post(reverse("accounts:verify_otp_view"), {"code": code})
+
+    def test_password_alone_does_not_sign_in(self, send_email):
+        self.sign_in()
+        self.assertEqual(send_email.call_args.args[0], "noura@noor.test")
+        response = self.client.get(reverse("accounts:sign_in_view"))
+        self.assertContains(response, 'id="otpSentModal"')
+        self.assertContains(response, "n***@noor.test")
+        response = self.client.get(reverse("dashboard:dashboard_view"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("accounts:sign_in_view"), response.url)
+
+    def test_code_is_saved_hashed_for_five_minutes(self, send_email):
+        self.sign_in()
+        code = send_email.call_args.args[1]
+        otp = LoginOTP.objects.get(user=self.user)
+        self.assertRegex(code, r"^[0-9]{6}$")
+        self.assertNotIn(code, otp.code_hash)
+        self.assertAlmostEqual((otp.expires_at - timezone.now()).total_seconds(), 300, delta=5)
+
+    def test_wrong_code_until_attempt_limit(self, send_email):
+        self.sign_in()
+        code = send_email.call_args.args[1]
+        wrong = "000000" if code != "000000" else "111111"
+        response = self.verify(wrong)
+        self.assertContains(response, TEXTS["en"]["otp_invalid_code"])
+        for _ in range(4):
+            self.verify(wrong)
+        response = self.verify(code)
+        self.assertContains(response, TEXTS["en"]["otp_attempt_limit"])
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_expired_code_is_refused(self, send_email):
+        self.sign_in()
+        code = send_email.call_args.args[1]
+        LoginOTP.objects.filter(user=self.user).update(expires_at=timezone.now() - timedelta(seconds=1))
+        response = self.verify(code)
+        self.assertContains(response, TEXTS["en"]["otp_expired"])
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_resend_waits_a_minute_and_replaces_the_code(self, send_email):
+        self.sign_in()
+        first_code = send_email.call_args.args[1]
+        response = self.client.post(reverse("accounts:resend_otp_view"), follow=True)
+        self.assertContains(response, TEXTS["en"]["otp_wait_before_resend"])
+        LoginOTP.objects.filter(user=self.user).update(last_sent_at=timezone.now() - timedelta(seconds=61))
+        self.client.post(reverse("accounts:resend_otp_view"))
+        self.assertEqual(send_email.call_count, 2)
+        second_code = send_email.call_args.args[1]
+        if second_code != first_code:
+            response = self.verify(first_code)
+            self.assertContains(response, TEXTS["en"]["otp_invalid_code"])
+        response = self.verify(second_code)
+        self.assertRedirects(response, reverse("dashboard:dashboard_view"), fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+    def test_failed_email_keeps_user_signed_out(self, send_email):
+        send_email.return_value = False
+        response = self.sign_in()
+        self.assertContains(response, TEXTS["en"]["otp_send_failed"])
+        self.assertNotIn("pending_login", self.client.session)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_cancel_ends_the_verification(self, send_email):
+        self.sign_in()
+        code = send_email.call_args.args[1]
+        self.client.post(reverse("accounts:cancel_otp_view"))
+        response = self.verify(code)
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+
+@patch("accounts.otp_service.send_otp_email", return_value=True)
+class SignInLimitTests(TestCase):
+
+    def setUp(self):
+        cache.clear()
+        User.objects.create_user("noura", email="noura@noor.test", password=PASSWORD)
+
+    def sign_in(self, password):
+        return self.client.post(reverse("accounts:sign_in_view"), {"username": "noura", "password": password})
+
+    def test_five_wrong_passwords_lock_sign_in(self, send_email):
+        for _ in range(5):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertContains(response, TEXTS["en"]["sign_in_locked"])
+        send_email.assert_not_called()
+
+    def test_correct_password_clears_failures(self, send_email):
+        for _ in range(4):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        self.client.post(reverse("accounts:cancel_otp_view"))
+        LoginOTP.objects.update(last_sent_at=timezone.now() - timedelta(seconds=61))
+        for _ in range(4):
+            self.sign_in("wrong-password")
+        response = self.sign_in(PASSWORD)
+        self.assertRedirects(response, reverse("accounts:sign_in_view"))
+        self.assertEqual(send_email.call_count, 2)
