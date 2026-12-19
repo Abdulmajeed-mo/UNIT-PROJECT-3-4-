@@ -17,7 +17,7 @@ The project is made of two independent Django projects that talk over HTTP only:
 
 | Name | Role | Contribution |
 |---|---|---|
-| Abdulmajeed Mohammed | Project leader | YAQEEN mock API, API security and input validation, integration service with BAYYINAH, inquiry and verification workflow, verification result evaluation, error handling, automated testing, typography and visual identity improvements. |
+| Abdulmajeed Mohammed | Project leader | YAQEEN mock API, API security and input validation, integration service, inquiry and verification workflow, verification result evaluation, error handling, email OTP authentication using Resend, YAQEEN administration portal, API request logging, automated testing, typography and visual identity improvements, navigation, animated footer and toast notifications. |
 | Mohammed Alnsafi | Developer | Accounts (organization sign up, sign in, profile and profile photos), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, platform admin dashboard and change approval, Arabic translation, welcome page, shared layout, design system and light/dark theme, demo data command, tests |
 
 ## The problem
@@ -52,6 +52,16 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 - Reliable handling of API errors, invalid responses and service interruptions.
 - Arabic and English heading typography with a unified visual identity.
 - Animated team page introducing the project developers.
+- Two-step login with a six-digit email verification code using Resend.
+- OTP expiration after five minutes, hashed code storage, limited verification attempts and resend protection.
+- Local OTP demonstration mode when no Resend API key is configured and DEBUG is enabled.
+- Sign-in protection against repeated incorrect passwords.
+- Independent YAQEEN administration portal restricted to superusers.
+- YAQEEN dashboard with registry statistics, API request counts and average response duration.
+- API request logs with search, status filters and pagination.
+- Read-only access to citizen, vehicle and document records through the YAQEEN portal.
+- Animated toast notifications with automatic dismissal.
+- Animated footer and icon-based language and theme controls.
 
 ## Screenshots
 
@@ -76,8 +86,7 @@ BAYYINAH lets an employee enter the customer's data, checks it against the refer
 
 ## Tech stack
 
-Python, Django 6.1, Bootstrap 5.3, Bootstrap Icons, SQLite, Pillow, requests, python-dotenv.
-
+Python, Django 6.1, HTML5, CSS3, JavaScript, Bootstrap 5.3, Bootstrap Icons, SQLite, Pillow, requests, python-dotenv, Resend API and Cropper.js.
 ## Setup
 
 **1. Clone and create a virtual environment**
@@ -97,9 +106,25 @@ On macOS or Linux, activate with `source venv/bin/activate`.
 ```bash
 cp bayyinah/.env.example bayyinah/.env
 cp yaqeen/.env.example yaqeen/.env
+
 ```
 
 Set the same `YAQEEN_API_KEY` in both files, and a new `SECRET_KEY` in each one.
+
+**Email verification configuration**
+
+Add these variables to `bayyinah/.env`:
+
+```env
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=onboarding@resend.dev
+```
+
+To send real verification emails, provide a valid Resend API key and an authorized sender address.
+
+For local demonstrations, leave `RESEND_API_KEY` empty and set `DEBUG=True`. The verification code will appear in the BAYYINAH server terminal instead of being sent by email.
+
+This demonstration mode must never be used on a public or production server. Never commit real API keys or `.env` files.
 
 **3. Set up YAQEEN**
 
@@ -107,6 +132,7 @@ Set the same `YAQEEN_API_KEY` in both files, and a new `SECRET_KEY` in each one.
 cd yaqeen
 python manage.py migrate
 python manage.py loaddata registry_data
+python manage.py createsuperuser
 cd ..
 ```
 
@@ -135,6 +161,12 @@ python manage.py runserver
 ```
 
 Open http://127.0.0.1:8000/
+
+- BAYYINAH platform: http://127.0.0.1:8000/
+- YAQEEN administration portal: http://127.0.0.1:8001/
+- YAQEEN Django Admin: http://127.0.0.1:8001/admin/
+
+The two projects have independent databases and administrator accounts.
 
 **6. Load the demo data (optional)**
 
@@ -203,10 +235,8 @@ Responses: `200` with the result, `400` for missing data, `401` for a wrong API 
 ## Tests
 
 ```bash
-cd bayyinah
-python manage.py test
-cd ../yaqeen
-python manage.py test
+python bayyinah/manage.py test accounts organizations dashboard main inquiries
+python yaqeen/manage.py test registry portal
 ```
 
 Results from 18 Dec 2026, all passing:
@@ -219,6 +249,8 @@ Results from 18 Dec 2026, all passing:
 | BAYYINAH | `main` | 8 | Home page, team page, language and theme switch, unsafe redirects, 404 page |
 | BAYYINAH | `inquiries` | 18 | Verification logic, expiry validation, API errors, malformed responses and connection timeouts |
 | YAQEEN | `registry` | 15 | Health check, identity, vehicle and document lookups, API key checks, invalid input, mismatches |
+| YAQEEN | `portal` | 14 | Administrator authentication, access control, logout, dashboard statistics, API request logging, search, filtering, pagination, registry records, theme switching and unsafe redirect protection |
+| **Total** | | **105** | |
 
 Every page was also opened as a visitor, a manager, an employee and the platform admin, in both languages and both themes, with no server errors.
 
@@ -236,3 +268,5 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 - Document verification checks the registry record only. It doesn't read or check document images.
 - There is no password reset by email. A user who forgets their password needs the platform admin to set a new one.
 - The project runs on SQLite and the Django development server only. Profile photos are served by Django only while `DEBUG` is on.
+- Real email verification requires a configured Resend account and authorized sender.
+- Console-based OTP delivery is available only for local development when DEBUG is enabled and no Resend API key is configured.

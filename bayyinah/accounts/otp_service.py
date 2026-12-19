@@ -18,6 +18,10 @@ def generate_otp():
 def send_otp_email(email, code):
 
     if not settings.RESEND_API_KEY:
+        if settings.DEBUG:
+            print(f"[LOCAL DEMO] Login OTP: {code}")
+            return True
+
         return False
 
     url = 'https://api.resend.com/emails'
