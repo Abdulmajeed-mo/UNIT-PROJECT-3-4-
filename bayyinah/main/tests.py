@@ -31,8 +31,6 @@ class HomeTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Abdulmajeed Mohammed")
         self.assertContains(response, "Mohammed Alnsafi")
-        self.assertContains(response, "https://www.linkedin.com/in/abdulmajeed-mohammed1")
-        self.assertContains(response, "https://www.linkedin.com/in/mohammed-alnsafi-015b28453")
 
     def test_team_page_in_arabic(self):
         self.client.cookies["lang"] = "ar"

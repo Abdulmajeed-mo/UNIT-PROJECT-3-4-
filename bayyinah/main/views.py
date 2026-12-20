@@ -14,12 +14,10 @@ def team_view(request: HttpRequest):
         {
             "name": text("majeed_name"),
             "photo": "images/team/majeed.jpg",
-            "linkedin": "https://www.linkedin.com/in/abdulmajeed-mohammed1",
         },
         {
             "name": text("mohammed_name"),
             "photo": "images/team/mohammed.jpg",
-            "linkedin": "https://www.linkedin.com/in/mohammed-alnsafi-015b28453",
         },
     ]
     return render(request, "main/team.html", {"members": members})
