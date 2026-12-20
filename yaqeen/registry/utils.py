@@ -13,15 +13,6 @@ def is_valid_national_id(national_id):
     )
 
 
-# إخفاء جزء من اسم صاحب الهوية لحماية الخصوصية
-
-def mask_full_name(full_name):
-    return ' '.join(
-        word[0] + '*' * (len(word) - 1)
-        for word in full_name.split()
-    )
-
-
 # قراءة بيانات الطلب والتأكد من صحة بنيتها
 def parse_request_data(request):
     data = json.loads(request.body)

@@ -3,9 +3,12 @@ from unittest.mock import Mock, patch
 
 import requests
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 
+from main.translate import text
+
+from .forms import InquiryForm
 from .models import Inquiry
 from .services import yaqeen_request
 from .utils import evaluate_verification
@@ -234,3 +237,29 @@ class YaqeenServiceTests(SimpleTestCase):
 
         self.assertTrue(response['available'])
         self.assertEqual(response['status_code'], 400)
+
+
+# اختبار البحث عن المركبة بالرقم التسلسلي أو اللوحة
+class VehicleSearchFormTests(TestCase):
+
+    def setUp(self):
+        self.data = {
+            'inquiry_type': Inquiry.InquiryType.VEHICLE,
+            'national_id': '1000000006',
+            'date_of_birth': '2000-01-13',
+        }
+
+    def test_search_by_plate(self):
+        form = InquiryForm({**self.data, 'plate_number': '5786', 'plate_letters': 'قهح'})
+        self.assertTrue(form.is_valid())
+
+    def test_plate_needs_letters(self):
+        form = InquiryForm({**self.data, 'plate_number': '5786'})
+        self.assertFalse(form.is_valid())
+        self.assertEqual(form.errors['plate_letters'], [text("field_required")])
+        self.assertNotIn('sequence_number', form.errors)
+
+    def test_sequence_or_plate_required(self):
+        form = InquiryForm(self.data)
+        self.assertFalse(form.is_valid())
+        self.assertEqual(form.errors['sequence_number'], [text("field_required")])
