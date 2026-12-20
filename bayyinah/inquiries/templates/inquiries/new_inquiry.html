@@ -1,4 +1,5 @@
 {% extends "main/base.html" %}
+{% load static %}
 
 {% block title %}{{ t.new_verification_title }} | BAYYINAH{% endblock %}
 
@@ -58,18 +59,24 @@
                     {% if inquiry_type == 'vehicle' %}
 
                         <div class="col-12">
+                            <p class="form-label mb-2">{{ t.find_vehicle_by }}</p>
+                            <div class="btn-group vehicle-search" role="group" aria-label="{{ t.find_vehicle_by }}">
+                                <input type="radio" class="btn-check" name="vehicle_search" id="search_sequence" value="sequence"{% if not form.plate_number.value and not form.plate_letters.value %} checked{% endif %}>
+                                <label class="btn btn-outline-primary" for="search_sequence">{{ t.sequence_number }}</label>
+                                <input type="radio" class="btn-check" name="vehicle_search" id="search_plate" value="plate"{% if form.plate_number.value or form.plate_letters.value %} checked{% endif %}>
+                                <label class="btn btn-outline-primary" for="search_plate">{{ t.plate }}</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12" data-search="sequence">
                             {% include "main/form_field.html" with field=form.sequence_number %}
                         </div>
 
-                        <p class="text-body-secondary">
-                            {{ t.enter_plate_details }}
-                        </p>
-
-                        <div class="col-md-6">
+                        <div class="col-md-6" data-search="plate">
                             {% include "main/form_field.html" with field=form.plate_number %}
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-6" data-search="plate">
                             {% include "main/form_field.html" with field=form.plate_letters %}
                         </div>
 
@@ -138,4 +145,9 @@
     </details>
 
 </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/vehicle_search.js' %}"></script>
+    <script src="{% static 'js/date_picker.js' %}"></script>
 {% endblock %}

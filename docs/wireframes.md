@@ -189,9 +189,10 @@ Who: manager and employee
 |  (each card is a link: ?type=identity | vehicle | document)    |
 +----------------------------------------------------------------+
 |  National ID     [__________]                                  |
-|  Date of birth   [__/__/____]                                  |
-|  Vehicle only:   Sequence number [_______]                     |
-|                  OR Plate number [____] Letters [___]          |
+|  Date of birth   [YYYY-MM-DD] [calendar]                       |
+|  Vehicle only:   Find the vehicle by [Sequence number] [Plate] |
+|                  Sequence number [_______]                     |
+|                  or Plate number [____] Letters [___]          |
 |  Document only:  Document number [_______] Type [_______ v]    |
 |                                                                |
 |  [Verify now]   [Save as draft]                                |

@@ -12,7 +12,7 @@ Verify a customer's identity, vehicle ownership and documents before closing a d
 ![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-105%20passing-047857)
+![Tests](https://img.shields.io/badge/tests-108%20passing-047857)
 ![Languages](https://img.shields.io/badge/interface-Arabic%20%7C%20English-047857)
 
 [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Setup](#setup) · [Demo accounts](#demo-accounts) · [YAQEEN API](#yaqeen-api) · [Tests](#tests) · [Team](#team)
@@ -58,6 +58,7 @@ The two databases have no direct link. Each project has its own accounts, sessio
 ### Verification
 
 - Identity, vehicle and document verification against the YAQEEN registry.
+- Vehicles are found by sequence number or by plate, chosen with one button.
 - Bilingual document type dropdown with four supported document categories.
 - Five inquiry statuses: Draft, Verified, Needs Review (expires within 30 days), Failed and Unavailable.
 - Drafts can be edited or deleted. A failed connection keeps the data so the employee can retry.
@@ -336,7 +337,7 @@ Responses: `200` with the result, `400` for missing data, `401` for a wrong API 
 curl -X POST http://127.0.0.1:8001/api/v1/identity/verify/ \
   -H "Content-Type: application/json" \
   -H "X-API-KEY: <your key>" \
-  -d '{"national_id": "1000000013", "date_of_birth": "2003-01-23"}'
+  -d '{"national_id": "1000000001", "date_of_birth": "1998-05-15"}'
 ```
 
 ```json
@@ -344,9 +345,9 @@ curl -X POST http://127.0.0.1:8001/api/v1/identity/verify/ \
   "found": true,
   "match": true,
   "data": {
-    "full_name": "م*** ا****** ا******",
+    "full_name": "أحمد التجريبي",
     "nationality": "سعودي",
-    "identity_expiry_date": "2030-10-15"
+    "identity_expiry_date": "2030-12-31"
   }
 }
 ```
@@ -368,7 +369,7 @@ python bayyinah/manage.py test accounts organizations dashboard main inquiries
 python yaqeen/manage.py test registry portal
 ```
 
-Results from 18 Dec 2026, all passing:
+Results from 20 Dec 2026, all passing:
 
 | Project | App | Tests | What they cover |
 |---|---|---|---|
@@ -376,10 +377,10 @@ Results from 18 Dec 2026, all passing:
 | BAYYINAH | `organizations` | 18 | Employees, settings, change requests and admin approval, activity log, the `seed_demo` command |
 | BAYYINAH | `dashboard` | 8 | Manager dashboard, platform dashboard, organization logs, admin-only access, active link in the navigation |
 | BAYYINAH | `main` | 8 | Home page, team page, language and theme switch, unsafe redirects, 404 page |
-| BAYYINAH | `inquiries` | 18 | Verification logic, expiry validation, API errors, malformed responses and connection timeouts |
+| BAYYINAH | `inquiries` | 21 | Verification logic, expiry validation, API errors, malformed responses, connection timeouts, vehicle search by sequence number or plate |
 | YAQEEN | `registry` | 15 | Health check, identity, vehicle and document lookups, API key checks, invalid input, mismatches |
 | YAQEEN | `portal` | 14 | Administrator authentication, access control, logout, dashboard statistics, API request logging, search, filtering, pagination, registry records, theme switching and unsafe redirect protection |
-| **Total** | | **105** | |
+| **Total** | | **108** | |
 
 Every page was also opened as a visitor, a manager, an employee and the platform admin, in both languages and both themes, with no server errors.
 
@@ -388,8 +389,8 @@ Every page was also opened as a visitor, a manager, an employee and the platform
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="bayyinah/main/static/images/team/majeed.jpg" alt="Abdulmajeed Mohammed" width="110"><br>
-      <b>Abdulmajeed Mohammed</b><br>
+      <img src="bayyinah/main/static/images/team/majeed.jpg" alt="Abdulmajeed Alhasani" width="110"><br>
+      <b>Abdulmajeed Alhasani</b><br>
       Project leader
     </td>
     <td align="center" width="50%">

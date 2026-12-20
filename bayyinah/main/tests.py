@@ -29,13 +29,13 @@ class HomeTests(TestCase):
     def test_team_page(self):
         response = self.client.get(reverse("main:team_view"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Abdulmajeed Mohammed")
+        self.assertContains(response, "Abdulmajeed Alhasani")
         self.assertContains(response, "Mohammed Alnsafi")
 
     def test_team_page_in_arabic(self):
         self.client.cookies["lang"] = "ar"
         response = self.client.get(reverse("main:team_view"))
-        self.assertContains(response, "عبدالمجيد محمد")
+        self.assertContains(response, "عبدالمجيد الحسني")
         self.assertContains(response, "محمد النصافي")
 
     def test_footer_links_to_team(self):

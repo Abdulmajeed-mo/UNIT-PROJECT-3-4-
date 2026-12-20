@@ -47,7 +47,13 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
 
         widgets = {
             'date_of_birth': forms.DateInput(
-                attrs={'type': 'date'},
+                attrs={
+                    'dir': 'ltr',
+                    'placeholder': 'YYYY-MM-DD',
+                    'inputmode': 'numeric',
+                    'maxlength': '10',
+                    'autocomplete': 'off',
+                },
                 format='%Y-%m-%d'
             ),
         }
@@ -124,19 +130,26 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
 
         inquiry_type = cleaned_data.get('inquiry_type')
         sequence_number = cleaned_data.get('sequence_number')
-        plate_number = cleaned_data.get('plate_number')
-        plate_letters = cleaned_data.get('plate_letters')
 
         if inquiry_type == Inquiry.InquiryType.VEHICLE:
-            if sequence_number:
-                if plate_number or plate_letters:
-                    raise forms.ValidationError(
-                        text("use_either_sequence_number")
-                    )
-            elif not (plate_number and plate_letters):
+            plate_used = any(
+                self.data.get(name, '').strip()
+                for name in ('plate_number', 'plate_letters')
+            )
+
+            if sequence_number and plate_used:
                 raise forms.ValidationError(
-                    text("enter_sequence_number_complete")
+                    text("use_either_sequence_number")
                 )
+
+            if plate_used:
+                needed = ('plate_number', 'plate_letters')
+            else:
+                needed = ('sequence_number',)
+
+            for name in needed:
+                if not cleaned_data.get(name) and not self.has_error(name):
+                    self.add_error(name, text("field_required"))
 
         if inquiry_type == Inquiry.InquiryType.DOCUMENT:
             if not cleaned_data.get('document_number'):

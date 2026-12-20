@@ -85,6 +85,27 @@
     --bs-nav-pills-link-active-bg: #047857;
 }
 
+.vehicle-search .btn {
+    --bs-btn-active-bg: #047857;
+    --bs-btn-active-border-color: #047857;
+}
+
+.date-field {
+    position: relative;
+}
+
+.date-picker {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 0;
+    width: 2.5rem;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .nav-link:focus-visible,
 .btn:focus-visible {
     box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);

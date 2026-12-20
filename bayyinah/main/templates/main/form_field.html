@@ -7,6 +7,16 @@
                 <i class="bi bi-eye" aria-hidden="true"></i>
             </button>
         </div>
+    {% elif field.name == "date_of_birth" %}
+        <div class="date-field">
+            <div class="input-group">
+                {{ field }}
+                <button type="button" class="btn btn-outline-secondary date-picker-button" aria-label="{{ t.choose_date }}">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                </button>
+            </div>
+            <input type="date" class="date-picker" max="{% now 'Y-m-d' %}" tabindex="-1" aria-hidden="true">
+        </div>
     {% else %}
         {{ field }}
     {% endif %}
