@@ -9,7 +9,7 @@ from django.views.decorators.http import require_GET, require_POST
 from .decorators import require_api_key
 from .models import Citizen, Vehicle, Document
 
-from .utils import ( is_valid_national_id, mask_full_name,  parse_request_data)
+from .utils import is_valid_national_id, parse_request_data
 
 
 # دالة التحقق من الهويه
@@ -53,7 +53,7 @@ def verify_identity_view(request):
         'found': True,
         'match': True,
         'data': {
-            'full_name': mask_full_name(citizen.full_name),
+            'full_name': citizen.full_name,
             'nationality': citizen.nationality,
             'identity_expiry_date': citizen.identity_expiry_date
         }

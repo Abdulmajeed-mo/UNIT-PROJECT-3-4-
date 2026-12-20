@@ -41,13 +41,13 @@ class RegistryAPITests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json()['match'])
 
-    # اختبار إخفاء الاسم
-    def test_masked_name(self):
+    # اختبار ظهور الاسم الكامل
+    def test_full_name(self):
         response = self.post_request(
             'verify_identity_view', self.identity
         )
         self.assertEqual(response.status_code, 200)
-        self.assertIn('*', response.json()['data']['full_name'])
+        self.assertEqual(response.json()['data']['full_name'], 'أحمد التجريبي')
 
     # اختبار التحقق من المركبة
     def test_vehicle_verification(self):
