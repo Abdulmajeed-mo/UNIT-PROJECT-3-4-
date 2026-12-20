@@ -90,16 +90,64 @@ Who: guests
 ```
 +----------------------------------------------------------------+
 |  Sign in                                                       |
+|  [error: Too many wrong attempts. Try again in 15 minutes.]    |
 |  Username   [______________________]                           |
-|  Password   [______________________]                           |
+|  Password   [______________________] [eye]                     |
 |  [Sign in]                                                     |
 |  New organization? Register                                    |
 +----------------------------------------------------------------+
 ```
 
-After sign in the user returns to `next`, or to the dashboard.
+A correct password doesn't sign the user in yet. BAYYINAH sends a six-digit code to the account's email and opens this window over the page:
 
-## 4. Dashboard
+```
++--------------------------------------------+
+|                                        [x] |
+|              [envelope icon]               |
+|          Verification code sent            |
+|  Check your email to complete signing in.  |
+|               n***@noor.test               |
+|  [Continue]                                |
++--------------------------------------------+
+```
+
+Behind the window, the card shows the same message with [Continue verification] and [Cancel] in place of the form.
+
+- [eye] shows or hides the password.
+- After 5 wrong passwords for the same username, sign-in locks for 15 minutes.
+- An account without an email can't get a code: "No email address is associated with this account."
+- On a local machine with no Resend key and `DEBUG` on, the code is printed in the BAYYINAH terminal instead of being emailed.
+
+## 4. Verify Sign-in Code
+
+Who: a guest who entered a correct password
+
+```
++----------------------------------------------------------------+
+|                        [shield icon]                           |
+|                     Verification code                          |
+|              Enter the 6-digit verification code.              |
+|                       n***@noor.test                           |
+|  [error message]                                               |
+|  Verification code   [ 0 0 0 0 0 0 ]                           |
+|                The code expires in 5 minutes.                  |
+|  [Verify]                                                      |
+|            Didn't receive the code? Resend code                |
+|                          [Cancel]                              |
++----------------------------------------------------------------+
+```
+
+| Case | Message |
+|---|---|
+| Wrong code | The verification code is incorrect. |
+| Code older than 5 minutes | The code has expired. Request a new code. |
+| 5 wrong codes | You have exceeded the allowed verification attempts. |
+| Resend within 60 seconds | Wait 60 seconds before requesting another code. |
+| More than 5 codes in an hour | You have reached the sending limit. Try again later. |
+
+A correct code signs the user in and opens `next`, or the dashboard. [Cancel] returns to Sign In.
+
+## 5. Dashboard
 
 Who: manager and employee
 
@@ -128,7 +176,7 @@ Who: manager and employee
 
 First use: "Add your first employee or start your first verification."
 
-## 5. New Verification
+## 6. New Verification
 
 Who: manager and employee
 
@@ -153,7 +201,7 @@ Who: manager and employee
 +----------------------------------------------------------------+
 ```
 
-## 6. Inquiry Report
+## 7. Inquiry Report
 
 Who: the inquiry's creator and the manager
 
@@ -179,7 +227,7 @@ Who: the inquiry's creator and the manager
 +----------------------------------------------------------------+
 ```
 
-## 7. Edit Draft
+## 8. Edit Draft
 
 Who: the draft's creator
 
@@ -193,7 +241,7 @@ Same form as New Verification, filled with the draft's data.
 +----------------------------------------------------------------+
 ```
 
-## 8. Delete Draft
+## 9. Delete Draft
 
 Who: the draft's creator
 
@@ -206,7 +254,7 @@ Who: the draft's creator
 +----------------------------------------------------------------+
 ```
 
-## 9. Inquiry History
+## 10. Inquiry History
 
 Who: manager (whole organization) and employee (own inquiries)
 
@@ -226,7 +274,7 @@ Who: manager (whole organization) and employee (own inquiries)
 +----------------------------------------------------------------+
 ```
 
-## 10. Employees
+## 11. Employees
 
 Who: manager
 
@@ -241,7 +289,7 @@ Who: manager
 +----------------------------------------------------------------+
 ```
 
-## 11. Add Employee
+## 12. Add Employee
 
 Who: manager
 
@@ -256,7 +304,7 @@ Who: manager
 +----------------------------------------------------------------+
 ```
 
-## 12. Organization Settings
+## 13. Organization Settings
 
 Who: manager
 
@@ -270,7 +318,7 @@ Who: manager
 +----------------------------------------------------------------+
 ```
 
-## 13. Activity Log
+## 14. Activity Log
 
 Who: manager
 
@@ -287,7 +335,7 @@ Who: manager
 +----------------------------------------------------------------+
 ```
 
-## 14. Profile and Edit Profile
+## 15. Profile and Edit Profile
 
 Who: every signed-in user (own profile only)
 
@@ -307,7 +355,7 @@ Who: every signed-in user (own profile only)
 +----------------------------------------------------------------+
 ```
 
-## 15. Page Not Found and Access Denied
+## 16. Page Not Found and Access Denied
 
 Who: everyone
 
