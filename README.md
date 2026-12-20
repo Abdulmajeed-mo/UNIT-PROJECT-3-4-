@@ -400,6 +400,12 @@ Every page was also opened as a visitor, a manager, an employee and the platform
     </td>
   </tr>
 </table>
+### Contributions
+
+| Team member | Contributions |
+|---|---|
+| Abdulmajeed Alhasani — Project Leader | Project setup, YAQEEN API and administration portal, verification workflow, API integration, security and OTP authentication using Resend, API request logging, automated testing and visual identity improvements. |
+| Mohammed Alnsafi — Developer | Accounts, organizations, employee management, roles and permissions, dashboards, inquiry history, activity logs, localization, responsive interface, demo data, documentation and automated testing. |
 
 ## Credits
 
