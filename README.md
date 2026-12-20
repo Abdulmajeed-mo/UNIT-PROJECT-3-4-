@@ -19,7 +19,7 @@ Verify a customer's identity, vehicle ownership and documents before closing a d
 
 </div>
 
-![BAYYINAH home page](docs/screenshots/home.png)
+![BAYYINAH welcome page in Arabic, dark mode](docs/screenshots/home.png)
 
 BAYYINAH is a SaaS platform that helps car dealers, rental companies and insurers verify a customer's identity, vehicle ownership and documents before closing a deal. Each organization works in its own private space, and every verification is saved as a report the team can find later.
 
@@ -109,17 +109,19 @@ The two databases have no direct link. Each project has its own accounts, sessio
 
 ## Screenshots
 
+All screenshots are in Arabic and dark mode. The interface also works in English and light mode.
+
 | Dashboard | Verification report |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Verification report](docs/screenshots/report.png) |
+| ![Manager dashboard](docs/screenshots/dashboard.png) | ![Verification report](docs/screenshots/report.png) |
 
-| Arabic interface | Platform dashboard |
+| Inquiry history | Platform dashboard |
 |---|---|
-| ![Dashboard in Arabic](docs/screenshots/arabic.png) | ![Platform dashboard](docs/screenshots/platform.png) |
+| ![Inquiry history with filters](docs/screenshots/history.png) | ![Platform dashboard for the admin](docs/screenshots/platform.png) |
 
-| Welcome page in Arabic, dark mode | On a phone, dark mode |
+| Sign-in code sent | On a phone |
 |---|---|
-| ![Welcome page in Arabic in dark mode](docs/screenshots/home-ar-dark.png) | <img src="docs/screenshots/mobile-dark.png" alt="Inquiry history on a phone in dark mode" width="260"> |
+| ![Verification code sent window](docs/screenshots/sign-in-code.png) | <img src="docs/screenshots/mobile-dark.png" alt="Inquiry history on a phone" width="260"> |
 
 ## How it works
 
@@ -388,19 +390,13 @@ Every page was also opened as a visitor, a manager, an employee and the platform
     <td align="center" width="50%">
       <img src="bayyinah/main/static/images/team/majeed.jpg" alt="Abdulmajeed Mohammed" width="110"><br>
       <b>Abdulmajeed Mohammed</b><br>
-      Project leader<br>
-      <a href="https://www.linkedin.com/in/abdulmajeed-mohammed1">LinkedIn</a>
+      Project leader
     </td>
     <td align="center" width="50%">
       <img src="bayyinah/main/static/images/team/mohammed.jpg" alt="Mohammed Alnsafi" width="110"><br>
       <b>Mohammed Alnsafi</b><br>
-      Developer<br>
-      <a href="https://www.linkedin.com/in/mohammed-alnsafi-015b28453">LinkedIn</a>
+      Developer
     </td>
-  </tr>
-  <tr>
-    <td valign="top">YAQEEN mock API, API security and input validation, integration service, inquiry and verification workflow, verification result evaluation, error handling, email OTP authentication using Resend, YAQEEN administration portal, API request logging, automated testing, typography and visual identity improvements, navigation, animated footer and toast notifications.</td>
-    <td valign="top">Accounts (organization sign up, sign in, profile and profile photos), organizations and employees, roles and permissions, dashboard, inquiry history, activity log, platform admin dashboard and change approval, Arabic translation, welcome page, shared layout, design system and light/dark theme, demo data command, tests.</td>
   </tr>
 </table>
 
