@@ -1,7 +1,11 @@
 import secrets
 import uuid
 import requests
+import base64
+import logging
 
+from email.message import EmailMessage
+from email.headerregistry import Address
 from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
@@ -15,63 +19,156 @@ from .models import LoginOTP
 def generate_otp():
     return f'{secrets.randbelow(1000000):06d}'
 
-def send_otp_email(email, code):
+logger = logging.getLogger(__name__)
 
-    if not settings.RESEND_API_KEY:
+
+def otp_email_html(code):
+    return f'''
+        <div style="font-family: Arial; text-align: center; padding: 30px;">
+            <h1 style="color: #047857;">بيّــــــنة | BAYYINAH</h1>
+
+            <p>رمز التحقق الخاص بك</p>
+            <p>Your verification code</p>
+
+            <h2 style="background: #ecfdf5; color: #047857;
+                       letter-spacing: 8px; padding: 20px;
+                       border-radius: 12px;">
+                {code}
+            </h2>
+
+            <p>الرمز صالح لمدة 5 دقائق.</p>
+            <p>This code expires in 5 minutes.</p>
+
+            <p>لا تشارك رمز التحقق مع أي شخص.</p>
+            <p>Do not share your verification code.</p>
+        </div>
+    '''
+
+
+def send_resend_email(email, code):
+    response = requests.post(
+        'https://api.resend.com/emails',
+        headers={
+            'Authorization': f'Bearer {settings.RESEND_API_KEY}',
+            'Content-Type': 'application/json',
+        },
+        json={
+            'from': f'BAYYINAH <{settings.RESEND_FROM_EMAIL}>',
+            'to': [email],
+            'subject': 'BAYYINAH | Verification Code',
+            'html': otp_email_html(code),
+        },
+        timeout=10
+    )
+
+    if response.status_code != 200:
+        logger.warning('Resend API status: %s', response.status_code)
+
+    return response.status_code == 200
+
+
+def send_gmail_email(email, code):
+    if not all([
+        settings.GMAIL_CLIENT_ID,
+        settings.GMAIL_CLIENT_SECRET,
+        settings.GMAIL_REFRESH_TOKEN,
+        settings.GMAIL_FROM_EMAIL,
+    ]):
+        logger.warning('Gmail credentials are missing.')
+        return False
+
+    token_response = requests.post(
+        'https://oauth2.googleapis.com/token',
+        data={
+            'client_id': settings.GMAIL_CLIENT_ID,
+            'client_secret': settings.GMAIL_CLIENT_SECRET,
+            'refresh_token': settings.GMAIL_REFRESH_TOKEN,
+            'grant_type': 'refresh_token',
+        },
+        timeout=10
+    )
+
+    if not token_response.ok:
+        logger.warning(
+            'Gmail token request failed: %s',
+            token_response.status_code
+        )
+        return False
+
+    token_data = token_response.json()
+
+    if not isinstance(token_data, dict):
+        return False
+
+    access_token = token_data.get('access_token')
+
+    if not access_token:
+        return False
+
+    message = EmailMessage()
+    message['From'] = Address(
+        display_name='بيّــــــنة | BAYYINAH',
+        addr_spec=settings.GMAIL_FROM_EMAIL
+    )
+    message['To'] = Address(addr_spec=email)
+    message['Subject'] = 'BAYYINAH | Verification Code'
+
+    message.set_content(
+        f'رمز التحقق الخاص بك: {code}\n'
+        'This code expires in 5 minutes.'
+    )
+
+    message.add_alternative(
+        otp_email_html(code),
+        subtype='html'
+    )
+
+    encoded_message = base64.urlsafe_b64encode(
+        message.as_bytes()
+    ).decode('ascii')
+
+    response = requests.post(
+        'https://gmail.googleapis.com/gmail/v1/users/me/messages/send',
+        headers={
+            'Authorization': f'Bearer {access_token}',
+            'Content-Type': 'application/json',
+        },
+        json={'raw': encoded_message},
+        timeout=10
+    )
+
+    if response.status_code != 200:
+        logger.warning('Gmail API status: %s', response.status_code)
+
+    return response.status_code == 200
+
+def send_otp_email(email, code):
+    provider = settings.EMAIL_PROVIDER
+
+    if provider == 'console' or (
+        provider == 'resend' and not settings.RESEND_API_KEY
+    ):
         if settings.DEBUG:
-            print(f"[LOCAL DEMO] Login OTP: {code}")
+            print(f'[LOCAL DEMO] Login OTP: {code}')
             return True
 
         return False
 
-    url = 'https://api.resend.com/emails'
-
-    headers = {
-        'Authorization': f'Bearer {settings.RESEND_API_KEY}',
-        'Content-Type': 'application/json'
-    }
-
-    payload = {
-        'from': f'BAYYINAH <{settings.RESEND_FROM_EMAIL}>',
-        'to': [email],
-        'subject': 'BAYYINAH | Verification Code',
-        'html': f'''
-            <div style="font-family: Arial; text-align: center; padding: 30px;">
-
-                <h1 style="color: #047857;">بيّــــــنة | BAYYINAH</h1>
-
-                <p>رمز التحقق الخاص بك</p>
-                <p>Your verification code</p>
-
-                <h2 style="background: #ecfdf5; color: #047857;
-                           letter-spacing: 8px; padding: 20px;
-                           border-radius: 12px;">
-                    {code}
-                </h2>
-
-                <p>الرمز صالح لمدة 5 دقائق.</p>
-                <p>This code expires in 5 minutes.</p>
-
-                <p>لا تشارك رمز التحقق مع أي شخص.</p>
-
-            </div>
-        '''
-    }
-
     try:
-        response = requests.post(
-            url,
-            json=payload,
-            headers=headers,
-            timeout=10
-        )
+        if provider == 'gmail':
+            return send_gmail_email(email, code)
 
-        return response.status_code == 200
+        if provider == 'resend':
+            return send_resend_email(email, code)
 
-    except requests.RequestException:
+    except (requests.RequestException, ValueError, TypeError):
+        logger.warning('OTP email delivery failed.')
         return False
 
-def hash_otp(challenge_id, code):
+    return False
+
+
+def hash_otp(challenge_id,code):
 
     return salted_hmac(
         'bayyinah-login-otp',
