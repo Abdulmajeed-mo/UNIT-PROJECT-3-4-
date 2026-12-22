@@ -166,3 +166,16 @@ LOGOUT_REDIRECT_URL = 'portal:login_view'
 
 SESSION_COOKIE_NAME = 'yaqeen_sessionid'
 CSRF_COOKIE_NAME = 'yaqeen_csrftoken'
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": "WARNING",
+    },
+}

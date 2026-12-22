@@ -179,3 +179,16 @@ RESEND_FROM_EMAIL = (
     os.getenv('RESEND_FROM_EMAIL', '').strip()
     or 'onboarding@resend.dev'
 )
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": "WARNING",
+    },
+}
