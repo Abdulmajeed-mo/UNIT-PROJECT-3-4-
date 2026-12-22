@@ -192,3 +192,11 @@ LOGGING = {
         "level": "WARNING",
     },
 }
+
+
+EMAIL_PROVIDER = os.getenv('EMAIL_PROVIDER', 'resend').strip().lower()
+
+GMAIL_CLIENT_ID = os.getenv('GMAIL_CLIENT_ID', '')
+GMAIL_CLIENT_SECRET = os.getenv('GMAIL_CLIENT_SECRET', '')
+GMAIL_REFRESH_TOKEN = os.getenv('GMAIL_REFRESH_TOKEN', '')
+GMAIL_FROM_EMAIL = os.getenv('GMAIL_FROM_EMAIL', 'bayyinah.otp@gmail.com')
